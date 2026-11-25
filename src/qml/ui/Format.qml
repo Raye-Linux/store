@@ -101,9 +101,30 @@ QtObject {
             return ""
         return app.source === "flatpak" ? i18nc("@info where the app comes from", "Flathub")
              : app.source === "raye" ? i18nc("@info where the app comes from", "Raye, from its makers")
+             : app.source === "appimage" ? i18nc("@info where the app comes from", "An AppImage from its makers, checked by Raye")
              : app.source === "windows" && app.urls && app.urls.download ? i18nc("@info where the app comes from", "Its maker's page")
              : app.source === "windows" ? i18nc("@info where the app comes from", "Its maker's installer, checked by Raye")
              : i18nc("@info where the app comes from", "Raye Linux packages")
+    }
+
+    // the formats an app can come in, as the format chooser names them
+    function formatName(source) {
+        switch (source) {
+        case "apt": return i18nc("@item app format", "APT package")
+        case "raye": return i18nc("@item app format, a package file from the app's makers", ".deb package")
+        case "flatpak": return i18nc("@item app format", "Flatpak")
+        case "appimage": return i18nc("@item app format", "AppImage")
+        }
+        return source
+    }
+    function formatNote(source) {
+        switch (source) {
+        case "apt": return i18n("From Raye Linux's packages: it fits the system and Raye Update keeps it up to date.")
+        case "raye": return i18n("Its makers' own package, checked by Raye before it installs.")
+        case "flatpak": return i18n("From Flathub: it runs in a sandbox, and the Store keeps it up to date.")
+        case "appimage": return i18n("One file in your own folder, for you only: no password needed.")
+        }
+        return ""
     }
 
     // what Raye says about a Windows program, or its native version

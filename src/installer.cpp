@@ -24,6 +24,7 @@
 #include <KLocalizedString>
 #include <PackageKit/Daemon>
 #include <PackageKit/Transaction>
+#include <QFile>
 #include <QFileInfo>
 #include <QJsonArray>
 #include <QJsonDocument>
@@ -85,7 +86,29 @@ bool Installer::validRef(const QString &source, const QString &ref)
         return package.match(ref).hasMatch() && !ref.contains(QLatin1String(".."));
     if (source == QLatin1String("windows"))
         return isWindowsRef(ref);
+    static const QRegularExpression appImage(QStringLiteral("^appimage:[A-Za-z0-9_][A-Za-z0-9_.-]*$"));
+    if (source == QLatin1String("appimage"))
+        return appImage.match(ref).hasMatch() && !ref.contains(QLatin1String(".."));
     return false;
+}
+
+QSet<QString> Installer::foreignArchitecturePackages(const QByteArray &json)
+{
+    QSet<QString> out;
+    static const QRegularExpression package(QStringLiteral("^[a-z0-9][a-z0-9+.-]+$"));
+    const QJsonObject all = QJsonDocument::fromJson(json).object().value(QStringLiteral("packages")).toObject();
+    for (auto it = all.constBegin(); it != all.constEnd(); ++it) {
+        if (package.match(it.key()).hasMatch())
+            out.insert(it.key());
+    }
+    return out;
+}
+
+bool Installer::needsForeignArchitecture(const QString &package)
+{
+    // read at each install, a few lines: the tests name their own
+    QFile f(qEnvironmentVariable("RAYE_STORE_APT_FOREIGN", QStringLiteral("/usr/share/raye-store/apt-foreign.json")));
+    return f.open(QIODevice::ReadOnly) && foreignArchitecturePackages(f.read(1 << 16)).contains(package);
 }
 
 Installer::Reason Installer::classify(const QString &detail)
@@ -172,6 +195,9 @@ QStringList Installer::command(const QString &verb, const QString &source, const
     // Windows programs go in the user's own spaces: no root needed
     if (source == QLatin1String("windows") && (verb == QLatin1String("install") || verb == QLatin1String("remove")))
         return {QStringLiteral("/usr/libexec/raye-store-windows"), verb, ref};
+    // an AppImage goes in the person's own folder: no root needed
+    if (source == QLatin1String("appimage") && (verb == QLatin1String("install") || verb == QLatin1String("remove")))
+        return {QStringLiteral("/usr/libexec/raye-store-appimage"), verb, ref};
     const bool flatpak = source == QLatin1String("flatpak");
     if (verb == QLatin1String("install"))
         return flatpak ? QStringList{QStringLiteral("flatpak"), QStringLiteral("install"), QStringLiteral("--system"),
@@ -451,7 +477,8 @@ Installer::Installer(QObject *parent)
     m_backends = {{QStringLiteral("flatpak"), Backends::flatpak(this)},
                   {QStringLiteral("apt"), Backends::packageKit(this)},
                   {QStringLiteral("raye"), Backends::extras({}, this)},
-                  {QStringLiteral("windows"), Backends::extras({QStringLiteral("/usr/libexec/raye-store-windows")}, this)}};
+                  {QStringLiteral("windows"), Backends::extras({QStringLiteral("/usr/libexec/raye-store-windows")}, this)},
+                  {QStringLiteral("appimage"), Backends::extras({QStringLiteral("/usr/libexec/raye-store-appimage")}, this)}};
     m_history = new History(History::defaultPath(), this);
     m_launcher = new LauncherEntry;
     m_runningApps = [] {
@@ -652,6 +679,11 @@ int Installer::queue(const QString &action, const QVariantMap &app)
     spec.ref = app.value(QStringLiteral("ref")).toString();
     if (!actions.contains(action) || !m_backends.contains(spec.source) || !validRef(spec.source, spec.ref))
         return 0;
+    // an archive package that needs another architecture first (Steam
+    // needs 32-bit libraries): Raye's own helper sets it up, PackageKit can't
+    if (spec.source == QLatin1String("apt") && action != QLatin1String("update") && needsForeignArchitecture(spec.ref)
+        && m_backends.contains(QStringLiteral("raye")))
+        spec.source = QStringLiteral("raye");
     // the system's copy is not this listing's to remove or update, and
     // Install would be a second copy
     if (m_catalog && !m_catalog->systemCopy(spec.ref).isEmpty())

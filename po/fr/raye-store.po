@@ -2057,3 +2057,58 @@ msgstr "%1 est aussi dans le Store, et c'est celle que nous conseillons : elle s
 #: src/qml/DebInstall.qml
 msgid "Get it from the Store"
 msgstr "L'obtenir dans le Store"
+
+#: src/qml/AppPage.qml
+msgctxt "@label the app's format: APT package, Flatpak, AppImage"
+msgid "Format"
+msgstr "Format"
+
+#: src/qml/AppPage.qml
+msgctxt "@action:button %1 is a format, like APT package"
+msgid "%1 (recommended)"
+msgstr "%1 (recommandé)"
+
+#: src/qml/AppPage.qml
+msgid "Free · an AppImage from its makers, checked by Raye"
+msgstr "Gratuit · une AppImage de ses créateurs, vérifiée par Raye"
+
+#: src/qml/ui/Format.qml
+msgctxt "@info where the app comes from"
+msgid "An AppImage from its makers, checked by Raye"
+msgstr "Une AppImage de ses créateurs, vérifiée par Raye"
+
+#: src/qml/ui/Format.qml
+msgctxt "@item app format"
+msgid "APT package"
+msgstr "Paquet APT"
+
+#: src/qml/ui/Format.qml
+msgctxt "@item app format, a package file from the app's makers"
+msgid ".deb package"
+msgstr "Paquet .deb"
+
+#: src/qml/ui/Format.qml
+msgctxt "@item app format"
+msgid "Flatpak"
+msgstr "Flatpak"
+
+#: src/qml/ui/Format.qml
+msgctxt "@item app format"
+msgid "AppImage"
+msgstr "AppImage"
+
+#: src/qml/ui/Format.qml
+msgid "From Raye Linux's packages: it fits the system and Raye Update keeps it up to date."
+msgstr "Des paquets de Raye Linux : il s'intègre au système et Raye Update le tient à jour."
+
+#: src/qml/ui/Format.qml
+msgid "Its makers' own package, checked by Raye before it installs."
+msgstr "Le paquet de ses créateurs, vérifié par Raye avant l'installation."
+
+#: src/qml/ui/Format.qml
+msgid "From Flathub: it runs in a sandbox, and the Store keeps it up to date."
+msgstr "De Flathub : il tourne dans un bac à sable, et le Store le tient à jour."
+
+#: src/qml/ui/Format.qml
+msgid "One file in your own folder, for you only: no password needed."
+msgstr "Un seul fichier dans votre dossier, pour vous seul : aucun mot de passe."

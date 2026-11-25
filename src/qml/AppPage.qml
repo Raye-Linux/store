@@ -16,8 +16,15 @@ Flickable {
     signal back()
     signal open(var app)
 
+    // the way it installs when it comes in several formats: the package
+    // by default, or the one on this PC (the catalog puts it first)
+    property var format: null
+    readonly property var formats: app && app.formats ? app.formats : []
+    readonly property var target: !app ? null
+                                : format ? Object.assign({}, app, {source: format.source, ref: format.ref, desktopId: format.desktopId})
+                                : app
     // where this app's install, update or removal is; follows every change
-    readonly property var job: installer.revision >= 0 && app ? installer.job(app.ref) : ({state: 0})
+    readonly property var job: installer.revision >= 0 && target ? installer.job(target.ref) : ({state: 0})
     readonly property bool working: job.state >= 1 && job.state <= 4
     property bool installed: false
     // a game that can't run here: nothing to install
@@ -27,11 +34,21 @@ Flickable {
     // the system's own copy: it opens from here, Raye Update looks after it
     property bool systemCopy: false
     function refresh() {
-        installed = app ? catalog.isInstalled(app.ref) : false
-        systemCopy = app ? catalog.systemCopy(app.ref) !== "" : false
+        // installed some other way than the one picked: show that one
+        if (app && format && !catalog.isInstalled(format.ref)) {
+            for (const f of formats) {
+                if (catalog.isInstalled(f.ref)) {
+                    format = f
+                    break
+                }
+            }
+        }
+        installed = target ? catalog.isInstalled(target.ref) : false
+        systemCopy = target ? catalog.systemCopy(target.ref) !== "" : false
     }
     // opened from a link or the search: Install is ready for Enter
     onAppChanged: {
+        format = null
         refresh()
         contentY = 0
         descriptionExpanded = false
@@ -48,7 +65,7 @@ Flickable {
     }
     Connections {
         target: installer
-        function onFinished(ok, ref, message) { if (page.app && ref === page.app.ref) page.refresh() }
+        function onFinished(ok, ref, message) { if (page.target && ref === page.target.ref) page.refresh() }
     }
 
     property bool descriptionExpanded: false
@@ -589,7 +606,7 @@ Flickable {
                     visible: !page.installed && !page.blocked && page.makerPage === ""
                     accent: true
                     text: i18n("Install")
-                    onClicked: installer.get(page.app)
+                    onClicked: installer.get(page.target)
                 }
                 // a setup its maker gives only to signed-in accounts
                 Button {
@@ -606,14 +623,48 @@ Flickable {
                     visible: page.installed
                     accent: true
                     text: i18n("Open")
-                    onClicked: installer.open(page.app)
+                    onClicked: installer.open(page.target)
                 }
                 Button {
                     Layout.fillWidth: true
                     implicitHeight: 40
                     visible: page.installed && !page.systemCopy
                     text: i18n("Uninstall")
-                    onClicked: confirmUninstall.ask(page.app)
+                    onClicked: confirmUninstall.ask(page.target)
+                }
+            }
+            // the same app as a package, a Flatpak or an AppImage: the
+            // person picks, the package comes first
+            ColumnLayout {
+                Layout.fillWidth: true
+                visible: page.formats.length > 1 && !page.installed && !page.working && !page.blocked
+                spacing: Theme.s2
+                Text {
+                    text: i18nc("@label the app's format: APT package, Flatpak, AppImage", "Format")
+                    font: Theme.caption
+                    color: Theme.textSecondary
+                }
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: Theme.s2
+                    Repeater {
+                        model: page.formats
+                        delegate: Chip {
+                            required property var modelData
+                            required property int index
+                            text: index === 0 ? i18nc("@action:button %1 is a format, like APT package", "%1 (recommended)", Format.formatName(modelData.source))
+                                              : Format.formatName(modelData.source)
+                            selected: page.target && page.target.ref === modelData.ref
+                            onClicked: page.format = modelData
+                        }
+                    }
+                }
+                Text {
+                    Layout.fillWidth: true
+                    text: Format.formatNote(page.target ? page.target.source : "")
+                    font: Theme.caption
+                    color: Theme.textTertiary
+                    wrapMode: Text.Wrap
                 }
             }
             // a Windows setup that runs out of sight accepts its maker's
@@ -651,7 +702,7 @@ Flickable {
                 Layout.fillWidth: true
                 visible: page.job.state === 6 // Failed
                 text: page.job.reasonText || ""
-                onClosed: if (page.app) installer.dismiss(page.app.ref)
+                onClosed: if (page.target) installer.dismiss(page.target.ref)
             }
             // what Raye knows about a Windows program, before anything downloads
             Rectangle {
@@ -752,8 +803,9 @@ Flickable {
                       : page.app && page.app.source === "windows"
                         ? (page.app.downloadSize > 0 ? i18n("Its maker's own installer, checked by Raye · %1", Format.size(page.app.downloadSize))
                                                      : i18n("Its maker's own installer, checked by Raye"))
-                      : page.app ? (page.app.source === "flatpak" ? i18n("Free · from Flathub")
-                                  : page.app.source === "raye" ? i18n("Free · offered by Raye, from its makers")
+                      : page.target ? (page.target.source === "flatpak" ? i18n("Free · from Flathub")
+                                  : page.target.source === "raye" ? i18n("Free · offered by Raye, from its makers")
+                                  : page.target.source === "appimage" ? i18n("Free · an AppImage from its makers, checked by Raye")
                                   : i18n("Free · a Raye Linux package")) : ""
                 font: Theme.caption
                 color: Theme.textTertiary
@@ -781,7 +833,7 @@ Flickable {
         if (app.popularity > 0 && app.source === "flatpak")
             add(i18nc("@label", "Installs last month"), Format.count(app.popularity))
         if (app.windowsState !== "blocked")
-            add(i18nc("@label", "Comes from"), Format.source(app))
+            add(i18nc("@label", "Comes from"), Format.source(target))
         const urls = app.urls || {}
         add(i18nc("@label", "Website"), urls.homepage ? urls.homepage.replace(/^https?:\/\//, "").replace(/\/$/, "") : "", urls.homepage)
         add(i18nc("@label", "Help"), urls.help ? i18nc("@info link", "Get help") : "", urls.help)

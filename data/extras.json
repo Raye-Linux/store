@@ -114,6 +114,41 @@
                 "Network",
                 "Security"
             ]
+        },
+        {
+            "id": "com.heroicgameslauncher.hgl",
+            "name": "Heroic Games Launcher",
+            "summary": {
+                "en": "Play your Epic Games, GOG and Amazon games",
+                "fr": "Jouez à vos jeux Epic Games, GOG et Amazon"
+            },
+            "description": {
+                "en": "<p>Heroic signs in to your Epic Games, GOG and Amazon Prime Gaming accounts, then downloads, installs and starts your games, Windows games included.</p><p>It keeps your saves in the cloud where the store does, and can add your games to Steam.</p>",
+                "fr": "<p>Heroic se connecte à vos comptes Epic Games, GOG et Amazon Prime Gaming, puis télécharge, installe et lance vos jeux, y compris ceux faits pour Windows.</p><p>Il garde vos sauvegardes dans le nuage quand la boutique le fait, et peut ajouter vos jeux à Steam.</p>"
+            },
+            "icon": "/usr/share/raye-store/icons/heroic.png",
+            "developer": "Heroic Games Launcher",
+            "license": "GPL-3.0-only",
+            "homepage": "https://heroicgameslauncher.com/",
+            "keywords": [
+                "epic",
+                "gog",
+                "amazon",
+                "games",
+                "launcher"
+            ],
+            "desktop": "heroic.desktop",
+            "package": "heroic",
+            "version": "2.22.4",
+            "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-linux-amd64.deb",
+            "sha256": "46aa36778f16d98a86823fc42fcb7ef47efab346ff19380165201aa373ebf70a",
+            "appimage": {
+                "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-linux-x86_64.AppImage",
+                "sha256": "1664fc3c8e746325f049273272a0eae5a7f653bd3eb4534c2e2a26ef90086e99"
+            },
+            "categories": [
+                "Game"
+            ]
         }
     ]
 }
