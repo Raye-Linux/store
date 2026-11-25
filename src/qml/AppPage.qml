@@ -43,8 +43,11 @@ Flickable {
                 }
             }
         }
-        installed = target ? catalog.isInstalled(target.ref) : false
-        systemCopy = target ? catalog.systemCopy(target.ref) !== "" : false
+        // the ref worked out here: the `target` binding can still be the
+        // app shown before when a link reuses this page
+        const ref = !app ? "" : format ? format.ref : app.ref
+        installed = ref ? catalog.isInstalled(ref) : false
+        systemCopy = ref ? catalog.systemCopy(ref) !== "" : false
     }
     // opened from a link or the search: Install is ready for Enter
     onAppChanged: {
