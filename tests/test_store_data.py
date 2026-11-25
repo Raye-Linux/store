@@ -71,6 +71,8 @@ class TestExtras(unittest.TestCase):
         self.assertEqual(quadra[0]["categories"], ["Game"])
         image = quadra[0]["appimage"]
         self.assertTrue(image["url"].startswith("https://github.com/QuadraHQ/Quadra/releases/download/"))
+        # the Roblox player's window, a program Quadra starts, has a taskbar entry of its own
+        self.assertEqual(image["windows"], [{"id": "com.roblox.RobloxPlayer", "name": "Roblox"}])
         found = {alt["windows"]: alt["apps"] for alt in alternatives()}
         self.assertEqual(found["Roblox"], ["org.quadrahq.Quadra", "org.vinegarhq.Sober"])
         collections = (ROOT / "src" / "qml" / "ui" / "Collections.qml").read_text(encoding="utf-8")

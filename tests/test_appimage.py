@@ -105,6 +105,49 @@ class TestAppImage(unittest.TestCase):
             rsa.remove("appimage:org.x.Y", env=env, report=lambda l: None)
             self.assertTrue(os.path.exists(desktop))
 
+    def test_the_app_window_matches_its_launcher(self):
+        # the window names itself by the app id: without StartupWMClass the
+        # taskbar cannot tie it to raye-appimage-<id>.desktop
+        with tempfile.TemporaryDirectory() as tmp:
+            cat = catalog(tmp, {"url": "https://x/h.AppImage", "sha256": GOOD})
+            env = {"HOME": tmp, "XDG_DATA_HOME": os.path.join(tmp, "data")}
+            rsa.install("appimage:com.heroicgameslauncher.hgl", catalog=cat, env=env, opener=FakeOpener(PAYLOAD),
+                        report=lambda l: None)
+            _, desktop = rsa.paths("com.heroicgameslauncher.hgl", env)
+            self.assertIn("StartupWMClass=com.heroicgameslauncher.hgl\n", pathlib.Path(desktop).read_text())
+
+    def test_a_window_the_app_starts_gets_its_own_taskbar_entry(self):
+        # Quadra starts the Roblox player, whose window is com.roblox.RobloxPlayer:
+        # with no entry of its own, the taskbar folds it into Quadra's button
+        with tempfile.TemporaryDirectory() as tmp:
+            cat = catalog(tmp, {"url": "https://x/h.AppImage", "sha256": GOOD,
+                                "windows": [{"id": "com.roblox.RobloxPlayer", "name": "Roblox"},
+                                            {"id": "../evil", "name": "x"}, {"id": "org.y.Z"}, "junk"]})
+            env = {"HOME": tmp, "XDG_DATA_HOME": os.path.join(tmp, "data")}
+            apps = os.path.join(tmp, "data", "applications")
+            os.makedirs(apps)
+            # somebody's own entry with that name is left alone
+            mine = os.path.join(apps, "org.y.Z.desktop")
+            pathlib.Path(mine).write_text("[Desktop Entry]\nName=Mine\n")
+            lines = []
+            rsa.install("appimage:com.heroicgameslauncher.hgl", catalog=cat, env=env, opener=FakeOpener(PAYLOAD),
+                        report=lines.append)
+            image, desktop = rsa.paths("com.heroicgameslauncher.hgl", env)
+            win = os.path.join(apps, "com.roblox.RobloxPlayer.desktop")
+            text = pathlib.Path(win).read_text()
+            self.assertIn("Name=Roblox\n", text)
+            self.assertIn("StartupWMClass=com.roblox.RobloxPlayer\n", text)
+            self.assertIn("NoDisplay=true\n", text)
+            self.assertIn('Exec="%s" %%U' % image, text)
+            self.assertIn("Icon=/usr/share/raye-store/icons/heroic.png", text)
+            self.assertIn("X-Raye-Store-AppImage=com.heroicgameslauncher.hgl\n", text)
+            self.assertEqual(pathlib.Path(mine).read_text(), "[Desktop Entry]\nName=Mine\n")
+            self.assertEqual(sorted(os.listdir(apps)),
+                             ["com.roblox.RobloxPlayer.desktop", "org.y.Z.desktop",
+                              "raye-appimage-com.heroicgameslauncher.hgl.desktop"])
+            rsa.remove("appimage:com.heroicgameslauncher.hgl", env=env, report=lambda l: None)
+            self.assertEqual(os.listdir(apps), ["org.y.Z.desktop"])
+
     def test_never_as_root(self):
         if os.geteuid() != 0:
             self.skipTest("only meaningful as root")

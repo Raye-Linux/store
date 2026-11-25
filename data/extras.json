@@ -174,7 +174,10 @@
             "version": "0.51.0",
             "appimage": {
                 "url": "https://github.com/QuadraHQ/Quadra/releases/download/v0.51.0/Quadra-v0.51.0-x86_64.AppImage",
-                "sha256": "e0c0e6a6cff7cb2f737f17a35763e9c819637f94104ee2bb7be2142316a41cc8"
+                "sha256": "e0c0e6a6cff7cb2f737f17a35763e9c819637f94104ee2bb7be2142316a41cc8",
+                "windows": [
+                    {"id": "com.roblox.RobloxPlayer", "name": "Roblox"}
+                ]
             },
             "categories": [
                 "Game"
