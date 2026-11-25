@@ -149,6 +149,9 @@ QString Installer::reasonText(Reason reason)
     case ReasonBusy: return i18n("Another install or update is running. Try again when it's done.");
     case ReasonNotFound: return i18n("This app isn't available right now.");
     case ReasonNeeded: return i18n("Other apps or Raye itself need this, so it can't be removed.");
+    case ReasonDamaged: return i18n("The download was damaged or isn't the expected file, so nothing was installed. Try again.");
+    case ReasonSetupStopped: return i18n("The program's setup stopped before the end. Try again.");
+    case ReasonSetupClosed: return i18n("The program's setup closed before the program was installed. Try again.");
     case ReasonUnknown: break;
     }
     return i18n("Something went wrong. Try again later.");
@@ -289,6 +292,7 @@ QVariant JobsModel::data(const QModelIndex &index, int role) const
     case CancellableRole: return r.cancellable;
     case CancellingRole: return r.cancelling;
     case SetupWindowRole: return r.progress.setupWindow;
+    case StepRole: return r.progress.step;
     case PositionRole: return index.row();
     }
     return {};
@@ -301,7 +305,7 @@ QHash<int, QByteArray> JobsModel::roleNames() const
         {SourceRole, "source"}, {ActionRole, "action"}, {StateRole, "state"}, {PercentRole, "percent"},
         {BytesDoneRole, "bytesDone"}, {BytesTotalRole, "bytesTotal"}, {ProgressTextRole, "progressText"},
         {CancellableRole, "cancellable"}, {PositionRole, "position"}, {CancellingRole, "cancelling"},
-        {SetupWindowRole, "setupWindow"},
+        {SetupWindowRole, "setupWindow"}, {StepRole, "step"},
     };
 }
 
@@ -920,6 +924,7 @@ QVariantMap Installer::job(const QString &ref) const
                 {QStringLiteral("cancellable"), r.cancellable},
                 {QStringLiteral("cancelling"), r.cancelling},
                 {QStringLiteral("setupWindow"), r.progress.setupWindow},
+                {QStringLiteral("step"), r.progress.step},
                 {QStringLiteral("position"), row},
                 {QStringLiteral("reason"), int(ReasonNone)},
                 {QStringLiteral("reasonText"), QString()}};
@@ -1789,6 +1794,9 @@ public:
             if (!r.ok && !r.cancelled && (code == 126 || code == 127) && m_helper.first().endsWith(QLatin1String("pkexec")))
                 r.reason = Installer::ReasonNotAllowed;
             r.detail = errors.isEmpty() ? m_lastLine : errors.section(QLatin1Char('\n'), -1);
+            // the helper said what kind of failure: the user's words for it
+            if (!r.ok && !r.cancelled && r.reason == Installer::ReasonNone)
+                r.reason = reasonOf(m_errorKind);
             Q_EMIT finished(r);
         });
         connect(&m_process, &QProcess::errorOccurred, this, [this](QProcess::ProcessError e) {
@@ -1805,6 +1813,7 @@ public:
         m_cancelled = false;
         m_cancellable = true;
         m_lastLine.clear();
+        m_errorKind.clear();
         m_buffer.clear();
         m_progress = JobProgress();
         m_progress.downloading = job.action != QLatin1String("remove");
@@ -1821,6 +1830,23 @@ public:
     }
 
 private:
+    static Installer::Reason reasonOf(const QString &kind)
+    {
+        if (kind == QLatin1String("network"))
+            return Installer::ReasonNoNetwork;
+        if (kind == QLatin1String("space"))
+            return Installer::ReasonNoSpace;
+        if (kind == QLatin1String("damaged"))
+            return Installer::ReasonDamaged;
+        if (kind == QLatin1String("unavailable"))
+            return Installer::ReasonNotFound;
+        if (kind == QLatin1String("setup-stopped"))
+            return Installer::ReasonSetupStopped;
+        if (kind == QLatin1String("setup-closed"))
+            return Installer::ReasonSetupClosed;
+        return Installer::ReasonNone;
+    }
+
     void readLines()
     {
         m_buffer += m_process.readAllStandardOutput();
@@ -1849,6 +1875,7 @@ private:
                 const bool downloading = words.at(1) == QLatin1String("downloading");
                 m_progress.downloading = downloading;
                 m_progress.setupWindow = words.at(1) == QLatin1String("setup");
+                m_progress.step = words.at(1);
                 if (!downloading)
                     m_progress.percent = -1;
                 if (downloading != m_cancellable) {
@@ -1856,6 +1883,8 @@ private:
                     Q_EMIT cancellableChanged(downloading);
                 }
                 Q_EMIT progress(m_progress);
+            } else if (words.size() == 2 && words.first() == QLatin1String("error")) {
+                m_errorKind = words.at(1);
             } else if (!line.isEmpty()) {
                 m_lastLine = line;
             }
@@ -1869,6 +1898,7 @@ private:
     QProcess m_process;
     QByteArray m_buffer;
     QString m_lastLine;
+    QString m_errorKind;
     JobProgress m_progress;
     bool m_cancelled = false;
     bool m_cancellable = true;

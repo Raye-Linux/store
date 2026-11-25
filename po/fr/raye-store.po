@@ -2112,3 +2112,33 @@ msgstr "De Flathub : il tourne dans un bac à sable, et le Store le tient à jou
 #: src/qml/ui/Format.qml
 msgid "One file in your own folder, for you only: no password needed."
 msgstr "Un seul fichier dans votre dossier, pour vous seul : aucun mot de passe."
+
+#: src/qml/JobStatus.qml
+msgid "Checking the download…"
+msgstr "Vérification du téléchargement…"
+
+#: src/qml/JobStatus.qml
+msgid "Getting it ready · %1%"
+msgstr "Préparation · %1 %"
+
+#: src/qml/JobStatus.qml
+msgid "Getting it ready…"
+msgstr "Préparation…"
+
+#: src/installer.cpp
+msgid ""
+"The download was damaged or isn't the expected file, so nothing was "
+"installed. Try again."
+msgstr ""
+"Le téléchargement est abîmé ou n'est pas le fichier attendu : rien n'a été "
+"installé. Réessayez."
+
+#: src/installer.cpp
+msgid "The program's setup stopped before the end. Try again."
+msgstr "L'installation du programme s'est arrêtée avant la fin. Réessayez."
+
+#: src/installer.cpp
+msgid "The program's setup closed before the program was installed. Try again."
+msgstr ""
+"L'installation du programme s'est fermée avant d'avoir installé le "
+"programme. Réessayez."
