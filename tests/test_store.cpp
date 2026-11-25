@@ -431,6 +431,30 @@ private Q_SLOTS:
                  QStringLiteral("apt"));
     }
 
+    // Kate is both on Flathub and a part of Raye: shown as the system's
+    // copy, which the Store never offers to remove
+    void rayesOwnPackageIsTheSystemCopy()
+    {
+        App fp = listed(QStringLiteral("org.kde.kate"), QStringLiteral("Kate"));
+        App deb = make(QStringLiteral("org.kde.kate"), QStringLiteral("Kate"), QStringLiteral("apt"), QStringLiteral("kate"));
+        deb.desktopId = QStringLiteral("org.kde.kate.desktop");
+        mergeFormats(fp, deb);
+        Catalog catalog;
+        catalog.setApps({fp});
+        SystemPart part;
+        part.packages = {QStringLiteral("kate")};
+        catalog.setSystemPart(part);
+        catalog.setInstalled({QStringLiteral("kate")});
+        QCOMPARE(catalog.systemCopy(QStringLiteral("kate")), QStringLiteral("org.kde.kate.desktop"));
+        QVERIFY(!catalog.inLibrary(QStringLiteral("kate")));
+        Installer installer;
+        installer.setCatalog(&catalog);
+        QCOMPARE(installer.queue(QStringLiteral("remove"), catalog.find(QStringLiteral("org.kde.kate"))), 0);
+        // the person's own package stays theirs to remove
+        catalog.setSystemPart({});
+        QVERIFY(catalog.systemCopy(QStringLiteral("kate")).isEmpty());
+    }
+
     void cacheKeepsTheFormats()
     {
         App a = listed(QStringLiteral("org.gimp.GIMP"), QStringLiteral("GIMP"));

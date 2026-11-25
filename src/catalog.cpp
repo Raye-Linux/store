@@ -1598,10 +1598,15 @@ void Catalog::setSystemLaunchers(QList<SystemLauncher> launchers)
 void Catalog::findSystemCopies()
 {
     m_systemCopies.clear();
-    if (m_launchers.isEmpty())
-        return;
     for (const App &app : std::as_const(m_apps)) {
-        if (m_installed.contains(app.ref))
+        if (m_installed.contains(app.ref)) {
+            // shown as its package, and that package is a part of Raye:
+            // the system's copy, never the Store's to remove
+            if (app.source == QLatin1String("apt") && !app.formats.isEmpty() && m_systemPart.packages.contains(app.ref))
+                m_systemCopies.insert(app.ref, app.desktopId.isEmpty() ? app.ref + QStringLiteral(".desktop") : app.desktopId);
+            continue;
+        }
+        if (m_launchers.isEmpty())
             continue;
         const QString launcher = systemLauncherFor(app, m_launchers);
         if (!launcher.isEmpty())
