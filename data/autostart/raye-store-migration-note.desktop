@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Raye Store: what moved to packages
+Name[fr]=Raye Store : ce qui est passé aux paquets
+Comment=Says once which apps now come from Raye Linux's packages
+Comment[fr]=Dit une fois quelles applis viennent maintenant des paquets de Raye Linux
+Exec=/usr/libexec/raye-store-migrate note
+Icon=org.raye.store
+NoDisplay=true
+X-KDE-autostart-phase=2

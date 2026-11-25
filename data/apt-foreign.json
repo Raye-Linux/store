@@ -2,8 +2,11 @@
     "_comment": "Archive packages the Store installs through raye-store-extra: they need another architecture first, which PackageKit cannot add. Read by the Store (which helper) and by raye-store-extra (what to set up).",
     "packages": {
         "steam-installer": {
-            "architectures": ["i386"],
-            "nvidia_i386": true
+            "architectures": [
+                "i386"
+            ],
+            "nvidia_i386": true,
+            "app": "com.valvesoftware.Steam"
         }
     }
 }

@@ -8,7 +8,8 @@ for path in usr/bin/raye-store usr/bin/plasma-discover usr/libexec/raye-store-* 
         usr/share/applications/*.desktop \
         usr/share/applications/mimeapps.list usr/share/raye-store usr/share/polkit-1 \
         usr/lib/systemd/system/raye-store-* usr/lib/systemd/user/raye-store-* \
-        usr/share/locale usr/share/krunner usr/share/dbus-1 usr/share/knotifications6; do
+        usr/share/locale usr/share/krunner usr/share/dbus-1 usr/share/knotifications6 \
+        etc/xdg/autostart/raye-store-*.desktop; do
     if [ -e "$path" ]; then
         echo "$path"
     fi

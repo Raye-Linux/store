@@ -1,0 +1,20 @@
+[Unit]
+Description=Move the Store's Flatpak apps to their packages, once
+Documentation=https://github.com/Raye-Linux/store
+# left by raye-store's postinst after an update from a version without it;
+# raye-store-migrate takes it away once every app is moved or kept
+ConditionPathExists=/var/lib/raye-store/flatpak-to-apt.pending
+ConditionPathExists=!/system-update
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+Nice=10
+IOSchedulingClass=idle
+# Steam's 32-bit libraries can take a while on a slow line
+TimeoutStartSec=2h
+ExecStart=/usr/libexec/raye-store-migrate run
+
+[Install]
+WantedBy=multi-user.target
