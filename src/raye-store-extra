@@ -5,6 +5,7 @@ installs a .deb file someone opened.
 
     raye-store-extra install <package>
     raye-store-extra remove <package>
+    raye-store-extra install <archive package>   (one apt-foreign.json lists)
     raye-store-extra install-file </path/to/file.deb> <sha256>
     raye-store-extra info </path/to/file.deb> <folder for its icon>
     raye-store-extra guard-removals <package>...   (apt's hook, see below)
@@ -27,6 +28,12 @@ of (in Conflicts or Breaks, and in Replaces or Provides: Valve's Steam
 launcher brings its own steam-devices, for one), never one of Raye's own or
 an essential one; apt is first asked what it would do, and a hook it runs
 just before dpkg checks the removals are still those.
+
+An archive package apt-foreign.json lists (Steam needs 32-bit libraries)
+is installed from the system's own sources, never a download of ours:
+the architecture it needs is added first, with the 32-bit parts of the
+NVIDIA driver when that driver is in use, and taken back if the install
+fails and nothing of that architecture is left.
 
 repair (the Store's settings) finishes what dpkg left half done, lets apt
 install what is missing and drops partial downloads; clean empties apt's
@@ -62,6 +69,8 @@ import urllib.error
 import urllib.request
 
 CATALOG = "/usr/share/raye-store/extras.json"
+FOREIGN = "/usr/share/raye-store/apt-foreign.json"
+ARCHITECTURES = ("i386",)
 CACHE = "/var/cache/raye-store"
 PACKAGE = re.compile(r"^[a-z0-9][a-z0-9+.-]+$")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
@@ -893,12 +902,23 @@ def main(argv):
         print("usage: raye-store-extra install|remove <package>", file=sys.stderr)
         return 2
     verb, package = argv[1], argv[2]
+    env = dict(os.environ, DEBIAN_FRONTEND="noninteractive")
     try:
         app = entry_for(package)
-    except (OSError, ValueError, LookupError) as e:
+    except LookupError as missing:
+        # an archive package that needs another architecture first
+        try:
+            foreign = foreign_entry(package)
+        except (OSError, ValueError, LookupError):
+            print(f"raye-store-extra: {missing}", file=sys.stderr)
+            return 1
+        if verb == "remove":
+            say("phase removing")
+            return subprocess.run(["apt-get", "remove", "-y", "-q", package], env=env, stdin=subprocess.DEVNULL).returncode
+        return install_archive(package, foreign)
+    except (OSError, ValueError) as e:
         print(f"raye-store-extra: {e}", file=sys.stderr)
         return 1
-    env = dict(os.environ, DEBIAN_FRONTEND="noninteractive")
     if verb == "remove":
         say("phase removing")
         return subprocess.run(["apt-get", "remove", "-y", "-q", package], env=env, stdin=subprocess.DEVNULL).returncode
@@ -916,6 +936,94 @@ def main(argv):
         return install_deb(deb, env)
     finally:
         os.unlink(deb)
+
+
+def foreign_entry(package, path=FOREIGN):
+    """What apt-foreign.json says about an archive package, or LookupError."""
+    with open(path) as f:
+        listed = json.load(f).get("packages", {})
+    entry = listed.get(package) if isinstance(listed, dict) else None
+    if not PACKAGE.fullmatch(package) or not isinstance(entry, dict):
+        raise LookupError(f"{package} is not offered by Raye")
+    archs = [a for a in entry.get("architectures", []) if a in ARCHITECTURES]
+    return {"architectures": archs, "nvidia_i386": entry.get("nvidia_i386") is True}
+
+
+def _lines(run, cmd):
+    r = run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    return r.returncode, r.stdout.splitlines()
+
+
+def nvidia_i386_parts(dpkg_lines):
+    """The 32-bit halves of the NVIDIA graphics libraries in use, at the same
+    version (apt would refuse a mismatch): Steam itself is a 32-bit program.
+    Lines of dpkg-query -f '${Package} ${Architecture} ${Version} ${db:Status-Abbrev}'."""
+    wanted, have = {}, set()
+    for line in dpkg_lines:
+        parts = line.split()
+        if len(parts) < 4 or not parts[3].startswith("ii"):
+            continue
+        name, arch, version = parts[0], parts[1], parts[2]
+        if not re.fullmatch(r"libnvidia-gl-[0-9]+(-server)?", name):
+            continue
+        if arch == "amd64":
+            wanted[name] = version
+        elif arch == "i386":
+            have.add(name)
+    return [f"{name}:i386={version}" for name, version in sorted(wanted.items()) if name not in have]
+
+
+def install_archive(package, entry, run=subprocess.run, apt=run_apt, report=say):
+    """Adds what the package needs, installs it from the system's sources,
+    and takes the added architecture back when the install fails."""
+    env = dict(os.environ, DEBIAN_FRONTEND="noninteractive")
+    report("phase preparing")
+    _, have = _lines(run, ["dpkg", "--print-foreign-architectures"])
+    added = [a for a in entry["architectures"] if a not in have]
+
+    def take_back():
+        for arch in added:
+            _, installed = _lines(run, ["dpkg-query", "-W", "-f", "${Architecture} ${db:Status-Abbrev}\n"])
+            if not any(l.split()[:1] == [arch] and l.split()[1:2] != ["un"] for l in installed if l.strip()):
+                run(["dpkg", "--remove-architecture", arch], stdin=subprocess.DEVNULL)
+        if added:
+            run(["apt-get", "update", "-q"], env=env, stdin=subprocess.DEVNULL)
+
+    for arch in added:
+        if run(["dpkg", "--add-architecture", arch], stdin=subprocess.DEVNULL).returncode != 0:
+            take_back()
+            print(f"raye-store-extra: could not add the {arch} architecture", file=sys.stderr)
+            return 1
+    if added and run(["apt-get", "update", "-q"], env=env, stdin=subprocess.DEVNULL).returncode != 0:
+        take_back()
+        print("raye-store-extra: could not read the package lists", file=sys.stderr)
+        say("reason network")
+        return 1
+    extra = []
+    if entry["nvidia_i386"]:
+        _, lines = _lines(run, ["dpkg-query", "-W", "-f", "${Package} ${Architecture} ${Version} ${db:Status-Abbrev}\n"])
+        extra = nvidia_i386_parts(lines)
+    read_end, write_end = os.pipe()
+    follower = threading.Thread(target=_follow_status, args=(read_end, report), daemon=True)
+    follower.start()
+    try:
+        cmd = ["apt-get", "install", "-y", "-q", "--no-remove",
+               "-o", f"APT::Status-Fd={write_end}", "-o", "DPkg::Lock::Timeout=300",
+               "-o", "Dpkg::Options::=--force-confdef", "-o", "Dpkg::Options::=--force-confold",
+               package, *extra]
+        code, output = apt(cmd, write_end)
+    finally:
+        os.close(write_end)
+        follower.join(10)
+    if code != 0:
+        reason, what = classify(output)
+        report(f"reason {reason} {what}".rstrip())
+        take_back()
+        return 1
+    for launcher in launchers_of(package):
+        report(f"launcher {launcher}")
+    run(["apt-get", "clean"], env=env, stdin=subprocess.DEVNULL)
+    return 0
 
 
 def install_deb(deb, env, run=subprocess.run):

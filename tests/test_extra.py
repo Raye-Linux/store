@@ -202,5 +202,84 @@ class TestRepair(unittest.TestCase):
             self.assertEqual(rse.main(["raye-store-extra", "clean"]), 2)
 
 
+class FakeRun:
+    """subprocess.run that records commands and answers dpkg's questions."""
+    def __init__(self, foreign=(), packages=(), fail=()):
+        self.calls = []
+        self.foreign = list(foreign)
+        self.packages = list(packages)
+        self.fail = set(fail)
+
+    def __call__(self, cmd, **kw):
+        self.calls.append(cmd)
+        out = ""
+        if cmd[:2] == ["dpkg", "--print-foreign-architectures"]:
+            out = "\n".join(self.foreign)
+        elif cmd[:2] == ["dpkg", "--add-architecture"]:
+            self.foreign.append(cmd[2])
+        elif cmd[:2] == ["dpkg", "--remove-architecture"]:
+            self.foreign.remove(cmd[2])
+        elif cmd[:2] == ["dpkg-query", "-W"]:
+            if "${Package}" in cmd[3]:
+                out = "\n".join(self.packages)
+            else:
+                out = "\n".join(" ".join(p.split()[1:2] + p.split()[3:4]) for p in self.packages)
+        code = 1 if cmd[0] in self.fail or " ".join(cmd[:2]) in self.fail else 0
+        return type("R", (), {"returncode": code, "stdout": out, "stderr": ""})()
+
+
+class TestForeign(unittest.TestCase):
+    def foreign_file(self, tmp):
+        path = os.path.join(tmp, "apt-foreign.json")
+        with open(path, "w") as f:
+            json.dump({"packages": {"steam-installer": {"architectures": ["i386", "armhf"], "nvidia_i386": True}}}, f)
+        return path
+
+    def test_only_listed_archive_packages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self.foreign_file(tmp)
+            entry = rse.foreign_entry("steam-installer", path)
+            # only architectures Raye knows how to add
+            self.assertEqual(entry, {"architectures": ["i386"], "nvidia_i386": True})
+            for name in ("bash", "-oops", "Steam"):
+                with self.assertRaises(LookupError):
+                    rse.foreign_entry(name, path)
+
+    def test_nvidia_32_bit_parts_at_the_same_version(self):
+        lines = ["libnvidia-gl-580 amd64 580.95.05-0ubuntu1 ii", "libnvidia-gl-570-server amd64 570.1-1 ii",
+                 "libnvidia-gl-570-server i386 570.1-1 ii", "libnvidia-gl-550 amd64 550.1-1 rc", "libgl1 amd64 1 ii"]
+        self.assertEqual(rse.nvidia_i386_parts(lines), ["libnvidia-gl-580:i386=580.95.05-0ubuntu1"])
+
+    def test_adds_i386_then_installs_with_the_nvidia_parts(self):
+        run = FakeRun(packages=["libnvidia-gl-580 amd64 580.95.05-0ubuntu1 ii"])
+        applied = []
+        rc = rse.install_archive("steam-installer", {"architectures": ["i386"], "nvidia_i386": True}, run=run,
+                                 apt=lambda cmd, fd: (applied.append(cmd), (0, ""))[1], report=lambda l: None)
+        self.assertEqual(rc, 0)
+        self.assertIn(["dpkg", "--add-architecture", "i386"], run.calls)
+        self.assertIn(["apt-get", "update", "-q"], run.calls)
+        self.assertEqual(applied[0][-2:], ["steam-installer", "libnvidia-gl-580:i386=580.95.05-0ubuntu1"])
+        self.assertIn("--no-remove", applied[0])
+        self.assertEqual(run.foreign, ["i386"])
+
+    def test_a_failed_install_takes_the_architecture_back(self):
+        run = FakeRun()
+        rc = rse.install_archive("steam-installer", {"architectures": ["i386"], "nvidia_i386": False}, run=run,
+                                 apt=lambda cmd, fd: (100, "E: Unable to locate package steam-installer"),
+                                 report=lambda l: None)
+        self.assertEqual(rc, 1)
+        self.assertIn(["dpkg", "--remove-architecture", "i386"], run.calls)
+        self.assertEqual(run.foreign, [])
+
+    def test_an_architecture_already_there_is_left_alone(self):
+        run = FakeRun(foreign=["i386"], packages=["libc6 i386 2.42 ii"])
+        rc = rse.install_archive("steam-installer", {"architectures": ["i386"], "nvidia_i386": False}, run=run,
+                                 apt=lambda cmd, fd: (100, "boom"), report=lambda l: None)
+        self.assertEqual(rc, 1)
+        self.assertNotIn(["dpkg", "--add-architecture", "i386"], run.calls)
+        self.assertNotIn(["dpkg", "--remove-architecture", "i386"], run.calls)
+        self.assertEqual(run.foreign, ["i386"])
+
+
 if __name__ == "__main__":
     unittest.main()

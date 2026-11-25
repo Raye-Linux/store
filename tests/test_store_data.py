@@ -41,6 +41,33 @@ class TestExtras(unittest.TestCase):
                 self.assertNotIn("latest", app["url"])
                 self.assertIn(app["version"], app["url"])
 
+    def test_appimages_are_pinned(self):
+        for app in extras():
+            image = app.get("appimage")
+            if image is None:
+                continue
+            with self.subTest(app["id"]):
+                self.assertTrue(image["url"].startswith("https://"))
+                self.assertTrue(image["url"].endswith(".AppImage"))
+                self.assertRegex(image["sha256"], r"^[0-9a-f]{64}$")
+                self.assertNotIn("latest", image["url"])
+                self.assertIn(app["version"], image["url"])
+                for arg in image.get("args", []):
+                    self.assertRegex(arg, r"^--[a-z][a-z0-9-]*$")
+
+    def test_heroic_comes_as_deb_and_appimage(self):
+        heroic = [a for a in extras() if a["id"] == "com.heroicgameslauncher.hgl"]
+        self.assertEqual(len(heroic), 1)
+        self.assertEqual(heroic[0]["package"], "heroic")
+        self.assertIn("appimage", heroic[0])
+
+    def test_foreign_architecture_list(self):
+        listed = json.loads((DATA / "apt-foreign.json").read_text(encoding="utf-8"))["packages"]
+        self.assertEqual(listed["steam-installer"]["architectures"], ["i386"])
+        for name, entry in listed.items():
+            self.assertRegex(name, r"^[a-z0-9][a-z0-9+.-]+$")
+            self.assertTrue(set(entry["architectures"]) <= {"i386"})
+
     def test_one_entry_per_package(self):
         packages = [a["package"] for a in extras()]
         self.assertEqual(len(packages), len(set(packages)))

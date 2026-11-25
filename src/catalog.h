@@ -30,6 +30,17 @@ struct Release {
     QString notes; // AppStream markup
 };
 
+// One way to install an app. The same app can come as a package of the
+// system's archive ("apt"), a .deb from its makers that Raye offers
+// ("raye"), a Flatpak from Flathub ("flatpak") or an AppImage
+// ("appimage"); each has its own ref and launcher.
+struct AppFormat {
+    QString source;
+    QString ref;
+    QString desktopId;
+    bool operator==(const AppFormat &other) const = default;
+};
+
 struct App {
     QString id;
     QString name;
@@ -44,6 +55,9 @@ struct App {
     QString license;
     QString source;      // "flatpak", "apt", or "raye" (offered by Raye itself)
     QString ref;         // flatpak ref or package name
+    // every way this app installs, best first, when there is more than
+    // one; source, ref and desktopId are those of the one in use
+    QList<AppFormat> formats;
     QStringList categories;
     QStringList keywords;
     QList<Release> releases; // newest first, at most 10
@@ -89,9 +103,21 @@ struct App {
 // description are plain text or {"en": ..., "fr": ...}.
 QList<App> parseExtras(const QByteArray &json, bool french = false);
 
-// Picks the entry to keep when the same app exists twice: Flathub wins,
-// it is newer and runs in a sandbox.
+// Picks the entry whose pictures and words the page shows when the same
+// app exists twice: Flathub's are the most complete.
 bool preferOver(const App &candidate, const App &current);
+
+// How the Store ranks the ways to install one app, lower first: a package
+// of the system's archive, then a .deb from its makers, then a Flatpak,
+// then an AppImage. Other sources come last.
+int formatRank(const QString &source);
+// `other` is one more way to install `into`: both formats are kept, best
+// first, one per source. `into` keeps its own words and pictures.
+void mergeFormats(App &into, const App &other);
+// The format the Store shows and installs: the one on this PC when one is
+// (the best of them if several are), else the best one. Sets source, ref
+// and desktopId; false when nothing changed.
+bool chooseFormat(App &app, const QSet<QString> &installed);
 
 // The id without ".desktop": Flathub and the feeds use this form.
 QString appKey(const QString &id);
@@ -254,7 +280,7 @@ public:
         MinimumAgeRole, BrandLightRole, BrandDarkRole, UrlsRole, DesktopIdRole, IsFreeRole,
         VerifiedRole, PopularityRole, TrendingRole, UpdatedAtRole, AddedAtRole, RatingAvgRole,
         RatingCountRole, RatingHistogramRole, KindRole, ListedRole, SystemCopyRole, WindowsStateRole,
-        WindowsNoteRole, DownloadSizeRole, WindowsAntiCheatRole, ReplacesRole, LibraryRole
+        WindowsNoteRole, DownloadSizeRole, WindowsAntiCheatRole, ReplacesRole, LibraryRole, FormatsRole
     };
 
     explicit Catalog(QObject *parent = nullptr);

@@ -1,0 +1,669 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Once, with the update to Raye Linux 1.0: the apps installed from the
+Store as Flatpaks move to their APT package (or their makers' .deb) when
+there is one, with each person's settings, data and games.
+
+    raye-store-migrate run      as root, by raye-store-migrate.service
+    raye-store-migrate plan     as root: what run would do, nothing done
+    raye-store-migrate note     as the person, at sign-in: says what moved
+
+What run does, app by app:
+  1. Looks in every home for what the Flatpak keeps there (~/.var/app/<id>)
+     and works out where the package reads it: config -> ~/.config,
+     data -> ~/.local/share, any other folder -> the same place in the home
+     (a Flatpak that keeps ".steam" keeps it in place of ~/.steam). The
+     cache is left behind. When any of those places is already taken, is on
+     another disk, or holds a GNOME settings database, the app is not moved:
+     it stays a Flatpak. Nothing is ever overwritten.
+  2. Installs the package. If that fails, the Flatpak stays, untouched.
+  3. Moves each person's files, as that person (never as root in a home),
+     by renaming them: nothing is copied, nothing is deleted. Steam's own
+     links and its list of game folders, and Heroic's paths, are pointed
+     at the new places. If a move fails, every move is put back, the
+     package is removed again and the Flatpak stays.
+  4. Uninstalls the Flatpak. Its folder in ~/.var/app stays, with the cache.
+
+An app that is running is left for the next start. Once every app is
+moved or kept, /var/lib/raye-store/flatpak-to-apt.json says "done" and
+nothing is ever converted again; an app installed as a Flatpak later
+stays one. The service runs only after an update from a version before
+1.0 (raye-store's postinst leaves flatpak-to-apt.pending).
+"""
+
+import gzip
+import json
+import os
+import pwd
+import re
+import subprocess
+import sys
+import time
+
+STATE = "/var/lib/raye-store/flatpak-to-apt.json"
+PENDING = "/var/lib/raye-store/flatpak-to-apt.pending"
+EXTRAS = "/usr/share/raye-store/extras.json"
+FOREIGN = "/usr/share/raye-store/apt-foreign.json"
+CATALOGS = ("/var/lib/swcatalog/yaml", "/usr/share/swcatalog/yaml")
+EXTRA_HELPER = "/usr/libexec/raye-store-extra"
+NOTE = ".local/state/raye-store/format-migration.json"
+MAX_ATTEMPTS = 5
+APP_ID = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]{0,254}$")
+PACKAGE = re.compile(r"^[a-z0-9][a-z0-9+.-]+$")
+
+# what a Flatpak keeps for itself that the system already has: the
+# person's own copy wins, these are never moved
+SHARED = {
+    ".config": {"kdeglobals", "kdedefaults", "gtk-2.0", "gtk-3.0", "gtk-4.0", "fontconfig", "pulse",
+                "trolltech.conf", "Trolltech.conf", "QtProject.conf", "user-dirs.dirs", "user-dirs.locale",
+                "mimeapps.list", "kioslaverc", "kioslavecorerc", "breezerc", "kcminputrc", "kwinrc",
+                "menus", "ibus", "xdg-desktop-portal", "glib-2.0", "environment.d", "systemd",
+                "kde.org", "kdeconnect", "gtkrc", "gtkrc-2.0", "kservicemenurc", "plasmarc", "dconf"},
+    ".local/share": {"flatpak", "recently-used.xbel", "mime", "icons", "applications", "user-places.xbel",
+                     "Trash", "fonts", "themes", "color-schemes", "kxmlgui5", "RecentDocuments", "baloo",
+                     "kservices5", "kservices6", "knewstuff3", "gvfs-metadata", "keyrings", "sounds"},
+    ".local/state": set(),
+}
+
+
+def log(text):
+    print(f"raye-store-migrate: {text}", flush=True)
+
+
+def app_key(app_id):
+    return app_id[:-len(".desktop")] if app_id.endswith(".desktop") else app_id
+
+
+# --- what each Flatpak can become ------------------------------------------
+
+def archive_packages(dirs=CATALOGS):
+    """app id -> package, from the system's AppStream catalogs (DEP-11)."""
+    found = {}
+    for folder in dirs:
+        try:
+            names = sorted(os.listdir(folder))
+        except OSError:
+            continue
+        for name in names:
+            if not name.endswith((".yml", ".yml.gz")):
+                continue
+            path = os.path.join(folder, name)
+            opener = gzip.open if name.endswith(".gz") else open
+            try:
+                with opener(path, "rt", encoding="utf-8", errors="replace") as f:
+                    current, kind = None, None
+                    for line in f:
+                        if line.startswith("---"):
+                            current, kind = None, None
+                        elif line.startswith("ID: "):
+                            current = app_key(line[4:].strip())
+                        elif line.startswith("Type: "):
+                            kind = line[6:].strip()
+                        elif line.startswith("Package: ") and current and kind in (None, "desktop-application"):
+                            package = line[9:].strip()
+                            if PACKAGE.fullmatch(package):
+                                found.setdefault(current, package)
+            except (OSError, EOFError):
+                continue
+    return found
+
+
+def raye_packages(path=EXTRAS):
+    """app id -> package of the .debs Raye offers from their makers."""
+    try:
+        with open(path) as f:
+            apps = json.load(f).get("apps", [])
+    except (OSError, ValueError):
+        return {}
+    return {app_key(a["id"]): a["package"] for a in apps
+            if isinstance(a, dict) and isinstance(a.get("id"), str) and PACKAGE.fullmatch(str(a.get("package", "")))
+            and str(a.get("url", "")).startswith("https://")}
+
+
+def foreign_packages(path=FOREIGN):
+    """package -> the Flathub id it stands in for ("" when none), of the
+    archive packages Raye's helper installs (apt-foreign.json)."""
+    try:
+        with open(path) as f:
+            listed = json.load(f).get("packages", {})
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(listed, dict):
+        return {}
+    return {p: str(e.get("app", "")) if isinstance(e, dict) and APP_ID.fullmatch(str(e.get("app", ""))) else ""
+            for p, e in listed.items() if PACKAGE.fullmatch(p)}
+
+
+def system_flatpaks(run=subprocess.run):
+    """(app id, ref, version) of the system's Flatpak apps."""
+    r = run(["flatpak", "list", "--system", "--app", "--columns=application,ref,version"],
+            capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    out = []
+    for line in r.stdout.splitlines() if r.returncode == 0 else []:
+        parts = line.split("\t")
+        if len(parts) >= 2 and APP_ID.fullmatch(parts[0]):
+            out.append((parts[0], parts[1], parts[2] if len(parts) > 2 else ""))
+    return out
+
+
+def major(version):
+    m = re.match(r"^(?:\d+:)?(\d+)", version or "")
+    return int(m.group(1)) if m else None
+
+
+def candidate(package, run=subprocess.run):
+    """(version apt would install, or "", whether it is a wrapper of a snap)."""
+    r = run(["apt-cache", "show", "--no-all-versions", package], capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    if r.returncode != 0:
+        return "", False
+    version, snap = "", False
+    for line in r.stdout.splitlines():
+        if line.startswith("Version: ") and not version:
+            version = line[9:].strip()
+        if line.startswith(("Depends: ", "Pre-Depends: ")) and re.search(r"(^|[ ,])snapd([ ,(]|$)", line[line.index(":") + 1:] + " "):
+            snap = True
+    return version, snap
+
+
+# --- each person's files ----------------------------------------------------
+
+def people(passwd=None):
+    """(name, uid, gid, home) of the people who have a home."""
+    out = []
+    for p in passwd if passwd is not None else pwd.getpwall():
+        if 1000 <= p.pw_uid < 60000 and p.pw_dir.startswith("/") and os.path.isdir(p.pw_dir):
+            out.append((p.pw_name, p.pw_uid, p.pw_gid, p.pw_dir))
+    return out
+
+
+def plan_home(home, app_id):
+    """The renames that move one Flatpak's files to where the package reads
+    them: ([(from, to)], None), or (None, why) when the app must stay a
+    Flatpak."""
+    root = os.path.join(home, ".var", "app", app_id)
+    if not os.path.isdir(root) or os.path.islink(root):
+        return [], None
+    try:
+        dev = os.lstat(home).st_dev
+    except OSError:
+        return None, "home"
+    moves = []
+
+    def children(folder, into):
+        for child in sorted(os.listdir(folder)):
+            source = os.path.join(folder, child)
+            if into == ".config" and child == "dconf":
+                if dconf_has_settings(source):
+                    raise LookupError("settings")
+                continue
+            if child in SHARED.get(into, ()):
+                continue
+            moves.append((source, os.path.join(home, into, child)))
+
+    try:
+        for top in sorted(os.listdir(root)):
+            source = os.path.join(root, top)
+            if os.path.islink(source) or top in ("cache", ".cache"):
+                continue
+            if not os.path.isdir(source):
+                # a file the Flatpak keeps in place of one of the home's
+                moves.append((source, os.path.join(home, top)))
+            elif top in ("config", ".config"):
+                children(source, ".config")
+            elif top == "data":
+                children(source, ".local/share")
+            elif top == ".local":
+                for sub in sorted(os.listdir(source)):
+                    if sub in ("share", "state") and os.path.isdir(os.path.join(source, sub)):
+                        children(os.path.join(source, sub), ".local/" + sub)
+            else:
+                # any other folder is a path of the home kept for the app
+                moves.append((source, os.path.join(home, top)))
+    except LookupError as why:
+        return None, str(why)
+    except OSError:
+        return None, "home"
+    for src, dst in moves:
+        if os.path.lexists(dst):
+            return None, "taken"
+        try:
+            if os.lstat(src).st_dev != dev:
+                return None, "disk"
+        except OSError:
+            return None, "home"
+        # every folder on the way is a real folder of this home, on its disk
+        walk = os.path.dirname(dst)
+        while walk != home:
+            if os.path.islink(walk):
+                return None, "home"
+            if os.path.exists(walk) and os.lstat(walk).st_dev != dev:
+                return None, "disk"
+            walk = os.path.dirname(walk)
+    return moves, None
+
+
+def dconf_has_settings(folder):
+    user = os.path.join(folder, "user")
+    try:
+        return os.path.getsize(user) > 0
+    except OSError:
+        return False
+
+
+def as_person(uid, gid, home, work):
+    """Runs work() in a child that is the person, never root: their own
+    rights decide what can move. True when it went through."""
+    pid = os.fork()
+    if pid == 0:
+        code = 1
+        try:
+            os.setgroups([])
+            os.setgid(gid)
+            os.setuid(uid)
+            os.environ["HOME"] = home
+            code = 0 if work() else 1
+        except BaseException as e:   # noqa: BLE001 - the child must never return
+            log(f"{home}: {e}")
+        finally:
+            os._exit(code)
+    _, status = os.waitpid(pid, 0)
+    return os.waitstatus_to_exitcode(status) == 0
+
+
+def apply_moves(moves, journal):
+    """Renames, recording each in journal (a list) so it can be put back."""
+    for src, dst in moves:
+        parent = os.path.dirname(dst)
+        os.makedirs(parent, mode=0o700, exist_ok=True)
+        if os.path.lexists(dst):
+            raise FileExistsError(dst)
+        os.rename(src, dst)
+        journal.append((src, dst))
+    return True
+
+
+def put_back(journal):
+    for src, dst in reversed(journal):
+        try:
+            if not os.path.lexists(src):
+                os.makedirs(os.path.dirname(src), exist_ok=True)
+                os.rename(dst, src)
+        except OSError as e:
+            log(f"could not put {dst} back to {src}: {e}")
+
+
+def translate(path, old_root, home):
+    """Where a path into the Flatpak's folder is now."""
+    if not path.startswith(old_root + "/") and path != old_root:
+        return None
+    rest = path[len(old_root):].lstrip("/")
+    head, _, tail = rest.partition("/")
+    mapped = {"config": ".config", "data": ".local/share"}.get(head, head)
+    return os.path.join(home, mapped, tail) if tail else os.path.join(home, mapped)
+
+
+def fix_links(paths, old_root, home, depth=2):
+    """Links that pointed into the Flatpak's folder (Steam's ~/.steam/root,
+    ...) point to where the files are now. Only near the top: a game folder
+    is never walked."""
+    def visit(path, level):
+        if os.path.islink(path):
+            target = os.readlink(path)
+            new = translate(target, old_root, home)
+            if new:
+                tmp = path + ".raye-link"
+                os.symlink(new, tmp)
+                os.replace(tmp, path)
+            return
+        if level < depth and os.path.isdir(path):
+            for child in os.listdir(path):
+                visit(os.path.join(path, child), level + 1)
+    for p in paths:
+        visit(p, 0)
+
+
+def rewrite_text(path, old_root, home, limit=4 * 1024 * 1024):
+    """Paths into the Flatpak's folder in a small text file now name the new
+    places (Steam's libraryfolders.vdf, Heroic's settings)."""
+    try:
+        if os.path.getsize(path) > limit or os.path.islink(path):
+            return False
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+    except (OSError, UnicodeDecodeError):
+        return False
+    if old_root not in text:
+        return False
+    pattern = re.compile(re.escape(old_root) + r"(/[^\s\"']*)?")
+    new = pattern.sub(lambda m: translate(old_root + (m.group(1) or ""), old_root, home), text)
+    tmp = path + ".raye-tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(new)
+    os.chmod(tmp, os.stat(path).st_mode & 0o7777)
+    os.replace(tmp, path)
+    return True
+
+
+# the files that carry paths, per app, below the new home
+TEXT_FIXES = {
+    "com.valvesoftware.Steam": [".local/share/Steam/steamapps/libraryfolders.vdf",
+                                ".local/share/Steam/config/libraryfolders.vdf",
+                                ".local/share/Steam/config/config.vdf"],
+    "com.heroicgameslauncher.hgl": [".config/heroic/config.json", ".config/heroic/store/config.json",
+                                    ".config/heroic/GamesConfig/*.json", ".config/heroic/legendaryConfig/legendary/config.ini"],
+}
+
+
+def fix_texts(app_id, home):
+    old_root = os.path.join(home, ".var", "app", app_id)
+    for pattern in TEXT_FIXES.get(app_id, []):
+        folder, _, name = os.path.join(home, pattern).rpartition("/")
+        if "*" in name:
+            try:
+                files = [os.path.join(folder, f) for f in os.listdir(folder)
+                         if f.endswith(name.replace("*", ""))]
+            except OSError:
+                files = []
+        else:
+            files = [os.path.join(folder, name)]
+        for f in files:
+            rewrite_text(f, old_root, home)
+
+
+def running(app_id, proc="/proc"):
+    """True when one of the app's processes runs, for anyone."""
+    want = f"FLATPAK_ID={app_id}".encode()
+    for pid in os.listdir(proc):
+        if not pid.isdigit():
+            continue
+        try:
+            with open(os.path.join(proc, pid, "environ"), "rb") as f:
+                if want in f.read().split(b"\0"):
+                    return True
+        except OSError:
+            continue
+    return False
+
+
+# --- the run ----------------------------------------------------------------
+
+def load_state(path=STATE):
+    try:
+        with open(path) as f:
+            state = json.load(f)
+        if isinstance(state, dict):
+            state.setdefault("apps", {})
+            return state
+    except (OSError, ValueError):
+        pass
+    return {"done": False, "apps": {}}
+
+
+def save_state(state, path=STATE):
+    os.makedirs(os.path.dirname(path), mode=0o755, exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(state, f, indent=1, sort_keys=True)
+    os.replace(tmp, path)
+
+
+class System:
+    """What the run asks of the machine; the tests put their own."""
+    run = staticmethod(subprocess.run)
+
+    def flatpaks(self):
+        return system_flatpaks(self.run)
+
+    def archive(self):
+        return archive_packages()
+
+    def raye(self):
+        return raye_packages()
+
+    def foreign(self):
+        return foreign_packages()
+
+    def candidate(self, package):
+        return candidate(package, self.run)
+
+    def installed(self, package):
+        r = self.run(["dpkg-query", "-W", "-f", "${db:Status-Abbrev}", package], capture_output=True, text=True,
+                     stdin=subprocess.DEVNULL)
+        return r.returncode == 0 and r.stdout.startswith("ii")
+
+    def install(self, package, through_helper):
+        env = dict(os.environ, DEBIAN_FRONTEND="noninteractive")
+        if through_helper:
+            cmd = [EXTRA_HELPER, "install", package]
+        else:
+            cmd = ["apt-get", "install", "-y", "-q", "--no-remove", "-o", "DPkg::Lock::Timeout=600", package]
+        return self.run(cmd, env=env, stdin=subprocess.DEVNULL).returncode == 0
+
+    def remove(self, package):
+        env = dict(os.environ, DEBIAN_FRONTEND="noninteractive")
+        return self.run(["apt-get", "remove", "-y", "-q", "-o", "DPkg::Lock::Timeout=600", package], env=env,
+                        stdin=subprocess.DEVNULL).returncode == 0
+
+    def uninstall_flatpak(self, ref):
+        # no --delete-data: the folder in each home stays
+        return self.run(["flatpak", "uninstall", "--system", "-y", "--noninteractive", ref],
+                        stdin=subprocess.DEVNULL).returncode == 0
+
+    def people(self):
+        return people()
+
+    def running(self, app_id):
+        return running(app_id)
+
+    def as_person(self, uid, gid, home, work):
+        return as_person(uid, gid, home, work)
+
+    def tell(self, name, uid, gid, home, entries):
+        write_note(uid, gid, home, entries, self)
+
+
+def write_note(uid, gid, home, entries, system):
+    def work():
+        path = os.path.join(home, NOTE)
+        os.makedirs(os.path.dirname(path), mode=0o700, exist_ok=True)
+        try:
+            with open(path) as f:
+                note = json.load(f)
+        except (OSError, ValueError):
+            note = {"shown": False, "apps": []}
+        note["shown"] = False
+        note["apps"] = [a for a in note.get("apps", []) if a.get("id") not in {e["id"] for e in entries}] + entries
+        tmp = path + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(note, f, indent=1)
+        os.replace(tmp, path)
+        return True
+    system.as_person(uid, gid, home, work)
+
+
+def choose(app_id, version, system, archive, raye, foreign):
+    """(package, through Raye's helper) for a Flatpak, or (None, why)."""
+    key = app_key(app_id)
+    named = {app: package for package, app in foreign.items() if app}
+    if key in named:
+        package = named[key]
+    elif key in archive:
+        package = archive[key]
+    elif key in raye:
+        # its makers' .deb: the helper downloads and checks it
+        return (raye[key], True), None
+    else:
+        return None, "flatpak-only"
+    through = package in foreign
+    available, snap = system.candidate(package)
+    if not available or snap:
+        return None, "flatpak-only"
+    mine, theirs = major(available), major(version)
+    if not through and mine is not None and theirs is not None and mine < theirs:
+        return None, "older"
+    return (package, through), None
+
+
+def migrate_app(app_id, ref, version, system, archive, raye, foreign, log=log):
+    """'moved', 'kept' (stays a Flatpak, for good), or 'later'."""
+    chosen, why = choose(app_id, version, system, archive, raye, foreign)
+    if chosen is None:
+        return "kept", why, None
+    package, through = chosen
+    if system.running(app_id):
+        return "later", "running", package
+    plans = []
+    for name, uid, gid, home in system.people():
+        moves, why = plan_home(home, app_id)
+        if moves is None:
+            log(f"{app_id} stays a Flatpak: {home} ({why})")
+            return "kept", why, package
+        if moves:
+            plans.append((name, uid, gid, home, moves))
+    had = system.installed(package)
+    if not had and not system.install(package, through):
+        return "later", "install", package
+    if system.running(app_id):
+        if not had:
+            system.remove(package)
+        return "later", "running", package
+    done = []
+    for name, uid, gid, home, moves in plans:
+        def work(moves=moves, home=home):
+            journal = []
+            try:
+                return apply_moves(moves, journal)
+            except OSError as e:
+                log(f"{app_id}: {home}: {e}")
+                put_back(journal)
+                return False
+
+        if not system.as_person(uid, gid, home, work):
+            # every home back as it was, and the package away
+            for _, puid, pgid, phome, pmoves in done:
+                system.as_person(puid, pgid, phome, lambda m=pmoves: (put_back(m), True)[1])
+            if not had:
+                system.remove(package)
+            return "kept", "move", package
+        done.append((name, uid, gid, home, moves))
+    # everything moved: links and paths that named the old places
+    for _, uid, gid, home, moves in done:
+        old_root = os.path.join(home, ".var", "app", app_id)
+        system.as_person(uid, gid, home, lambda m=moves, h=home, o=old_root:
+                         (fix_links([d for _, d in m], o, h), fix_texts(app_id, h), True)[2])
+    if not system.uninstall_flatpak(ref):
+        log(f"{app_id}: the Flatpak could not be uninstalled; the package is there too")
+    return "moved", None, package
+
+
+def run(system=None, state_path=STATE, pending=PENDING, now=time.time):
+    system = system or System()
+    state = load_state(state_path)
+    if state.get("done"):
+        return 0
+    archive, raye, foreign = system.archive(), system.raye(), system.foreign()
+    left = False
+    told = {}
+    for app_id, ref, version in system.flatpaks():
+        entry = state["apps"].get(app_id, {})
+        if entry.get("result") in ("moved", "kept"):
+            continue
+        result, why, package = migrate_app(app_id, ref, version, system, archive, raye, foreign)
+        attempts = entry.get("attempts", 0) + (1 if result == "later" else 0)
+        if result == "later" and attempts >= MAX_ATTEMPTS:
+            result, why = "kept", why or "later"
+        state["apps"][app_id] = {"result": result, "why": why, "package": package, "attempts": attempts,
+                                 "at": int(now())}
+        log(f"{app_id}: {result}" + (f" ({why})" if why else "") + (f" -> {package}" if package else ""))
+        if result == "later":
+            left = True
+        elif package and (result == "moved" or why in ("taken", "settings", "disk", "move")):
+            told[app_id] = {"id": app_id, "result": result, "why": why, "package": package}
+    state["done"] = not left
+    save_state(state, state_path)
+    if told:
+        for name, uid, gid, home in system.people():
+            mine = [e for e in told.values() if os.path.isdir(os.path.join(home, ".var", "app", e["id"]))]
+            if mine:
+                system.tell(name, uid, gid, home, mine)
+    if state["done"]:
+        try:
+            os.unlink(pending)
+        except FileNotFoundError:
+            pass
+    return 0
+
+
+def plan(system=None):
+    system = system or System()
+    archive, raye, foreign = system.archive(), system.raye(), system.foreign()
+    for app_id, ref, version in system.flatpaks():
+        chosen, why = choose(app_id, version, system, archive, raye, foreign)
+        if chosen is None:
+            print(f"{app_id}\tkeep\t{why}")
+            continue
+        homes = []
+        for name, uid, gid, home in system.people():
+            moves, why = plan_home(home, app_id)
+            homes.append(f"{name}:{'keep ' + why if moves is None else len(moves)}")
+        print(f"{app_id}\t{chosen[0]}\t{' '.join(homes)}")
+    return 0
+
+
+# --- the message at sign-in -------------------------------------------------
+
+def note_text(apps, french=False):
+    moved = [a["id"] for a in apps if a.get("result") == "moved"]
+    kept = [a["id"] for a in apps if a.get("result") == "kept"]
+    names = lambda ids: ", ".join(i.rsplit(".", 1)[-1] for i in ids)  # noqa: E731
+    lines = []
+    if moved:
+        lines.append(("Ces applis viennent maintenant des paquets de Raye Linux, avec vos réglages, vos fichiers et vos jeux : "
+                      if french else "These apps now come from Raye Linux's packages, with your settings, files and games: ")
+                     + names(moved) + ".")
+    if kept:
+        lines.append(("Ces applis restent des Flatpak, pour ne rien perdre : " if french
+                      else "These apps stay Flatpaks, so nothing of yours is lost: ") + names(kept) + ".")
+    return " ".join(lines)
+
+
+def note(env=os.environ, notify=None):
+    home = env.get("HOME", "")
+    path = os.path.join(home, NOTE)
+    try:
+        with open(path) as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return 0
+    if data.get("shown") or not data.get("apps"):
+        return 0
+    french = env.get("LANGUAGE", env.get("LANG", "")).startswith("fr")
+    text = note_text(data["apps"], french)
+    title = "Vos applis sont passées aux paquets de Raye" if french else "Your apps moved to Raye's packages"
+    send = notify or (lambda t, b: subprocess.run(["notify-send", "--app-name=Raye Store", "--icon=org.raye.store",
+                                                   "--expire-time=0", t, b], stdin=subprocess.DEVNULL).returncode == 0)
+    if text and send(title, text):
+        data["shown"] = True
+        tmp = path + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(data, f, indent=1)
+        os.replace(tmp, path)
+    return 0
+
+
+def main(argv):
+    if len(argv) != 2 or argv[1] not in ("run", "plan", "note"):
+        print(__doc__.strip(), file=sys.stderr)
+        return 2
+    if argv[1] == "note":
+        if os.geteuid() == 0:
+            return 0
+        return note()
+    if os.geteuid() != 0:
+        print("raye-store-migrate: run and plan need root", file=sys.stderr)
+        return 2
+    return run() if argv[1] == "run" else plan()
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

@@ -12,6 +12,7 @@
 #include <QHash>
 #include <QList>
 #include <QObject>
+#include <QSet>
 #include <QPointer>
 #include <QStringList>
 #include <QVariantMap>
@@ -243,6 +244,10 @@ public:
 
     // the command of the flatpak / pkgcli fallback, public for the tests
     static QStringList command(const QString &verb, const QString &source, const QString &ref);
+    // the archive packages apt-foreign.json lists: installed through Raye's
+    // helper, which adds the architecture they need first
+    static QSet<QString> foreignArchitecturePackages(const QByteArray &json);
+    static bool needsForeignArchitecture(const QString &package);
     // a ref the given source can take: never an option, never a path
     static bool validRef(const QString &source, const QString &ref);
     // the reason hidden in a backend's message

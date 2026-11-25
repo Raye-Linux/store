@@ -23,5 +23,19 @@ if [ "$1" = configure ]; then
             flatpak override --system "$option" || true
         done < "$overrides"
     fi
+
+    # Once, with the update that brings it: the Store's Flatpaks move to
+    # their packages (raye-store-migrate.service, at the next start). A new
+    # install, or an update from a version that already had it, has
+    # nothing to move, ever.
+    state=/var/lib/raye-store
+    if [ ! -e "$state/flatpak-to-apt.json" ] && [ ! -e "$state/flatpak-to-apt.pending" ]; then
+        mkdir -p "$state"
+        if [ -n "$2" ]; then
+            : > "$state/flatpak-to-apt.pending"
+        else
+            printf '{"done": true, "apps": {}}\n' > "$state/flatpak-to-apt.json"
+        fi
+    fi
 fi
 #DEBHELPER#

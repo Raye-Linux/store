@@ -331,7 +331,7 @@ bool canInstallWindowsPrograms()
 }
 
 // bump when App, Feeds or what fills them changes
-constexpr int kCacheFormat = 4;
+constexpr int kCacheFormat = 5;
 
 Loaded loadCached()
 {
@@ -376,13 +376,24 @@ Loaded loadEverything(const QByteArray &sources)
             continue; // nothing to install it from
         const QString key = appKey(app.id);
         auto it = byId.find(key);
-        if (it == byId.end() || preferOver(app, *it))
+        if (it == byId.end()) {
             byId.insert(key, app);
+        } else if (preferOver(app, *it)) {
+            // the same app twice: one entry with both ways to install it
+            mergeFormats(app, *it);
+            *it = app;
+        } else {
+            mergeFormats(*it, app);
+        }
     }
-    // Raye's own entries come last so Flathub or the archive win a tie
+    // Raye's own entries: a .deb or an AppImage from the makers of an app
+    // Flathub or the archive has too is one more way to install it
     for (const App &extra : loadExtras()) {
-        if (!byId.contains(appKey(extra.id)))
+        auto it = byId.find(appKey(extra.id));
+        if (it == byId.end())
             byId.insert(appKey(extra.id), extra);
+        else
+            mergeFormats(*it, extra);
     }
     const QString windowsData = windowsDataFile();
     const WindowsListing windows = readWindowsListing(readSmall(windowsData), QFileInfo(windowsData).absolutePath() + QStringLiteral("/icons"),
@@ -414,6 +425,9 @@ Loaded loadEverything(const QByteArray &sources)
     for (App &app : out.apps)
         app.listed = isListed(app, allow);
     hideArchiveTwins(out.apps);
+    // listed with the words of the most complete entry, installed the best way
+    for (App &app : out.apps)
+        chooseFormat(app, {});
     // a stable base order; the rows sort themselves
     std::sort(out.apps.begin(), out.apps.end(), [](const App &a, const App &b) {
         return a.name.compare(b.name, Qt::CaseInsensitive) < 0;
@@ -530,6 +544,10 @@ void readInstalledNow(InstalledNow &now)
     if (identity.open(QIODevice::ReadOnly))
         now.part.hiddenLaunchers = identityHiddenLaunchers(identity.readAll());
     now.part.launcherPackages = launcherPackagesNow(now.launchers);
+    // AppImages the Store put in the person's folder (raye-store-appimage)
+    const QDir images(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + QStringLiteral("/raye-store/appimages"));
+    for (const QString &file : images.entryList({QStringLiteral("*.AppImage")}, QDir::Files))
+        found.insert(QStringLiteral("appimage:") + file.chopped(int(sizeof(".AppImage")) - 1));
     // Windows programs: a space with at least one program in it
     const QString tool = QStandardPaths::findExecutable(QStringLiteral("raye-windows"));
     if (!tool.isEmpty()) {
@@ -659,6 +677,8 @@ static QDataStream &operator>>(QDataStream &s, FeedEntry &v)
 {
     return s >> v.installs >> v.trending >> v.verified >> v.updatedAt >> v.addedAt;
 }
+static QDataStream &operator<<(QDataStream &s, const AppFormat &v) { return s << v.source << v.ref << v.desktopId; }
+static QDataStream &operator>>(QDataStream &s, AppFormat &v) { return s >> v.source >> v.ref >> v.desktopId; }
 static QDataStream &operator<<(QDataStream &s, const Rating &v) { return s << v.average << v.count << v.histogram; }
 static QDataStream &operator>>(QDataStream &s, Rating &v) { return s >> v.average >> v.count >> v.histogram; }
 
@@ -671,7 +691,7 @@ static Stream &appFields(Stream &s, A &a)
       % a.brandLight % a.brandDark % a.homepage % a.help % a.donate % a.bugtracker % a.licenseUrl % a.desktopId % a.isFree
       % a.preview % a.noDisplay % a.windowsState % a.windowsNote % a.windowsAntiCheat % a.downloadSize % a.downloadPage
       % a.verified % a.popularity % a.trending % a.updatedAt % a.addedAt % a.ratingAvg % a.ratingCount
-      % a.ratingHistogram % a.listed % a.replaces;
+      % a.ratingHistogram % a.listed % a.replaces % a.formats;
     return s;
 }
 
@@ -783,8 +803,13 @@ QList<App> parseExtras(const QByteArray &json, bool french)
         const QJsonObject o = v.toObject();
         const QString url = o.value(QStringLiteral("url")).toString();
         const QString pkg = o.value(QStringLiteral("package")).toString();
-        if (!url.startsWith(QLatin1String("https://")) || !sha256.match(o.value(QStringLiteral("sha256")).toString()).hasMatch()
-            || !isPackageName(pkg))
+        const bool deb = url.startsWith(QLatin1String("https://")) && sha256.match(o.value(QStringLiteral("sha256")).toString()).hasMatch()
+            && isPackageName(pkg);
+        // the makers' AppImage: {"url": "https://...", "sha256": "..."}
+        const QJsonObject imageJson = o.value(QStringLiteral("appimage")).toObject();
+        const bool appImage = imageJson.value(QStringLiteral("url")).toString().startsWith(QLatin1String("https://"))
+            && sha256.match(imageJson.value(QStringLiteral("sha256")).toString()).hasMatch();
+        if (!deb && !appImage)
             continue;
         App app;
         app.id = o.value(QStringLiteral("id")).toString();
@@ -804,13 +829,25 @@ QList<App> parseExtras(const QByteArray &json, bool french)
             app.desktopId = desktop;
         app.developer = o.value(QStringLiteral("developer")).toString();
         app.license = o.value(QStringLiteral("license")).toString();
-        app.source = QStringLiteral("raye");
-        app.ref = pkg;
         for (const QJsonValue &c : o.value(QStringLiteral("categories")).toArray())
             app.categories.append(c.toString());
         app.preview = o.value(QStringLiteral("preview")).toBool();
-        if (!app.id.isEmpty() && !app.name.isEmpty())
+        if (app.id.isEmpty() || app.name.isEmpty())
+            continue;
+        App image = app;
+        image.source = QStringLiteral("appimage");
+        image.ref = QStringLiteral("appimage:") + appKey(app.id);
+        // the launcher raye-store-appimage writes for it
+        image.desktopId = QStringLiteral("raye-appimage-") + appKey(app.id) + QStringLiteral(".desktop");
+        if (deb) {
+            app.source = QStringLiteral("raye");
+            app.ref = pkg;
+            if (appImage)
+                mergeFormats(app, image);
             apps.append(app);
+        } else {
+            apps.append(image);
+        }
     }
     return apps;
 }
@@ -818,6 +855,67 @@ QList<App> parseExtras(const QByteArray &json, bool french)
 bool preferOver(const App &candidate, const App &current)
 {
     return candidate.source == QLatin1String("flatpak") && current.source != QLatin1String("flatpak");
+}
+
+int formatRank(const QString &source)
+{
+    static const QStringList order{QStringLiteral("apt"), QStringLiteral("raye"), QStringLiteral("flatpak"),
+                                   QStringLiteral("appimage")};
+    const int rank = int(order.indexOf(source));
+    return rank < 0 ? int(order.size()) : rank;
+}
+
+namespace {
+QList<AppFormat> formatsOf(const App &app)
+{
+    if (!app.formats.isEmpty())
+        return app.formats;
+    if (app.ref.isEmpty())
+        return {};
+    return {AppFormat{app.source, app.ref, app.desktopId}};
+}
+} // namespace
+
+void mergeFormats(App &into, const App &other)
+{
+    QList<AppFormat> all = formatsOf(into);
+    for (const AppFormat &f : formatsOf(other)) {
+        const bool known = std::any_of(all.cbegin(), all.cend(), [&f](const AppFormat &g) { return g.source == f.source; });
+        if (!known)
+            all.append(f);
+    }
+    std::stable_sort(all.begin(), all.end(), [](const AppFormat &a, const AppFormat &b) {
+        return formatRank(a.source) < formatRank(b.source);
+    });
+    into.formats = all.size() > 1 ? all : QList<AppFormat>();
+    // what the page shows: filled in from the other where this one has nothing
+    if (into.desktopId.isEmpty())
+        into.desktopId = other.desktopId;
+    if (into.homepage.isEmpty())
+        into.homepage = other.homepage;
+    if (into.screenshots.isEmpty() && into.screenshot.isEmpty()) {
+        into.screenshots = other.screenshots;
+        into.screenshot = other.screenshot;
+    }
+}
+
+bool chooseFormat(App &app, const QSet<QString> &installed)
+{
+    if (app.formats.size() < 2)
+        return false;
+    const AppFormat *pick = &app.formats.first();
+    for (const AppFormat &f : std::as_const(app.formats)) {
+        if (installed.contains(f.ref)) {
+            pick = &f;
+            break;
+        }
+    }
+    if (app.source == pick->source && app.ref == pick->ref && app.desktopId == pick->desktopId)
+        return false;
+    app.source = pick->source;
+    app.ref = pick->ref;
+    app.desktopId = pick->desktopId;
+    return true;
 }
 
 IconChoice pickIcon(const QList<IconCandidate> &candidates)
@@ -1165,7 +1263,9 @@ void applyFeeds(QList<App> &apps, const Feeds &feeds, const QHash<QString, qint6
         aptTop = qMax(aptTop, n);
     for (App &app : apps) {
         const QString key = appKey(app.id);
-        if (app.source == QLatin1String("flatpak")) {
+        const bool onFlathub = app.source == QLatin1String("flatpak")
+            || std::any_of(app.formats.cbegin(), app.formats.cend(), [](const AppFormat &f) { return f.source == QLatin1String("flatpak"); });
+        if (onFlathub) {
             const auto it = feeds.apps.constFind(key);
             if (it != feeds.apps.constEnd()) {
                 app.popularity = it->installs;
@@ -1430,11 +1530,17 @@ void Catalog::setInstalled(QSet<QString> refs, bool partChanged)
     const QHash<QString, QString> copiesBefore = m_systemCopies;
     const bool same = refs == m_installed;
     m_installed = std::move(refs);
+    // an app on this PC shows the way it was installed: that is the one
+    // the Library updates and Uninstall removes
+    bool switched = false;
+    for (App &app : m_apps)
+        switched |= chooseFormat(app, m_installed);
     findSystemCopies();
-    if (same && copiesBefore == m_systemCopies && !partChanged)
+    if (same && copiesBefore == m_systemCopies && !partChanged && !switched)
         return;
     if (!m_apps.isEmpty())
-        Q_EMIT dataChanged(index(0), index(int(m_apps.size()) - 1), {InstalledRole, SystemCopyRole, LibraryRole});
+        Q_EMIT dataChanged(index(0), index(int(m_apps.size()) - 1),
+                           {InstalledRole, SystemCopyRole, LibraryRole, SourceRole, RefRole, DesktopIdRole, FormatsRole});
     Q_EMIT installedChanged();
 }
 
@@ -1492,10 +1598,15 @@ void Catalog::setSystemLaunchers(QList<SystemLauncher> launchers)
 void Catalog::findSystemCopies()
 {
     m_systemCopies.clear();
-    if (m_launchers.isEmpty())
-        return;
     for (const App &app : std::as_const(m_apps)) {
-        if (m_installed.contains(app.ref))
+        if (m_installed.contains(app.ref)) {
+            // shown as its package, and that package is a part of Raye:
+            // the system's copy, never the Store's to remove
+            if (app.source == QLatin1String("apt") && !app.formats.isEmpty() && m_systemPart.packages.contains(app.ref))
+                m_systemCopies.insert(app.ref, app.desktopId.isEmpty() ? app.ref + QStringLiteral(".desktop") : app.desktopId);
+            continue;
+        }
+        if (m_launchers.isEmpty())
             continue;
         const QString launcher = systemLauncherFor(app, m_launchers);
         if (!launcher.isEmpty())
@@ -1546,6 +1657,8 @@ void Catalog::setApps(QList<App> apps)
 {
     beginResetModel();
     m_apps = std::move(apps);
+    for (App &app : m_apps)
+        chooseFormat(app, m_installed);
     endResetModel();
 }
 
@@ -1670,6 +1783,13 @@ QVariant Catalog::data(const QModelIndex &index, int role) const
     case DownloadSizeRole: return a.downloadSize;
     case WindowsAntiCheatRole: return a.windowsAntiCheat;
     case ReplacesRole: return a.replaces;
+    case FormatsRole: {
+        QVariantList list;
+        for (const AppFormat &f : a.formats)
+            list.append(QVariantMap{{QStringLiteral("source"), f.source}, {QStringLiteral("ref"), f.ref},
+                                    {QStringLiteral("desktopId"), f.desktopId}, {QStringLiteral("installed"), isInstalled(f.ref)}});
+        return list;
+    }
     }
     return {};
 }
@@ -1712,7 +1832,7 @@ QHash<int, QByteArray> Catalog::roleNames() const
             {RatingCountRole, "ratingCount"}, {RatingHistogramRole, "ratingHistogram"},
             {KindRole, "kind"}, {ListedRole, "listed"}, {WindowsStateRole, "windowsState"},
             {WindowsNoteRole, "windowsNote"}, {DownloadSizeRole, "downloadSize"},
-            {WindowsAntiCheatRole, "windowsAntiCheat"}, {ReplacesRole, "replaces"}};
+            {WindowsAntiCheatRole, "windowsAntiCheat"}, {ReplacesRole, "replaces"}, {FormatsRole, "formats"}};
 }
 
 CatalogFilter::CatalogFilter(QObject *parent)

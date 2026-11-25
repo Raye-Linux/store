@@ -318,6 +318,190 @@ private Q_SLOTS:
         QCOMPARE(f.rowCount(), 1);
     }
 
+    // --- one listing, several ways to install it (APT first)
+
+    void aptIsTheDefaultFormat()
+    {
+        App fp = listed(QStringLiteral("org.gimp.GIMP"), QStringLiteral("GIMP"));
+        fp.ref = QStringLiteral("app/org.gimp.GIMP/x86_64/stable");
+        fp.desktopId = QStringLiteral("org.gimp.GIMP.desktop");
+        fp.screenshots = {{QStringLiteral("t.png"), QStringLiteral("f.png"), QStringLiteral("Edit")}};
+        App deb = make(QStringLiteral("org.gimp.GIMP"), QStringLiteral("GIMP"), QStringLiteral("apt"), QStringLiteral("gimp"));
+        deb.desktopId = QStringLiteral("gimp.desktop");
+        App merged = fp;
+        mergeFormats(merged, deb);
+        QCOMPARE(merged.formats.size(), 2);
+        QCOMPARE(merged.formats.at(0).source, QStringLiteral("apt"));
+        QCOMPARE(merged.formats.at(1).source, QStringLiteral("flatpak"));
+        // the words and pictures stay Flathub's
+        QCOMPARE(merged.screenshots.size(), 1);
+        // nothing on this PC: the package is what Install brings
+        QVERIFY(chooseFormat(merged, {}));
+        QCOMPARE(merged.source, QStringLiteral("apt"));
+        QCOMPARE(merged.ref, QStringLiteral("gimp"));
+        QCOMPARE(merged.desktopId, QStringLiteral("gimp.desktop"));
+        QVERIFY(!chooseFormat(merged, {}));
+        // the Flatpak on this PC: the page shows that one, which the Library updates
+        QVERIFY(chooseFormat(merged, {QStringLiteral("app/org.gimp.GIMP/x86_64/stable")}));
+        QCOMPARE(merged.source, QStringLiteral("flatpak"));
+        QCOMPARE(merged.desktopId, QStringLiteral("org.gimp.GIMP.desktop"));
+        // merged the other way round, the same order
+        App other = deb;
+        mergeFormats(other, fp);
+        QCOMPARE(other.formats, merged.formats);
+        // one way only: nothing to choose
+        App alone = deb;
+        QVERIFY(!chooseFormat(alone, {}));
+        QVERIFY(alone.formats.isEmpty());
+    }
+
+    void formatRanks()
+    {
+        QVERIFY(formatRank(QStringLiteral("apt")) < formatRank(QStringLiteral("raye")));
+        QVERIFY(formatRank(QStringLiteral("raye")) < formatRank(QStringLiteral("flatpak")));
+        QVERIFY(formatRank(QStringLiteral("flatpak")) < formatRank(QStringLiteral("appimage")));
+        QVERIFY(formatRank(QStringLiteral("appimage")) < formatRank(QStringLiteral("windows")));
+    }
+
+    // the makers' .deb and AppImage, next to the Flatpak
+    void extrasBringDebAndAppImage()
+    {
+        const QByteArray json =
+            "{\"apps\":["
+            "{\"id\":\"com.heroicgameslauncher.hgl\",\"name\":\"Heroic\",\"summary\":\"Games\",\"package\":\"heroic\",\"url\":\"https://example.org/h.deb\",\"sha256\":\"46aa36778f16d98a86823fc42fcb7ef47efab346ff19380165201aa373ebf70a\","
+            "\"appimage\":{\"url\":\"https://example.org/h.AppImage\",\"sha256\":\"1664fc3c8e746325f049273272a0eae5a7f653bd3eb4534c2e2a26ef90086e99\"}},"
+            "{\"id\":\"org.example.OnlyImage\",\"name\":\"Only\",\"summary\":\"One file\","
+            "\"appimage\":{\"url\":\"https://example.org/o.AppImage\",\"sha256\":\"1664fc3c8e746325f049273272a0eae5a7f653bd3eb4534c2e2a26ef90086e99\"}},"
+            "{\"id\":\"org.example.Plain\",\"name\":\"Plain\",\"summary\":\"No https\","
+            "\"appimage\":{\"url\":\"http://example.org/p.AppImage\",\"sha256\":\"1664fc3c8e746325f049273272a0eae5a7f653bd3eb4534c2e2a26ef90086e99\"}}"
+            "]}";
+        const QList<App> apps = parseExtras(json);
+        QCOMPARE(apps.size(), 2);
+        const App heroic = apps.at(0);
+        QCOMPARE(heroic.source, QStringLiteral("raye"));
+        QCOMPARE(heroic.formats.size(), 2);
+        QCOMPARE(heroic.formats.at(1).source, QStringLiteral("appimage"));
+        QCOMPARE(heroic.formats.at(1).ref, QStringLiteral("appimage:com.heroicgameslauncher.hgl"));
+        QCOMPARE(heroic.formats.at(1).desktopId, QStringLiteral("raye-appimage-com.heroicgameslauncher.hgl.desktop"));
+        QCOMPARE(apps.at(1).source, QStringLiteral("appimage"));
+        QCOMPARE(apps.at(1).ref, QStringLiteral("appimage:org.example.OnlyImage"));
+
+        // with the Flathub entry: .deb first, Flatpak, then AppImage
+        App fp = listed(QStringLiteral("com.heroicgameslauncher.hgl"), QStringLiteral("Heroic Games Launcher"));
+        mergeFormats(fp, heroic);
+        QCOMPARE(fp.formats.size(), 3);
+        QCOMPARE(fp.formats.at(0).source, QStringLiteral("raye"));
+        QCOMPARE(fp.formats.at(1).source, QStringLiteral("flatpak"));
+        QCOMPARE(fp.formats.at(2).source, QStringLiteral("appimage"));
+        QCOMPARE(fp.name, QStringLiteral("Heroic Games Launcher"));
+        chooseFormat(fp, {});
+        QCOMPARE(fp.ref, QStringLiteral("heroic"));
+    }
+
+    // the model follows what is installed, and hands the page every format
+    void catalogShowsTheInstalledFormat()
+    {
+        App fp = listed(QStringLiteral("com.valvesoftware.Steam"), QStringLiteral("Steam"));
+        fp.ref = QStringLiteral("app/com.valvesoftware.Steam/x86_64/stable");
+        App deb = make(QStringLiteral("com.valvesoftware.Steam.desktop"), QStringLiteral("Steam"), QStringLiteral("apt"),
+                       QStringLiteral("steam-installer"));
+        deb.desktopId = QStringLiteral("steam.desktop");
+        mergeFormats(fp, deb);
+        Catalog catalog;
+        catalog.setApps({fp});
+        QVariantMap m = catalog.find(QStringLiteral("com.valvesoftware.Steam"));
+        QCOMPARE(m.value(QStringLiteral("source")).toString(), QStringLiteral("apt"));
+        QCOMPARE(m.value(QStringLiteral("ref")).toString(), QStringLiteral("steam-installer"));
+        QVariantList formats = m.value(QStringLiteral("formats")).toList();
+        QCOMPARE(formats.size(), 2);
+        QCOMPARE(formats.at(1).toMap().value(QStringLiteral("source")).toString(), QStringLiteral("flatpak"));
+        QVERIFY(!formats.at(1).toMap().value(QStringLiteral("installed")).toBool());
+
+        QSignalSpy changed(&catalog, &QAbstractItemModel::dataChanged);
+        catalog.setInstalled({QStringLiteral("app/com.valvesoftware.Steam/x86_64/stable")});
+        QVERIFY(!changed.isEmpty());
+        m = catalog.find(QStringLiteral("com.valvesoftware.Steam"));
+        QCOMPARE(m.value(QStringLiteral("source")).toString(), QStringLiteral("flatpak"));
+        QVERIFY(m.value(QStringLiteral("installed")).toBool());
+        QVERIFY(m.value(QStringLiteral("inLibrary")).toBool());
+        QVERIFY(m.value(QStringLiteral("formats")).toList().at(1).toMap().value(QStringLiteral("installed")).toBool());
+        // removed: back to the package
+        catalog.setInstalled({});
+        QCOMPARE(catalog.find(QStringLiteral("com.valvesoftware.Steam")).value(QStringLiteral("source")).toString(),
+                 QStringLiteral("apt"));
+    }
+
+    // Kate is both on Flathub and a part of Raye: shown as the system's
+    // copy, which the Store never offers to remove
+    void rayesOwnPackageIsTheSystemCopy()
+    {
+        App fp = listed(QStringLiteral("org.kde.kate"), QStringLiteral("Kate"));
+        App deb = make(QStringLiteral("org.kde.kate"), QStringLiteral("Kate"), QStringLiteral("apt"), QStringLiteral("kate"));
+        deb.desktopId = QStringLiteral("org.kde.kate.desktop");
+        mergeFormats(fp, deb);
+        Catalog catalog;
+        catalog.setApps({fp});
+        SystemPart part;
+        part.packages = {QStringLiteral("kate")};
+        catalog.setSystemPart(part);
+        catalog.setInstalled({QStringLiteral("kate")});
+        QCOMPARE(catalog.systemCopy(QStringLiteral("kate")), QStringLiteral("org.kde.kate.desktop"));
+        QVERIFY(!catalog.inLibrary(QStringLiteral("kate")));
+        Installer installer;
+        installer.setCatalog(&catalog);
+        QCOMPARE(installer.queue(QStringLiteral("remove"), catalog.find(QStringLiteral("org.kde.kate"))), 0);
+        // the person's own package stays theirs to remove
+        catalog.setSystemPart({});
+        QVERIFY(catalog.systemCopy(QStringLiteral("kate")).isEmpty());
+    }
+
+    void cacheKeepsTheFormats()
+    {
+        App a = listed(QStringLiteral("org.gimp.GIMP"), QStringLiteral("GIMP"));
+        mergeFormats(a, make(QStringLiteral("org.gimp.GIMP"), QStringLiteral("GIMP"), QStringLiteral("apt"), QStringLiteral("gimp")));
+        const QByteArray bytes = encodeCatalog({a}, {}, {}, QStringLiteral("s"));
+        QList<App> apps;
+        Feeds feeds;
+        QStringList order;
+        QVERIFY(decodeCatalog(bytes, QStringLiteral("s"), apps, feeds, order));
+        QCOMPARE(apps.first().formats, a.formats);
+    }
+
+    // a package shown first still counts its Flathub installs
+    void aptShownKeepsFlathubPopularity()
+    {
+        App a = listed(QStringLiteral("org.gimp.GIMP"), QStringLiteral("GIMP"));
+        mergeFormats(a, make(QStringLiteral("org.gimp.GIMP"), QStringLiteral("GIMP"), QStringLiteral("apt"), QStringLiteral("gimp")));
+        chooseFormat(a, {});
+        QCOMPARE(a.source, QStringLiteral("apt"));
+        Feeds feeds;
+        feeds.apps.insert(QStringLiteral("org.gimp.GIMP"), FeedEntry{5000, 1.5, true, 0, 0});
+        QList<App> apps{a};
+        applyFeeds(apps, feeds, {{QStringLiteral("gimp"), 10}});
+        QCOMPARE(apps.first().popularity, qint64(5000));
+        QVERIFY(apps.first().verified);
+    }
+
+    void appImageAndForeignCommands()
+    {
+        QCOMPARE(Installer::command(QStringLiteral("install"), QStringLiteral("appimage"), QStringLiteral("appimage:org.x.Y")),
+                 (QStringList{QStringLiteral("/usr/libexec/raye-store-appimage"), QStringLiteral("install"), QStringLiteral("appimage:org.x.Y")}));
+        QVERIFY(Installer::validRef(QStringLiteral("appimage"), QStringLiteral("appimage:com.heroicgameslauncher.hgl")));
+        QVERIFY(!Installer::validRef(QStringLiteral("appimage"), QStringLiteral("appimage:../x")));
+        QVERIFY(!Installer::validRef(QStringLiteral("appimage"), QStringLiteral("--help")));
+        QCOMPARE(Installer::foreignArchitecturePackages("{\"packages\":{\"steam-installer\":{\"architectures\":[\"i386\"]},\"Bad Name\":{}}}"),
+                 QSet<QString>{QStringLiteral("steam-installer")});
+        QTemporaryDir dir;
+        QFile f(dir.filePath(QStringLiteral("apt-foreign.json")));
+        QVERIFY(f.open(QIODevice::WriteOnly));
+        f.write("{\"packages\":{\"steam-installer\":{\"architectures\":[\"i386\"]}}}");
+        f.close();
+        qputenv("RAYE_STORE_APT_FOREIGN", f.fileName().toUtf8());
+        QVERIFY(Installer::needsForeignArchitecture(QStringLiteral("steam-installer")));
+        QVERIFY(!Installer::needsForeignArchitecture(QStringLiteral("gimp")));
+        qunsetenv("RAYE_STORE_APT_FOREIGN");
+    }
+
     void archiveTwinLeavesTheListing()
     {
         App flathub = listed(QStringLiteral("org.chocolate_doom.ChocolateDoom"), QStringLiteral("Chocolate Doom"));
