@@ -12,6 +12,7 @@
 #pragma pop_macro("signals")
 
 #include "installer.h"
+#include "stdioguard.h"
 #include "windowsprograms.h"
 
 #include "applink.h"
@@ -985,7 +986,7 @@ bool Installer::open(const QVariantMap &app)
     if (command.isEmpty())
         return false;
     const QString program = command.takeFirst();
-    return QProcess::startDetached(program, command);
+    return RayeStdio::startDetached(program, command);
 }
 
 QStringList Installer::openCommand(const QVariantMap &app) const

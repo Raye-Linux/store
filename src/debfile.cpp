@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "debfile.h"
+#include "stdioguard.h"
 
 #include "installer.h"
 
@@ -203,14 +204,14 @@ bool DebFile::open()
     if (m_launcher.isEmpty())
         return false;
     // kstart waits for a window it may never see, and does not bring it up
-    return QProcess::startDetached(QStringLiteral("kioclient"), {QStringLiteral("exec"), m_launcher});
+    return RayeStdio::startDetached(QStringLiteral("kioclient"), {QStringLiteral("exec"), m_launcher});
 }
 
 bool DebFile::openInStore()
 {
     if (m_storeAppId.isEmpty() || m_storeCommand.isEmpty())
         return false;
-    return QProcess::startDetached(m_storeCommand.first(), m_storeCommand.mid(1) + QStringList{m_storeAppId});
+    return RayeStdio::startDetached(m_storeCommand.first(), m_storeCommand.mid(1) + QStringList{m_storeAppId});
 }
 
 QString DebFile::replacesText() const
