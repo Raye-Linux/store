@@ -408,8 +408,13 @@ def prepare(space, target, bar, popen=subprocess.Popen, tick=1.0, clock=time.mon
     """fetches what the program needs, as its first start would; how far
     it is cannot be known, so the bar creeps on, never to the end"""
     bar.phase("dependencies")
-    proc = popen([RUNNER, "--space", space, "--run", target, "--prepare"],
-                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    try:
+        proc = popen([RUNNER, "--space", space, "--run", target, "--prepare"],
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError as e:
+        # the program is installed all the same: its first start gets it ready
+        print("raye-store-windows: %s" % e, file=sys.stderr)
+        return 1
     shown, last = 0, clock()
     while True:
         try:

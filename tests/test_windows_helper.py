@@ -420,6 +420,23 @@ class TestWindowsHelper(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertEqual(lines[-1], "progress 100")
 
+    def test_no_runner_to_prepare_still_installed(self):
+        run = Runner(writes="Program Files/WinRAR/WinRAR.exe")
+        real = run.popen
+
+        def popen(argv, **kw):
+            if argv[1] == "--space":
+                raise FileNotFoundError(argv[0])
+            return real(argv, **kw)
+        lines = []
+        old, rsw.say = rsw.say, lines.append
+        try:
+            rc = rsw.install("winrar", self.quiet_program(), run=run, popen=popen, opener=FakeOpener(PAYLOAD), tick=0)
+        finally:
+            rsw.say = old
+        self.assertEqual(rc, 0)
+        self.assertEqual(lines[-1], "progress 100")
+
     def test_main_program_found_whatever_its_case(self):
         run = Runner(writes="Program Files/WinRAR/winrar.EXE")
         self.installed_with_lines(run, self.quiet_program())
