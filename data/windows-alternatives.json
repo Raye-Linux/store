@@ -69,6 +69,6 @@
         {"windows": "Ubisoft Connect", "words": ["Uplay", "Ubisoft"], "apps": ["net.lutris.Lutris", "com.usebottles.bottles"]},
         {"windows": "Rockstar Games Launcher", "words": ["Rockstar"], "apps": ["net.lutris.Lutris"]},
         {"windows": "Xbox", "words": ["Xbox app", "Xbox Cloud Gaming", "Game Pass"], "apps": ["io.github.unknownskl.greenlight"]},
-        {"windows": "Roblox", "words": ["Roblox Player"], "apps": ["org.vinegarhq.Sober"]}
+        {"windows": "Roblox", "words": ["Roblox Player"], "apps": ["org.quadrahq.Quadra", "org.vinegarhq.Sober"]}
     ]
 }

@@ -149,6 +149,36 @@
             "categories": [
                 "Game"
             ]
+        },
+        {
+            "id": "org.quadrahq.Quadra",
+            "name": "Quadra",
+            "summary": {
+                "en": "Play Roblox on Raye",
+                "fr": "Jouez à Roblox sur Raye"
+            },
+            "description": {
+                "en": "<p>Quadra installs Roblox's own player and runs it through Rosemary, then keeps both up to date. Sign in with your Roblox account and join your games; Raye turns on Game Mode while Roblox runs.</p><p>Quadra is made by its own small team, not by Roblox. Roblox can change its player at any time, so a game may stop starting until Quadra catches up.</p>",
+                "fr": "<p>Quadra installe le lecteur officiel de Roblox et le fait tourner grâce à Rosemary, puis garde les deux à jour. Connectez-vous avec votre compte Roblox et rejoignez vos jeux ; Raye active le mode jeu pendant que Roblox tourne.</p><p>Quadra est fait par sa propre petite équipe, pas par Roblox. Roblox peut changer son lecteur à tout moment : un jeu peut alors ne plus démarrer jusqu'à ce que Quadra suive.</p>"
+            },
+            "icon": "/usr/share/raye-store/icons/quadra.png",
+            "developer": "QuadraHQ",
+            "license": "GPL-3.0-only",
+            "homepage": "https://github.com/QuadraHQ/Quadra",
+            "keywords": [
+                "roblox",
+                "rosemary",
+                "games",
+                "launcher"
+            ],
+            "version": "0.51.0",
+            "appimage": {
+                "url": "https://github.com/QuadraHQ/Quadra/releases/download/v0.51.0/Quadra-v0.51.0-x86_64.AppImage",
+                "sha256": "e0c0e6a6cff7cb2f737f17a35763e9c819637f94104ee2bb7be2142316a41cc8"
+            },
+            "categories": [
+                "Game"
+            ]
         }
     ]
 }

@@ -23,6 +23,13 @@ License: other
  shown only to name that program in the Store. The names and icons are
  trademarks of their owners.
 
+Files: data/icons/quadra.png
+Copyright: the Quadra developers (QuadraHQ)
+License: GPL-3
+ Quadra's own icon, from its AppImage, shown to name Quadra in the Store.
+ On Debian systems, the complete text of the GNU General Public License
+ version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
 Files: *
 Copyright: 2026 techoraye
 License: GPL-3+

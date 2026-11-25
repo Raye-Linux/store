@@ -32,6 +32,9 @@ class TestExtras(unittest.TestCase):
 
     def test_downloads_are_pinned(self):
         for app in extras():
+            # an app that comes only as its makers' AppImage
+            if "url" not in app and "appimage" in app:
+                continue
             with self.subTest(app["id"]):
                 self.assertTrue(app["url"].startswith("https://"))
                 self.assertTrue(app["url"].endswith(".deb"))
@@ -61,6 +64,18 @@ class TestExtras(unittest.TestCase):
         self.assertEqual(heroic[0]["package"], "heroic")
         self.assertIn("appimage", heroic[0])
 
+    def test_quadra_comes_as_its_appimage_and_leads_roblox(self):
+        quadra = [a for a in extras() if a["id"] == "org.quadrahq.Quadra"]
+        self.assertEqual(len(quadra), 1)
+        self.assertNotIn("package", quadra[0])
+        self.assertEqual(quadra[0]["categories"], ["Game"])
+        image = quadra[0]["appimage"]
+        self.assertTrue(image["url"].startswith("https://github.com/QuadraHQ/Quadra/releases/download/"))
+        found = {alt["windows"]: alt["apps"] for alt in alternatives()}
+        self.assertEqual(found["Roblox"], ["org.quadrahq.Quadra", "org.vinegarhq.Sober"])
+        collections = (ROOT / "src" / "qml" / "ui" / "Collections.qml").read_text(encoding="utf-8")
+        self.assertIn('"org.quadrahq.Quadra", "org.vinegarhq.Sober"', collections)
+
     def test_foreign_architecture_list(self):
         listed = json.loads((DATA / "apt-foreign.json").read_text(encoding="utf-8"))["packages"]
         self.assertEqual(listed["steam-installer"]["architectures"], ["i386"])
@@ -69,7 +84,7 @@ class TestExtras(unittest.TestCase):
             self.assertTrue(set(entry["architectures"]) <= {"i386"})
 
     def test_one_entry_per_package(self):
-        packages = [a["package"] for a in extras()]
+        packages = [a["package"] for a in extras() if "package" in a]
         self.assertEqual(len(packages), len(set(packages)))
         ids = [a["id"] for a in extras()]
         self.assertEqual(len(ids), len(set(ids)))
