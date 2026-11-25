@@ -25,7 +25,7 @@ class TestPackaging(unittest.TestCase):
 
     def test_an_update_from_before_leaves_the_move_pending(self):
         with tempfile.TemporaryDirectory() as tmp:
-            self.run_postinst(tmp, "1.0~beta2.1")
+            self.run_postinst(tmp, "0.5.9")  # an update from an older release
             self.assertTrue(os.path.exists(os.path.join(tmp, "flatpak-to-apt.pending")))
             self.assertFalse(os.path.exists(os.path.join(tmp, "flatpak-to-apt.json")))
             # once done, a later update does not start it again
