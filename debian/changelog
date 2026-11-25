@@ -2,6 +2,22 @@ raye-store (1.0~rc1) resolute; urgency=medium
 
   * Open from the Store and the App Installer no longer fails for Electron
     apps.
+  * The Store shows each app once, with every way it comes: Raye Linux
+    package (APT), its makers' .deb, Flatpak or AppImage. The APT package is
+    installed by default; Flatpak is used only for apps that have no
+    package. Pick another format on the app's page.
+  * Steam installs from Raye Linux's packages, with the 32-bit libraries it
+    needs (and the 32-bit NVIDIA libraries when you use that driver).
+  * Heroic Games Launcher is in the Store as its makers' .deb, as a Flatpak
+    and as an AppImage.
+  * AppImages from the Store install for you only, in your own folder, with
+    no password.
+  * Once, after this update: apps you installed from the Store as Flatpaks
+    move to their package, with your settings, files and games (Steam games
+    included, wherever they are). Apps with no package, or that could lose
+    something, stay Flatpaks. A message tells you which apps moved.
+  * Apps that are part of Raye no longer show an Uninstall button when they
+    are also on Flathub.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 25 Nov 2026 12:00:00 +0000
 
