@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LANGUAGES = ["es", "de", "pt_BR", "it"]
 CATALOGUES = ["po/fr/raye-store.po"]
 
-PLACEHOLDER = re.compile(r"%\d+|%n|%[sdi]|\{[A-Za-z_][A-Za-z0-9_]*\}|</?[A-Za-z][A-Za-z0-9]*[^>]*>|\\n")
+PLACEHOLDER = re.compile(r"%\d+|%n|%[sdi]|\{[A-Za-z_][A-Za-z0-9_]*\}|</?[A-Za-z][A-Za-z0-9]*[^>]*>")
 
 
 def parse(path):
@@ -71,7 +71,10 @@ def key(e):
 
 
 def placeholders(text):
-    return sorted(PLACEHOLDER.findall(text))
+    # line breaks count too: the PO escapes are read one by one, so the
+    # "\\n" of DOMAIN\\name is a backslash and an n, not a line break
+    breaks = [r"\n"] * re.findall(r"\\(.)", text).count("n")
+    return sorted(PLACEHOLDER.findall(text) + breaks)
 
 
 def accelerators(text):
