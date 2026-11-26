@@ -53,6 +53,9 @@ import zipfile
 CATALOG = os.environ.get("RAYE_STORE_WINDOWS_DATA") or "/usr/share/raye-store/windows-programs.json"
 RUNNER = os.environ.get("RAYE_RUN_WINDOWS") or "raye-run-windows"
 TOOL = os.environ.get("RAYE_WINDOWS_TOOL") or "raye-windows"
+# reads a setup's headers (never runs it): which installer made it and the
+# switches that install it without questions
+INSPECT = os.environ.get("RAYE_WINDOWS_INSPECT") or "/usr/bin/raye-windows-inspect"
 REF = re.compile(r"^windows:([a-z0-9][a-z0-9-]*)$")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 FILE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+-]*\.(exe|msi)$")
@@ -431,6 +434,26 @@ def prepare(space, target, bar, popen=subprocess.Popen, tick=1.0, clock=time.mon
     return rc
 
 
+def inspected_switches(setup):
+    """The quiet switches raye-windows-inspect reads in a .exe setup, when
+    it knows the installer; [] otherwise (the setup opens its window)."""
+    if not setup.lower().endswith(".exe") or not os.access(INSPECT, os.X_OK):
+        return []
+    try:
+        r = subprocess.run([INSPECT, setup], stdin=subprocess.DEVNULL, capture_output=True,
+                           text=True, timeout=60)
+        info = json.loads(r.stdout) if r.returncode == 0 else {}
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return []
+    if not isinstance(info, dict):
+        return []
+    quiet = info.get("quiet")
+    if not info.get("installer") or info.get("installer") == "unknown" or not isinstance(quiet, list) \
+            or not quiet or not all(isinstance(w, str) and SWITCH.match(w) for w in quiet):
+        return []
+    return quiet
+
+
 def install(space, program, run=subprocess.run, opener=None, watch=None, popen=subprocess.Popen, tick=1.0):
     inst = program["installer"]
     bar = Bar(say)
@@ -446,7 +469,8 @@ def install(space, program, run=subprocess.run, opener=None, watch=None, popen=s
             unpack(archive, inst["unpack"], setup)
             os.unlink(archive)
             bar.at(100)
-        silent = inst.get("silent") or []
+        # the list's switches, else the ones the setup's headers name
+        silent = inst.get("silent") or inspected_switches(setup)
         argv = [RUNNER, setup]
         env = dict(os.environ)
         if silent:

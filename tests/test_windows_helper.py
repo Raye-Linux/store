@@ -236,14 +236,51 @@ class TestWindowsHelper(unittest.TestCase):
         self.assertNotIn("phase setup", lines)
         self.assertEqual(lines[-1], "progress 100")
 
-    def test_setup_without_switches_opens_its_window(self):
+    def inspector(self, answer):
+        """A raye-windows-inspect that prints this JSON."""
+        path = os.path.join(self.tmp.name, "inspect")
+        with open(path, "w") as f:
+            f.write("#!/bin/sh\ncat <<'END'\n%s\nEND\n" % answer)
+        os.chmod(path, 0o755)
+        return path
+
+    def install_with_inspector(self, answer):
         run = Runner()
         lines = []
-        old, rsw.say = rsw.say, lines.append
+        old, oldi, rsw.say = rsw.say, rsw.INSPECT, lines.append
+        rsw.INSPECT = self.inspector(answer)
         try:
             rsw.install("winrar", program(), run=run, popen=run.popen, opener=FakeOpener(PAYLOAD))
         finally:
-            rsw.say = old
+            rsw.say, rsw.INSPECT = old, oldi
+        return run, lines
+
+    # a setup the list gives no switches for: raye-windows-inspect reads
+    # which installer made it (NSIS, Inno...) and the switches it takes
+    def test_setup_without_listed_switches_takes_the_ones_inspect_reads(self):
+        run, lines = self.install_with_inspector('{"kind": "installer", "installer": "nsis", "quiet": ["/S"]}')
+        self.assertEqual(run.calls[0][2:], ["--args", "/S"])
+        self.assertIn("phase installing", lines)
+        self.assertNotIn("phase setup", lines)
+
+    def test_inspected_switches_that_look_wrong_are_not_used(self):
+        run, lines = self.install_with_inspector('{"installer": "nsis", "quiet": ["/S; rm -rf ~"]}')
+        self.assertEqual(len(run.calls[0]), 2)
+        self.assertIn("phase setup", lines)
+        run, lines = self.install_with_inspector('{"installer": "unknown", "quiet": []}')
+        self.assertEqual(len(run.calls[0]), 2)
+        run, lines = self.install_with_inspector('not json')
+        self.assertEqual(len(run.calls[0]), 2)
+
+    def test_setup_without_switches_opens_its_window(self):
+        run = Runner()
+        lines = []
+        old, oldi, rsw.say = rsw.say, rsw.INSPECT, lines.append
+        rsw.INSPECT = os.path.join(self.tmp.name, "no-inspect")
+        try:
+            rsw.install("winrar", program(), run=run, popen=run.popen, opener=FakeOpener(PAYLOAD))
+        finally:
+            rsw.say, rsw.INSPECT = old, oldi
         self.assertEqual(len(run.calls[0]), 2)
         self.assertIn("phase setup", lines)
         # a program a setup starts at the end is not stopped
