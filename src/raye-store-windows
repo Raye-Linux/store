@@ -17,10 +17,19 @@ runs, how far it is comes from the bytes written in the program's
 folders ("folder", one or a list, under drive_c) against what the list
 says they take once installed ("installed_size").
 
+Once the program is in its space, what it needs on top of it (a Visual
+Basic or .NET runtime, OpenAL...) is fetched before the Store says it is
+done ("phase dependencies"), so its first start has nothing left to get.
+
 For the Store's progress bar it prints, one a line:
-    phase downloading|installing|setup|removing
+    phase downloading|verifying|installing|setup|dependencies|removing
     progress <0-100>
     bytes <done> <total>
+    error network|space|damaged|unavailable|setup-stopped|setup-closed
+"progress" is how far the whole install is: one bar from the first byte
+downloaded to the last piece fetched, never going back. "bytes" is the
+download alone. "error" says what kind of failure it was, for the Store
+to say it in the user's words; the detail goes to stderr.
 While it downloads, a line "cancel" on stdin stops it (exit code 3).
 """
 
@@ -28,8 +37,10 @@ import hashlib
 import json
 import os
 import re
+import errno
 import select
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -63,6 +74,74 @@ WINDOW_SETTLE = "35"
 
 def say(line):
     print(line, flush=True)
+
+
+# where each step sits on the one bar: the download first, the check of
+# its SHA-256, the setup, then what the program needs
+STEPS = {
+    "downloading": (0, 40),
+    "verifying": (40, 45),
+    "installing": (45, 95),
+    "setup": (45, 95),
+    "dependencies": (95, 100),
+}
+
+
+class Bar:
+    """Turns each step's own 0-100 into the whole install's 0-100.
+    Lines that are not progress or a step go through as they are."""
+
+    def __init__(self, report=None):
+        self.report = report or say
+        self.span = (0, 100)
+        self.shown = 0
+
+    def phase(self, name):
+        self.report("phase " + name)
+        self.span = STEPS.get(name, self.span)
+        # the bar does not empty at each step: it starts where it is
+        self.shown = max(self.shown, self.span[0])
+        self.report("progress %d" % self.shown)
+
+    def at(self, percent):
+        low, high = self.span
+        value = low + (high - low) * max(0, min(100, percent)) // 100
+        if value > self.shown:
+            self.shown = value
+            self.report("progress %d" % value)
+
+    def line(self, text):
+        words = text.split()
+        if len(words) == 2 and words[0] == "progress" and words[1].isdigit():
+            self.at(int(words[1]))
+        elif len(words) == 2 and words[0] == "phase":
+            self.phase(words[1])
+        else:
+            self.report(text)
+
+    def done(self):
+        self.shown = 100
+        self.report("progress 100")
+
+
+class Damaged(ValueError):
+    """the file downloaded is not the one the list names"""
+
+
+def error_kind(exc):
+    """what kind of failure, in a word the Store turns into a sentence"""
+    if isinstance(exc, Damaged):
+        return "damaged"
+    if isinstance(exc, urllib.error.HTTPError):
+        return "unavailable" if exc.code in (404, 410) else "network"
+    if isinstance(exc, (urllib.error.URLError, socket.timeout, TimeoutError, ConnectionError, socket.gaierror)):
+        return "network"
+    if isinstance(exc, OSError) and exc.errno in (errno.ENOSPC, errno.EDQUOT):
+        return "space"
+    if isinstance(exc, (LookupError, ValueError)):
+        # the list itself cannot be used for this program
+        return "unavailable"
+    return ""
 
 
 def entry_for(space, path=CATALOG):
@@ -159,13 +238,13 @@ def download(installer, dest, opener=None, report=say, watch=None):
                 total = 0
             total = total if total > 0 else declared
             if total > limit:
-                raise ValueError("the download is bigger than the list says")
+                raise Damaged("the download is bigger than the list says")
             while chunk := resp.read(1 << 16):
                 if watch is not None and watch.requested():
                     raise Cancelled()
                 size += len(chunk)
                 if size > limit:
-                    raise ValueError("the download is bigger than the list says")
+                    raise Damaged("the download is bigger than the list says")
                 digest.update(chunk)
                 out.write(chunk)
                 percent = size * 100 // total if total else size >> 20
@@ -174,8 +253,9 @@ def download(installer, dest, opener=None, report=say, watch=None):
                     report("bytes %d %d" % (size, total if total >= size else 0))
                     if total:
                         report("progress %d" % percent)
+        report("phase verifying")
         if digest.hexdigest() != expected:
-            raise ValueError("the download does not match the SHA-256 in the list")
+            raise Damaged("the download does not match the SHA-256 in the list")
         os.chmod(tmp, 0o600)
         os.replace(tmp, dest)
     except BaseException:
@@ -196,23 +276,23 @@ def unpack(archive, wanted, dest):
             try:
                 info = z.getinfo(wanted["file"])
             except KeyError:
-                raise ValueError("the zip does not hold %s" % wanted["file"]) from None
+                raise Damaged("the zip does not hold %s" % wanted["file"]) from None
             if info.file_size > limit:
-                raise ValueError("the setup in the zip is bigger than the list says")
+                raise Damaged("the setup in the zip is bigger than the list says")
             size = 0
             with z.open(info) as src:
                 while chunk := src.read(1 << 16):
                     size += len(chunk)
                     if size > limit:
-                        raise ValueError("the setup in the zip is bigger than the list says")
+                        raise Damaged("the setup in the zip is bigger than the list says")
                     digest.update(chunk)
                     out.write(chunk)
         if digest.hexdigest() != wanted["sha256"]:
-            raise ValueError("the setup in the zip does not match the SHA-256 in the list")
+            raise Damaged("the setup in the zip does not match the SHA-256 in the list")
         os.chmod(tmp, 0o600)
         os.replace(tmp, dest)
     except (zipfile.BadZipFile, zipfile.LargeZipFile) as e:
-        raise ValueError("the zip cannot be read: %s" % e) from None
+        raise Damaged("the zip cannot be read: %s" % e) from None
     finally:
         if os.path.exists(tmp):
             os.unlink(tmp)
@@ -304,49 +384,102 @@ def watch_setup(proc, folders, expected, report=say, tick=1.0, clock=time.monoto
             report("progress %d" % percent)
 
 
+def main_program(space, program, folders):
+    """the C:\\ path of the program's main exe in its space, or "" """
+    main = (program.get("main") or "").lower()
+    if not main:
+        return ""
+    drive = os.path.join(space_dir(space), "drive_c")
+    found = []
+    for top in folders:
+        for root, dirs, files in os.walk(top):
+            # a program's own tree, not a whole drive
+            if root[len(top):].count(os.sep) >= 6:
+                dirs[:] = []
+            dirs.sort()
+            found += [os.path.join(root, f) for f in files if f.lower() == main]
+    if not found:
+        return ""
+    best = min(found, key=lambda f: (f.count(os.sep), f))
+    return "C:\\" + os.path.relpath(best, drive).replace(os.sep, "\\")
+
+
+def prepare(space, target, bar, popen=subprocess.Popen, tick=1.0, clock=time.monotonic):
+    """fetches what the program needs, as its first start would; how far
+    it is cannot be known, so the bar creeps on, never to the end"""
+    bar.phase("dependencies")
+    try:
+        proc = popen([RUNNER, "--space", space, "--run", target, "--prepare"],
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except OSError as e:
+        # the program is installed all the same: its first start gets it ready
+        print("raye-store-windows: %s" % e, file=sys.stderr)
+        return 1
+    shown, last = 0, clock()
+    while True:
+        try:
+            rc = proc.wait(timeout=tick)
+            break
+        except subprocess.TimeoutExpired:
+            pass
+        if clock() - last >= 3 and shown < 80:
+            shown, last = shown + 10, clock()
+            bar.at(shown)
+    if rc != 0:
+        # the program is installed: its first start tries again
+        print("raye-store-windows: what %s needs is fetched at its first start" % space, file=sys.stderr)
+    return rc
+
+
 def install(space, program, run=subprocess.run, opener=None, watch=None, popen=subprocess.Popen, tick=1.0):
     inst = program["installer"]
-    say("phase downloading")
+    bar = Bar(say)
+    bar.phase("downloading")
     work = tempfile.mkdtemp(dir=cache_dir())
     try:
         # the file keeps the maker's name: the runner picks the profile,
         # and with it the space, from that name
         setup = os.path.join(work, inst["file"])
-        download(inst, setup, opener=opener, watch=watch)
+        download(inst, setup, opener=opener, report=bar.line, watch=watch)
         if inst.get("unpack"):
             archive, setup = setup, os.path.join(work, inst["unpack"]["file"])
             unpack(archive, inst["unpack"], setup)
             os.unlink(archive)
+            bar.at(100)
         silent = inst.get("silent") or []
         argv = [RUNNER, setup]
         env = dict(os.environ)
         if silent:
             argv += ["--args", " ".join(silent)]
             env.update(RAYE_WINDOWS_SETTLE=QUIET_SETTLE, RAYE_WINDOWS_SETTLE_END="stop")
-            say("phase installing")
+            bar.phase("installing")
         else:
             env.update(RAYE_WINDOWS_SETTLE=WINDOW_SETTLE)
-            say("phase setup")
+            bar.phase("setup")
         folders = inst.get("folder") or []
         folders = [folders] if isinstance(folders, str) else folders
         user = os.environ.get("USER") or os.path.basename(os.path.expanduser("~"))
         folders = [os.path.join(space_dir(space), "drive_c", f.replace("{user}", user)) for f in folders]
         proc = popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                      stderr=subprocess.DEVNULL, env=env)
-        rc = watch_setup(proc, folders, int(inst.get("installed_size") or 0), tick=tick)
+        rc = watch_setup(proc, folders, int(inst.get("installed_size") or 0), report=bar.line, tick=tick)
         found = programs_in(space, run)
         if found:
             try:
                 sharpen_icons(program, found)
             except OSError:
                 pass
-            say("progress 100")
-        if found:
+            target = main_program(space, program, folders)
+            if target:
+                prepare(space, target, bar, popen=popen, tick=tick)
+            bar.done()
             return 0
         name = program.get("name") or space
         if rc != 0:
+            say("error setup-stopped")
             print("raye-store-windows: the setup of %s stopped before the end" % name, file=sys.stderr)
         else:
+            say("error setup-closed")
             print("raye-store-windows: the setup of %s closed without installing it" % name, file=sys.stderr)
         return 1
     finally:
@@ -449,6 +582,9 @@ def main(argv):
         print("raye-store-windows: cancelled", file=sys.stderr)
         return 3
     except (OSError, ValueError, LookupError) as e:
+        kind = error_kind(e)
+        if kind:
+            say("error " + kind)
         print("raye-store-windows: %s" % e, file=sys.stderr)
         return 1
 

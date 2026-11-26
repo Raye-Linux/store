@@ -37,6 +37,12 @@ ColumnLayout {
         case 3:
             if (update)
                 return i18n("Finishing the update…")
+            // a Windows program's install goes through named steps on one bar
+            if (status.job && status.job.step === "verifying")
+                return i18n("Checking the download…")
+            if (status.job && status.job.step === "dependencies")
+                return status.percent >= 0 ? i18n("Getting it ready · %1%", status.percent)
+                                           : i18n("Getting it ready…")
             return status.percent >= 0 ? i18n("Installing · %1%", status.percent) : i18n("Installing…")
         case 4:
             return i18n("Removing…")

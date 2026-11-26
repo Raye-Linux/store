@@ -66,16 +66,26 @@ class Runner:
     """Stands in for the runner and raye-windows: records what was run,
     and has the space hold a program once the setup ran."""
 
-    def __init__(self, installs=True, rc=0):
+    def __init__(self, installs=True, rc=0, prepare_rc=0, writes=None):
         self.installs = installs
         self.rc = rc
+        self.prepare_rc = prepare_rc
+        # a file the setup leaves in the space, under drive_c
+        self.writes = writes
         self.calls = []
         self.seen_file = None
         self.uninstalled = []
 
     def popen(self, argv, **kw):
         self.calls.append(argv)
+        if argv[1] == "--space":
+            self.prepared = argv
+            return Done(self.prepare_rc)
         self.env = kw.get("env") or {}
+        if self.writes:
+            made = pathlib.Path(rsw.space_dir("winrar"), "drive_c", self.writes)
+            made.parent.mkdir(parents=True, exist_ok=True)
+            made.write_bytes(b"MZ")
         self.seen_file = (os.path.basename(argv[1]), open(argv[1], "rb").read())
         self.ran = True
         return Done(self.rc)
@@ -127,6 +137,7 @@ class TestWindowsHelper(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         os.environ["XDG_CACHE_HOME"] = self.tmp.name
+        os.environ["XDG_DATA_HOME"] = os.path.join(self.tmp.name, "data")
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -361,6 +372,116 @@ class TestWindowsHelper(unittest.TestCase):
                 json.dump({"programs": [q]}, f)
             with self.subTest(change), self.assertRaises(ValueError):
                 rsw.entry_for("winrar", path)
+
+    def installed_with_lines(self, run, p, opener=None):
+        lines = []
+        old, rsw.say = rsw.say, lines.append
+        try:
+            rc = rsw.install("winrar", p, run=run, popen=run.popen, opener=opener or FakeOpener(PAYLOAD), tick=0)
+        finally:
+            rsw.say = old
+        return rc, lines
+
+    def quiet_program(self):
+        p = program()
+        p["main"] = "WinRAR.exe"
+        p["installer"].update(silent=["/S"], folder="Program Files/WinRAR", installed_size=1000)
+        return p
+
+    def test_one_bar_from_the_download_to_the_end(self):
+        # one bar for the whole install: it never goes back between the
+        # steps, and each step is named for the Store
+        run = Runner(writes="Program Files/WinRAR/WinRAR.exe")
+        rc, lines = self.installed_with_lines(run, self.quiet_program())
+        self.assertEqual(rc, 0)
+        phases = [l.split()[1] for l in lines if l.startswith("phase ")]
+        self.assertEqual(phases, ["downloading", "verifying", "installing", "dependencies"])
+        shown = [int(l.split()[1]) for l in lines if l.startswith("progress ")]
+        self.assertEqual(shown, sorted(shown), lines)
+        self.assertEqual(shown[-1], 100)
+        # the download is only the first part of the bar
+        at = lines.index("phase verifying")
+        self.assertLess(max(int(l.split()[1]) for l in lines[:at] if l.startswith("progress ")), 50)
+        # each step starts with where the bar is, so it never empties
+        for i, l in enumerate(lines):
+            if l.startswith("phase "):
+                self.assertTrue(lines[i + 1].startswith("progress "), lines)
+
+    def test_what_the_program_needs_comes_with_the_install(self):
+        run = Runner(writes="Program Files/WinRAR/WinRAR.exe")
+        rc, _ = self.installed_with_lines(run, self.quiet_program())
+        self.assertEqual(rc, 0)
+        self.assertEqual(run.prepared, [rsw.RUNNER, "--space", "winrar", "--run",
+                                        "C:\\Program Files\\WinRAR\\WinRAR.exe", "--prepare"])
+
+    def test_a_piece_that_could_not_be_fetched_does_not_undo_the_install(self):
+        run = Runner(writes="Program Files/WinRAR/WinRAR.exe", prepare_rc=4)
+        rc, lines = self.installed_with_lines(run, self.quiet_program())
+        self.assertEqual(rc, 0)
+        self.assertEqual(lines[-1], "progress 100")
+
+    def test_no_runner_to_prepare_still_installed(self):
+        run = Runner(writes="Program Files/WinRAR/WinRAR.exe")
+        real = run.popen
+
+        def popen(argv, **kw):
+            if argv[1] == "--space":
+                raise FileNotFoundError(argv[0])
+            return real(argv, **kw)
+        lines = []
+        old, rsw.say = rsw.say, lines.append
+        try:
+            rc = rsw.install("winrar", self.quiet_program(), run=run, popen=popen, opener=FakeOpener(PAYLOAD), tick=0)
+        finally:
+            rsw.say = old
+        self.assertEqual(rc, 0)
+        self.assertEqual(lines[-1], "progress 100")
+
+    def test_main_program_found_whatever_its_case(self):
+        run = Runner(writes="Program Files/WinRAR/winrar.EXE")
+        self.installed_with_lines(run, self.quiet_program())
+        self.assertEqual(run.prepared[4], "C:\\Program Files\\WinRAR\\winrar.EXE")
+
+    def test_no_main_program_no_extra_step(self):
+        run = Runner()
+        p = program()
+        p["installer"]["silent"] = ["/S"]
+        rc, lines = self.installed_with_lines(run, p)
+        self.assertEqual(rc, 0)
+        self.assertNotIn("phase dependencies", lines)
+        self.assertFalse(hasattr(run, "prepared"))
+
+    def test_a_failed_setup_says_what_kind_of_failure(self):
+        run = Runner(installs=False, rc=2)
+        rc, lines = self.installed_with_lines(run, self.quiet_program())
+        self.assertEqual(rc, 1)
+        self.assertIn("error setup-stopped", lines)
+        run = Runner(installs=False)
+        rc, lines = self.installed_with_lines(run, self.quiet_program())
+        self.assertIn("error setup-closed", lines)
+
+    def test_error_kinds(self):
+        import errno
+        import socket
+        import urllib.error
+        hurt = rsw.Damaged("the download does not match the SHA-256 in the list")
+        self.assertIsInstance(hurt, ValueError)
+        for exc, kind in ((hurt, "damaged"),
+                          (urllib.error.URLError("Name or service not known"), "network"),
+                          (urllib.error.HTTPError("https://x", 404, "Not Found", {}, None), "unavailable"),
+                          (urllib.error.HTTPError("https://x", 503, "Busy", {}, None), "network"),
+                          (socket.timeout("timed out"), "network"),
+                          (ConnectionResetError(), "network"),
+                          (OSError(errno.ENOSPC, "No space left on device"), "space"),
+                          (LookupError("x is not offered by the Store"), "unavailable"),
+                          (ValueError("the list has no SHA-256 for x"), "unavailable")):
+            self.assertEqual(rsw.error_kind(exc), kind, exc)
+
+    def test_a_damaged_download_is_named(self):
+        run = Runner()
+        with Quiet(), self.assertRaises(rsw.Damaged):
+            rsw.install("winrar", program(size=len(PAYLOAD) + 1), run=run, popen=run.popen,
+                        opener=FakeOpener(PAYLOAD + b"!"))
 
     def test_bad_arguments(self):
         self.assertEqual(rsw.main(["x", "install", "winrar"]), 2)

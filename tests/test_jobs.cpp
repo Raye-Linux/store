@@ -895,6 +895,23 @@ private Q_SLOTS:
                 "if pkg == 'broken':\n"
                 "    print('raye-store-extra: the download does not match the SHA-256 in the catalog', file=sys.stderr)\n"
                 "    sys.exit(1)\n"
+                "if pkg == 'damaged':\n"
+                "    print('phase downloading', flush=True)\n"
+                "    print('phase verifying', flush=True)\n"
+                "    print('progress 40', flush=True)\n"
+                "    print('error damaged', flush=True)\n"
+                "    print('raye-store-windows: the download does not match the SHA-256 in the list', file=sys.stderr)\n"
+                "    sys.exit(1)\n"
+                "if pkg in ('stopped', 'closed', 'offline'):\n"
+                "    print('error ' + {'stopped': 'setup-stopped', 'closed': 'setup-closed', 'offline': 'network'}[pkg], flush=True)\n"
+                "    print('raye-store-windows: something technical', file=sys.stderr)\n"
+                "    sys.exit(1)\n"
+                "if pkg == 'steps':\n"
+                "    for word, at in (('downloading', 0), ('verifying', 40), ('installing', 45), ('dependencies', 95)):\n"
+                "        print('phase ' + word, flush=True)\n"
+                "        print(f'progress {at}', flush=True)\n"
+                "    print('progress 100', flush=True)\n"
+                "    sys.exit(0)\n"
                 "print('phase downloading', flush=True)\n"
                 "print('progress 50', flush=True)\n"
                 "print('bytes 500 1000', flush=True)\n"
@@ -938,6 +955,40 @@ private Q_SLOTS:
         QTRY_COMPARE_WITH_TIMEOUT(results.size(), 2, 10000);
         QVERIFY(!results.last().ok);
         QVERIFY(results.last().detail.contains(QStringLiteral("SHA-256")));
+
+        // each step of a Windows program's install is named, and the bar
+        // goes on from step to step
+        steps.clear();
+        job.ref = QStringLiteral("steps");
+        backend->start(job);
+        QTRY_COMPARE_WITH_TIMEOUT(results.size(), 3, 10000);
+        QVERIFY(results.last().ok);
+        QStringList named;
+        for (const JobProgress &p : std::as_const(steps)) {
+            if (named.isEmpty() || named.last() != p.step)
+                named.append(p.step);
+        }
+        QCOMPARE(named, (QStringList{QStringLiteral("downloading"), QStringLiteral("verifying"),
+                                     QStringLiteral("installing"), QStringLiteral("dependencies")}));
+        QCOMPARE(steps.last().percent, 100);
+        QVERIFY(!steps.last().downloading);
+        results.removeLast();
+
+        // a failure the helper names gets the user's words, not its own
+        const QList<std::pair<QString, Installer::Reason>> kinds{
+            {QStringLiteral("damaged"), Installer::ReasonDamaged},
+            {QStringLiteral("stopped"), Installer::ReasonSetupStopped},
+            {QStringLiteral("closed"), Installer::ReasonSetupClosed},
+            {QStringLiteral("offline"), Installer::ReasonNoNetwork}};
+        for (const auto &[ref, reason] : kinds) {
+            job.ref = ref;
+            backend->start(job);
+            QTRY_COMPARE_WITH_TIMEOUT(results.size(), 3, 10000);
+            QVERIFY(!results.last().ok);
+            QCOMPARE(results.last().reason, reason);
+            QVERIFY(!Installer::reasonText(reason).contains(QStringLiteral("went wrong")));
+            results.removeLast();
+        }
 
         steps.clear();
         job.ref = QStringLiteral("slow");

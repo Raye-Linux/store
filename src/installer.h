@@ -42,6 +42,9 @@ struct JobProgress {
     qint64 bytesTotal = 0;   // 0 when the size is not known
     bool downloading = true; // false once nothing is left to download
     bool setupWindow = false; // a Windows setup that finishes in its own window
+    // the helper's step: downloading, verifying, installing, setup,
+    // dependencies, removing; empty when the backend names none
+    QString step;
 };
 
 // A newer version waiting for an installed app.
@@ -67,7 +70,7 @@ public:
     enum Roles {
         IdRole = Qt::UserRole + 1, AppIdRole, NameRole, IconRole, RefRole, SourceRole, ActionRole,
         StateRole, PercentRole, BytesDoneRole, BytesTotalRole, ProgressTextRole, CancellableRole, PositionRole,
-        CancellingRole, SetupWindowRole
+        CancellingRole, SetupWindowRole, StepRole
     };
     struct Row {
         JobSpec spec;
@@ -162,7 +165,10 @@ public:
     // why a job failed, said plainly by reasonText()
     enum Reason {
         ReasonNone, ReasonNoNetwork, ReasonNoSpace, ReasonCancelled, ReasonNotAllowed,
-        ReasonBusy, ReasonNotFound, ReasonUnknown, ReasonNeeded
+        ReasonBusy, ReasonNotFound, ReasonUnknown, ReasonNeeded,
+        // a Windows program: the download is not the file the Store names,
+        // its setup stopped, or it closed with nothing installed
+        ReasonDamaged, ReasonSetupStopped, ReasonSetupClosed
     };
     Q_ENUM(Reason)
     // is an app on this PC: a check that could not run says Unknown, never Absent
