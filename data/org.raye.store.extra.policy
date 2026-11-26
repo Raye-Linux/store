@@ -6,8 +6,16 @@
   <action id="org.raye.store.extra">
     <description>Install or remove an app offered by Raye</description>
     <description xml:lang="fr">Installer ou désinstaller une application proposée par Raye</description>
+    <description xml:lang="es">Instalar o quitar una aplicación que ofrece Raye</description>
+    <description xml:lang="de">Eine von Raye angebotene App installieren oder entfernen</description>
+    <description xml:lang="pt_BR">Instalar ou remover um aplicativo oferecido pelo Raye</description>
+    <description xml:lang="it">Installa o rimuovi un'app offerta da Raye</description>
     <message>Installing or removing this app needs your permission</message>
     <message xml:lang="fr">Installer ou désinstaller cette application demande votre autorisation</message>
+    <message xml:lang="es">Para instalar o quitar esta aplicación se necesita tu permiso</message>
+    <message xml:lang="de">Zum Installieren oder Entfernen dieser App ist Ihre Erlaubnis erforderlich</message>
+    <message xml:lang="pt_BR">Instalar ou remover este aplicativo exige sua permissão</message>
+    <message xml:lang="it">Per installare o rimuovere questa app serve la tua autorizzazione</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>
@@ -19,8 +27,16 @@
   <action id="org.raye.store.install-file">
     <description>Install an app from a file</description>
     <description xml:lang="fr">Installer une application à partir d'un fichier</description>
+    <description xml:lang="es">Instalar una aplicación desde un archivo</description>
+    <description xml:lang="de">Eine App aus einer Datei installieren</description>
+    <description xml:lang="pt_BR">Instalar um aplicativo a partir de um arquivo</description>
+    <description xml:lang="it">Installa un'app da un file</description>
     <message>Installing an app from a file needs your password</message>
     <message xml:lang="fr">Installer une application à partir d'un fichier demande votre mot de passe</message>
+    <message xml:lang="es">Para instalar una aplicación desde un archivo se necesita tu contraseña</message>
+    <message xml:lang="de">Zum Installieren einer App aus einer Datei ist Ihr Kennwort erforderlich</message>
+    <message xml:lang="pt_BR">Instalar um aplicativo a partir de um arquivo exige sua senha</message>
+    <message xml:lang="it">Per installare un'app da un file serve la tua password</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>
@@ -34,8 +50,16 @@
   <action id="org.raye.store.repair">
     <description>Repair the installed packages</description>
     <description xml:lang="fr">Réparer les paquets installés</description>
+    <description xml:lang="es">Reparar los paquetes instalados</description>
+    <description xml:lang="de">Installierte Pakete reparieren</description>
+    <description xml:lang="pt_BR">Reparar os pacotes instalados</description>
+    <description xml:lang="it">Ripara i pacchetti installati</description>
     <message>Repairing the packages needs your permission</message>
     <message xml:lang="fr">Réparer les paquets demande votre autorisation</message>
+    <message xml:lang="es">Para reparar los paquetes se necesita tu permiso</message>
+    <message xml:lang="de">Zum Reparieren der Pakete ist Ihre Erlaubnis erforderlich</message>
+    <message xml:lang="pt_BR">Reparar os pacotes exige sua permissão</message>
+    <message xml:lang="it">Per riparare i pacchetti serve la tua autorizzazione</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>
@@ -47,8 +71,16 @@
   <action id="org.raye.store.clean">
     <description>Delete downloaded packages</description>
     <description xml:lang="fr">Supprimer les paquets téléchargés</description>
+    <description xml:lang="es">Eliminar los paquetes descargados</description>
+    <description xml:lang="de">Heruntergeladene Pakete löschen</description>
+    <description xml:lang="pt_BR">Excluir os pacotes baixados</description>
+    <description xml:lang="it">Elimina i pacchetti scaricati</description>
     <message>Deleting downloaded packages needs your permission</message>
     <message xml:lang="fr">Supprimer les paquets téléchargés demande votre autorisation</message>
+    <message xml:lang="es">Para eliminar los paquetes descargados se necesita tu permiso</message>
+    <message xml:lang="de">Zum Löschen heruntergeladener Pakete ist Ihre Erlaubnis erforderlich</message>
+    <message xml:lang="pt_BR">Excluir os pacotes baixados exige sua permissão</message>
+    <message xml:lang="it">Per eliminare i pacchetti scaricati serve la tua autorizzazione</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>
