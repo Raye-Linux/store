@@ -18,7 +18,7 @@ time (gettext does that); this file is what keeps that fallback rare.
 import re
 from pathlib import Path
 
-import pytest
+import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
 LANGUAGES = ["es", "de", "pt_BR", "it"]
@@ -78,17 +78,11 @@ def accelerators(text):
     return len(re.findall(r"&(?![&\s;]|[a-z]+;)", text.replace("&&", "")))
 
 
-def cases():
-    for fr in CATALOGUES:
-        for lang in LANGUAGES:
-            yield pytest.param(fr, lang, id=f"{fr}:{lang}")
-
-
-@pytest.mark.parametrize("fr,lang", list(cases()))
-def test_catalogue_is_complete_and_keeps_placeholders(fr, lang):
+def check(fr, lang):
     fr_path = ROOT / fr
     path = fr_path.parent.parent / lang / fr_path.name
-    assert path.is_file(), f"{path.relative_to(ROOT)} does not exist"
+    if not path.is_file():
+        return [f"{path.relative_to(ROOT)} does not exist"]
     want = {key(e): e for e in parse(fr_path)}
     have = {key(e): e for e in parse(path)}
     problems = []
@@ -106,7 +100,7 @@ def test_catalogue_is_complete_and_keeps_placeholders(fr, lang):
             if k[2] is None and placeholders(text) != placeholders(source):
                 problems.append(f"placeholders {placeholders(source)} -> {placeholders(text)}: {k[1]!r}")
             if k[2] is not None:
-                # a plural form may drop %n/%1 only in its singular reading; never invent one
+                # a plural form may drop %n/%1 in its singular reading; never invent one
                 extra = set(placeholders(text)) - set(placeholders(k[1]) + placeholders(k[2]))
                 if extra:
                     problems.append(f"invented {sorted(extra)}: {k[1]!r}")
@@ -114,4 +108,20 @@ def test_catalogue_is_complete_and_keeps_placeholders(fr, lang):
                 problems.append(f"lost accelerator: {k[1]!r} -> {text!r}")
             if text == source and len(re.findall(r"[A-Za-z]{2,}", source.replace("&", ""))) >= 3:
                 problems.append(f"left in English: {source!r}")
-    assert not problems, f"{path.relative_to(ROOT)}: {len(problems)} problem(s):\n  " + "\n  ".join(problems[:40])
+    return [f"{path.relative_to(ROOT)}: {p}" for p in problems]
+
+
+class Languages(unittest.TestCase):
+    def test_there_are_catalogues(self):
+        self.assertTrue(CATALOGUES, "no French catalogue found: the paths above are stale")
+
+    def test_every_language_is_complete_and_keeps_placeholders(self):
+        for fr in CATALOGUES:
+            for lang in LANGUAGES:
+                with self.subTest(catalogue=fr, language=lang):
+                    problems = check(fr, lang)
+                    self.assertEqual(problems[:40], [], f"{len(problems)} problem(s)")
+
+
+if __name__ == "__main__":
+    unittest.main()
