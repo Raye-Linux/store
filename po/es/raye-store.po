@@ -1,0 +1,1698 @@
+# Spanish for Raye (raye-store).
+msgid ""
+msgstr ""
+"Project-Id-Version: raye-store\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "@title"
+msgid "Screenshots"
+msgstr "Capturas de pantalla"
+
+msgctxt "@action:button screenshots"
+msgid "Previous"
+msgstr "Anterior"
+
+msgctxt "@action:button screenshots"
+msgid "Next"
+msgstr "Siguiente"
+
+msgctxt "@title"
+msgid "Description"
+msgstr "Descripción"
+
+msgctxt "@action:button"
+msgid "Show less"
+msgstr "Mostrar menos"
+
+msgctxt "@action:button"
+msgid "Show more"
+msgstr "Mostrar más"
+
+msgctxt "@title"
+msgid "Ratings"
+msgstr "Valoraciones"
+
+msgctxt "@info"
+msgid "One rating"
+msgid_plural "%1 ratings"
+msgstr[0] "Una valoración"
+msgstr[1] "%1 valoraciones"
+
+msgid "Not enough people have rated this app yet."
+msgstr "Todavía no hay suficientes personas que hayan valorado esta aplicación."
+
+msgctxt "@title"
+msgid "What's new"
+msgstr "Novedades"
+
+msgctxt "@info"
+msgid "Version %1"
+msgstr "Versión %1"
+
+msgctxt "@title"
+msgid "Additional information"
+msgstr "Información adicional"
+
+msgctxt "@title row of apps"
+msgid "People also like"
+msgstr "A otras personas también les gusta"
+
+msgctxt "@info:tooltip"
+msgid "The maker checked this app's page on Flathub"
+msgstr "El creador revisó la página de esta aplicación en Flathub"
+
+msgctxt "@info 4.5 · 1.2K ratings"
+msgid "%1 · %2 ratings"
+msgstr "%1 · %2 valoraciones"
+
+msgid "Not enough ratings yet"
+msgstr "Aún no hay suficientes valoraciones"
+
+msgctxt "@info age rating"
+msgid "Ages %1+"
+msgstr "Mayores de %1 años"
+
+msgctxt "@info age rating"
+msgid "Everyone"
+msgstr "Para todos"
+
+msgctxt "@info an early version"
+msgid "Preview"
+msgstr "Versión preliminar"
+
+msgid "Install"
+msgstr "Instalar"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Uninstall"
+msgstr "Desinstalar"
+
+msgid "Preview: an early version that is still being written. Expect missing features."
+msgstr "Versión preliminar: una versión temprana que aún está en desarrollo. Pueden faltar funciones."
+
+msgid "Free · from Flathub"
+msgstr "Gratis · de Flathub"
+
+msgid "Free · offered by Raye, from its makers"
+msgstr "Gratis · ofrecida por Raye, de sus creadores"
+
+msgid "Free · a Raye Linux package"
+msgstr "Gratis · un paquete de Raye Linux"
+
+msgctxt "@label"
+msgid "Made by"
+msgstr "Creado por"
+
+msgctxt "@label"
+msgid "License"
+msgstr "Licencia"
+
+msgctxt "@info license"
+msgid "Proprietary"
+msgstr "Propietaria"
+
+msgctxt "@info license: %1 is its name"
+msgid "Free and open source (%1)"
+msgstr "Libre y de código abierto (%1)"
+
+msgctxt "@label"
+msgid "Version"
+msgstr "Versión"
+
+msgctxt "@label"
+msgid "Last update"
+msgstr "Última actualización"
+
+msgctxt "@label"
+msgid "Category"
+msgstr "Categoría"
+
+msgctxt "@label"
+msgid "Age rating"
+msgstr "Clasificación por edad"
+
+msgctxt "@label"
+msgid "Installs last month"
+msgstr "Instalaciones el mes pasado"
+
+msgctxt "@label"
+msgid "Comes from"
+msgstr "Procede de"
+
+msgctxt "@label"
+msgid "Website"
+msgstr "Sitio web"
+
+msgctxt "@label"
+msgid "Help"
+msgstr "Ayuda"
+
+msgctxt "@info link"
+msgid "Get help"
+msgstr "Obtener ayuda"
+
+msgctxt "@label"
+msgid "Problems"
+msgstr "Problemas"
+
+msgctxt "@info link"
+msgid "Report a problem"
+msgstr "Notificar un problema"
+
+msgid "Uninstall %1?"
+msgstr "¿Desinstalar %1?"
+
+msgid "It will be removed from this PC, with what only it needed. Your own files are kept."
+msgstr "Se quitará de este PC, junto con lo que solo ella necesitaba. Tus archivos se conservan."
+
+msgctxt "@title row of apps"
+msgid "Top free games"
+msgstr "Juegos gratis más populares"
+
+msgctxt "@title row of apps"
+msgid "Trending games"
+msgstr "Juegos en tendencia"
+
+msgctxt "@title row of apps"
+msgid "Best rated games"
+msgstr "Juegos mejor valorados"
+
+msgctxt "@title row of apps"
+msgid "New games"
+msgstr "Juegos nuevos"
+
+msgctxt "@title row of games"
+msgid "Action"
+msgstr "Acción"
+
+msgctxt "@title row of games"
+msgid "Strategy"
+msgstr "Estrategia"
+
+msgctxt "@title row of games"
+msgid "Racing"
+msgstr "Carreras"
+
+msgctxt "@title row of games"
+msgid "Puzzle and casual"
+msgstr "Rompecabezas e informales"
+
+msgctxt "@title row of games"
+msgid "Arcade"
+msgstr "Arcade"
+
+msgctxt "@title row of games"
+msgid "Shooters"
+msgstr "Disparos"
+
+msgctxt "@title row of games"
+msgid "Adventure and role-playing"
+msgstr "Aventura y rol"
+
+msgctxt "@title row of games"
+msgid "Simulation"
+msgstr "Simulación"
+
+msgctxt "@title row of games"
+msgid "Family"
+msgstr "Familia"
+
+msgctxt "@title row of games"
+msgid "Play online with others"
+msgstr "Jugar en línea con otros"
+
+msgctxt "@title row of games"
+msgid "Emulators"
+msgstr "Emuladores"
+
+msgctxt "@title row of games"
+msgid "Launchers and tools"
+msgstr "Iniciadores y herramientas"
+
+msgctxt "@title row of apps"
+msgid "Recently updated"
+msgstr "Actualizadas recientemente"
+
+msgctxt "@title row of apps"
+msgid "Top free apps"
+msgstr "Aplicaciones gratis más populares"
+
+msgctxt "@title row of apps"
+msgid "Trending apps"
+msgstr "Aplicaciones en tendencia"
+
+msgctxt "@title row of apps"
+msgid "Best rated"
+msgstr "Mejor valoradas"
+
+msgctxt "@title row of apps"
+msgid "New and notable"
+msgstr "Nuevas y destacadas"
+
+msgctxt "@title row of apps"
+msgid "Productivity"
+msgstr "Productividad"
+
+msgctxt "@title row of apps"
+msgid "Photo and design"
+msgstr "Fotografía y diseño"
+
+msgctxt "@title row of apps"
+msgid "Video"
+msgstr "Vídeo"
+
+msgctxt "@title row of apps"
+msgid "Music and audio"
+msgstr "Música y audio"
+
+msgctxt "@title row of apps"
+msgid "Watch and listen"
+msgstr "Ver y escuchar"
+
+msgctxt "@title row of apps"
+msgid "Internet"
+msgstr "Internet"
+
+msgctxt "@title row of apps"
+msgid "Social"
+msgstr "Redes sociales"
+
+msgctxt "@title row of apps"
+msgid "Developer tools"
+msgstr "Herramientas para desarrolladores"
+
+msgctxt "@title row of apps"
+msgid "Education"
+msgstr "Educación"
+
+msgctxt "@title row of apps"
+msgid "Science"
+msgstr "Ciencia"
+
+msgctxt "@title row of apps"
+msgid "Money"
+msgstr "Finanzas"
+
+msgctxt "@title row of apps"
+msgid "Security and privacy"
+msgstr "Seguridad y privacidad"
+
+msgctxt "@title row of apps"
+msgid "Utilities and tools"
+msgstr "Utilidades y herramientas"
+
+msgctxt "@title page"
+msgid "Games"
+msgstr "Juegos"
+
+msgctxt "@title page"
+msgid "Apps"
+msgstr "Aplicaciones"
+
+msgid "Free games, and the launchers for the ones you already own."
+msgstr "Juegos gratis y los iniciadores de los que ya tienes."
+
+msgid "Every app here is free."
+msgstr "Todas las aplicaciones de aquí son gratis."
+
+msgctxt "@title"
+msgid "Collections"
+msgstr "Colecciones"
+
+msgctxt "@title row of apps"
+msgid "Trending"
+msgstr "En tendencia"
+
+msgctxt "@title row of apps"
+msgid "Essential apps"
+msgstr "Aplicaciones esenciales"
+
+msgctxt "@title"
+msgid "Browse by category"
+msgstr "Explorar por categoría"
+
+msgctxt "@title"
+msgid "The apps can't be shown right now"
+msgstr "Las aplicaciones no se pueden mostrar ahora"
+
+msgid "Raye couldn't load the list of apps. Check that you're connected to the internet, then try again."
+msgstr "Raye no pudo cargar la lista de aplicaciones. Comprueba que tienes conexión a Internet e inténtalo de nuevo."
+
+msgctxt "@action:button"
+msgid "Try again"
+msgstr "Reintentar"
+
+msgid "Canceling…"
+msgstr "Cancelando…"
+
+msgid "Waiting…"
+msgstr "Esperando…"
+
+msgid "Starting…"
+msgstr "Iniciando…"
+
+msgid "Updating · %1%"
+msgstr "Actualizando · %1 %"
+
+msgid "Downloading · %1%"
+msgstr "Descargando · %1 %"
+
+msgid "Updating…"
+msgstr "Actualizando…"
+
+msgid "Downloading…"
+msgstr "Descargando…"
+
+msgid "Finishing the update…"
+msgstr "Terminando la actualización…"
+
+msgid "Installing…"
+msgstr "Instalando…"
+
+msgid "Installing means you accept its <a href=\"%1\">license terms</a>."
+msgstr "Al instalar, aceptas sus <a href=\"%1\">términos de licencia</a>."
+
+msgid "Installing · %1%"
+msgstr "Instalando · %1 %"
+
+msgid "Removing…"
+msgstr "Quitando…"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Stop and leave nothing installed"
+msgstr "Detener y no dejar nada instalado"
+
+msgctxt "@info time"
+msgid "Just now"
+msgstr "Ahora mismo"
+
+msgctxt "@info time"
+msgid "One minute ago"
+msgid_plural "%1 minutes ago"
+msgstr[0] "Hace un minuto"
+msgstr[1] "Hace %1 minutos"
+
+msgctxt "@info time"
+msgid "One hour ago"
+msgid_plural "%1 hours ago"
+msgstr[0] "Hace una hora"
+msgstr[1] "Hace %1 horas"
+
+msgctxt "@info time"
+msgid "Yesterday"
+msgid_plural "%1 days ago"
+msgstr[0] "Ayer"
+msgstr[1] "Hace %1 días"
+
+msgid "Library"
+msgstr "Biblioteca"
+
+msgctxt "@info:status"
+msgid "Checking…"
+msgstr "Comprobando…"
+
+msgctxt "@action:button"
+msgid "Get updates"
+msgstr "Obtener actualizaciones"
+
+msgid "Update all"
+msgstr "Actualizar todo"
+
+msgctxt "@title the PCs of the Raye account"
+msgid "Your devices"
+msgstr "Tus dispositivos"
+
+msgid "The apps on your other PCs"
+msgstr "Las aplicaciones de tus otros PC"
+
+msgid "Downloads"
+msgstr "Descargas"
+
+msgid "One update available"
+msgid_plural "%1 updates available"
+msgstr[0] "Hay una actualización disponible"
+msgstr[1] "Hay %1 actualizaciones disponibles"
+
+msgctxt "@info version 1.2 → 1.3"
+msgid "Version %1 → %2"
+msgstr "Versión %1 → %2"
+
+msgctxt "@action:button"
+msgid "Update"
+msgstr "Actualizar"
+
+msgctxt "@title"
+msgid "Installed"
+msgstr "Instaladas"
+
+msgctxt "@option:radio show"
+msgid "All"
+msgstr "Todo"
+
+msgctxt "@option:radio show"
+msgid "Apps"
+msgstr "Aplicaciones"
+
+msgctxt "@option:radio show"
+msgid "Games"
+msgstr "Juegos"
+
+msgctxt "@info kind of app"
+msgid "Game"
+msgstr "Juego"
+
+msgctxt "@info kind of app"
+msgid "App"
+msgstr "Aplicación"
+
+msgctxt "@action:button more actions for an app"
+msgid "More"
+msgstr "Más"
+
+msgctxt "@action:inmenu"
+msgid "Show in Store"
+msgstr "Mostrar en Store"
+
+msgctxt "@action:inmenu"
+msgid "Uninstall…"
+msgstr "Desinstalar…"
+
+msgctxt "@title"
+msgid "No games yet"
+msgstr "Aún no hay juegos"
+
+msgctxt "@title"
+msgid "No apps yet"
+msgstr "Aún no hay aplicaciones"
+
+msgid "Apps you install from the Store show up here."
+msgstr "Aquí aparecen las aplicaciones que instalas desde Store."
+
+msgctxt "@action:button"
+msgid "Browse apps"
+msgstr "Explorar aplicaciones"
+
+msgctxt "@title"
+msgid "Recent activity"
+msgstr "Actividad reciente"
+
+msgctxt "@info"
+msgid "Uninstalled"
+msgstr "Desinstalada"
+
+msgctxt "@info"
+msgid "Updated"
+msgstr "Actualizada"
+
+msgctxt "@info"
+msgid "Installed"
+msgstr "Instalada"
+
+msgctxt "@info"
+msgid "Canceled"
+msgstr "Cancelada"
+
+msgctxt "@info"
+msgid "Couldn't uninstall"
+msgstr "No se pudo desinstalar"
+
+msgctxt "@info"
+msgid "Couldn't update"
+msgstr "No se pudo actualizar"
+
+msgctxt "@info"
+msgid "Couldn't install"
+msgstr "No se pudo instalar"
+
+msgctxt "@title search results"
+msgid "Results for “%1”"
+msgstr "Resultados para “%1”"
+
+msgctxt "@info"
+msgid "One app"
+msgid_plural "%1 apps"
+msgstr[0] "Una aplicación"
+msgstr[1] "%1 aplicaciones"
+
+msgctxt "@option:radio search in"
+msgid "All"
+msgstr "Todo"
+
+msgctxt "@option:radio search in"
+msgid "Apps"
+msgstr "Aplicaciones"
+
+msgctxt "@option:radio search in"
+msgid "Games"
+msgstr "Juegos"
+
+msgctxt "@option:radio sort by"
+msgid "Most popular"
+msgstr "Más populares"
+
+msgctxt "@option:radio sort by"
+msgid "Top rated"
+msgstr "Mejor valoradas"
+
+msgctxt "@option:radio sort by"
+msgid "Newest"
+msgstr "Más recientes"
+
+msgctxt "@option:radio sort by"
+msgid "Name"
+msgstr "Nombre"
+
+msgctxt "@title"
+msgid "No results for “%1”"
+msgstr "No hay resultados para “%1”"
+
+msgid "Try searching in all apps and games, or check the spelling."
+msgstr "Prueba a buscar en todas las aplicaciones y juegos, o revisa la ortografía."
+
+msgid "Check the spelling, or try a shorter or different word."
+msgstr "Revisa la ortografía o prueba con una palabra más corta o distinta."
+
+msgctxt "@action:button"
+msgid "Search everything"
+msgstr "Buscar en todo"
+
+msgid "Store"
+msgstr "Store"
+
+msgid "That did not work: %1"
+msgstr "Eso no funcionó: %1"
+
+msgid "Home"
+msgstr "Inicio"
+
+msgctxt "@title navigation"
+msgid "Apps"
+msgstr "Aplicaciones"
+
+msgctxt "@title navigation"
+msgid "Games"
+msgstr "Juegos"
+
+msgid "One update"
+msgid_plural "%1 updates"
+msgstr[0] "Una actualización"
+msgstr[1] "%1 actualizaciones"
+
+msgid "Back"
+msgstr "Atrás"
+
+msgctxt "@action:button the Raye account"
+msgid "Account"
+msgstr "Cuenta"
+
+msgctxt "@info on an app card"
+msgid "Installed"
+msgstr "Instalada"
+
+msgctxt "@info on an app card: an early version"
+msgid "Preview"
+msgstr "Versión preliminar"
+
+msgctxt "@info on an app card: costs nothing"
+msgid "Free"
+msgstr "Gratis"
+
+msgctxt "@action:button scroll a row of apps"
+msgid "Previous"
+msgstr "Anterior"
+
+msgctxt "@action:button scroll a row of apps"
+msgid "Next"
+msgstr "Siguiente"
+
+msgctxt "@title collection"
+msgid "Work from home"
+msgstr "Trabajar desde casa"
+
+msgctxt "@info collection"
+msgid "Calls, chat, documents, mail"
+msgstr "Llamadas, chat, documentos, correo"
+
+msgctxt "@title collection"
+msgid "Start streaming"
+msgstr "Empezar a transmitir"
+
+msgctxt "@info collection"
+msgid "Go live, record, clean up your sound"
+msgstr "Transmite en directo, graba y limpia tu sonido"
+
+msgctxt "@title collection"
+msgid "Make music"
+msgstr "Hacer música"
+
+msgctxt "@info collection"
+msgid "Record, compose, mix"
+msgstr "Graba, compón, mezcla"
+
+msgctxt "@title collection"
+msgid "Edit photos and videos"
+msgstr "Editar fotos y vídeos"
+
+msgctxt "@info collection"
+msgid "Retouch, draw, cut, export"
+msgstr "Retoca, dibuja, corta, exporta"
+
+msgctxt "@title collection"
+msgid "Play together"
+msgstr "Jugar juntos"
+
+msgctxt "@info collection"
+msgid "Games and the apps to play with friends"
+msgstr "Juegos y aplicaciones para jugar con amigos"
+
+msgctxt "@title category"
+msgid "Productivity"
+msgstr "Productividad"
+
+msgctxt "@title category"
+msgid "Photo & design"
+msgstr "Fotografía y diseño"
+
+msgctxt "@title category"
+msgid "Music & video"
+msgstr "Música y vídeo"
+
+msgctxt "@title category"
+msgid "Internet"
+msgstr "Internet"
+
+msgctxt "@title category"
+msgid "Social"
+msgstr "Redes sociales"
+
+msgctxt "@title category"
+msgid "Education"
+msgstr "Educación"
+
+msgctxt "@title category"
+msgid "Developer tools"
+msgstr "Herramientas para desarrolladores"
+
+msgctxt "@title category"
+msgid "Utilities"
+msgstr "Utilidades"
+
+msgctxt "@title game genre"
+msgid "Action"
+msgstr "Acción"
+
+msgctxt "@title game genre"
+msgid "Adventure"
+msgstr "Aventura"
+
+msgctxt "@title game genre"
+msgid "Strategy"
+msgstr "Estrategia"
+
+msgctxt "@title game genre"
+msgid "Puzzle"
+msgstr "Rompecabezas"
+
+msgctxt "@title game genre"
+msgid "Simulation"
+msgstr "Simulación"
+
+msgctxt "@title game genre"
+msgid "Emulators"
+msgstr "Emuladores"
+
+msgctxt "@title game genre"
+msgid "Launchers"
+msgstr "Iniciadores"
+
+msgctxt "@info category of one app"
+msgid "Game"
+msgstr "Juego"
+
+msgctxt "@info a number in thousands, as in 1.2K ratings"
+msgid "%1K"
+msgstr "%1 mil"
+
+msgctxt "@info a number in millions, as in 3.4M downloads"
+msgid "%1M"
+msgstr "%1 M"
+
+msgctxt "@info where the app comes from"
+msgid "Flathub"
+msgstr "Flathub"
+
+msgctxt "@info where the app comes from"
+msgid "Raye, from its makers"
+msgstr "Raye, de sus creadores"
+
+msgctxt "@info where the app comes from"
+msgid "Raye Linux packages"
+msgstr "Paquetes de Raye Linux"
+
+msgctxt "@info date format, Qt syntax"
+msgid "MMMM d, yyyy"
+msgstr "d 'de' MMMM 'de' yyyy"
+
+msgctxt "@info:status"
+msgid "Removing…"
+msgstr "Quitando…"
+
+msgctxt "@info:status"
+msgid "Waiting…"
+msgstr "Esperando…"
+
+msgctxt "@info:status percent done"
+msgid "%1%"
+msgstr "%1 %"
+
+msgctxt "@info:status"
+msgid "Installing…"
+msgstr "Instalando…"
+
+msgctxt "@action:button start the app"
+msgid "Open"
+msgstr "Abrir"
+
+msgctxt "@action:button"
+msgid "Install"
+msgstr "Instalar"
+
+msgctxt "@action:button"
+msgid "Open %1"
+msgstr "Abrir %1"
+
+msgctxt "@action:button"
+msgid "Install %1"
+msgstr "Instalar %1"
+
+msgctxt "@title the featured apps at the top"
+msgid "Featured"
+msgstr "Destacados"
+
+msgctxt "@action:button featured apps"
+msgid "Previous"
+msgstr "Anterior"
+
+msgctxt "@action:button featured apps"
+msgid "Next"
+msgstr "Siguiente"
+
+msgctxt "@action:button close the message"
+msgid "Close"
+msgstr "Cerrar"
+
+msgctxt "@action:button"
+msgid "Show the screenshot"
+msgstr "Mostrar la captura de pantalla"
+
+msgctxt "@info screenshot 2 of 5"
+msgid "%1 of %2"
+msgstr "%1 de %2"
+
+msgctxt "@action:button"
+msgid "Close"
+msgstr "Cerrar"
+
+msgctxt "@info:placeholder"
+msgid "Search apps and games"
+msgstr "Buscar aplicaciones y juegos"
+
+msgctxt "@action:button empty the search box"
+msgid "Clear"
+msgstr "Borrar"
+
+msgctxt "@action:button"
+msgid "Search"
+msgstr "Buscar"
+
+msgctxt "@action:button more apps of this row"
+msgid "See all"
+msgstr "Ver todo"
+
+msgctxt "@info:status something is loading"
+msgid "Loading"
+msgstr "Cargando"
+
+msgctxt "@info rating"
+msgid "%1 out of 5 stars"
+msgstr "%1 de 5 estrellas"
+
+msgid "You're offline. Check your internet connection and try again."
+msgstr "No tienes conexión. Revisa tu conexión a Internet e inténtalo de nuevo."
+
+msgid "There isn't enough space on this PC. Free up some space and try again."
+msgstr "No hay suficiente espacio en este PC. Libera espacio e inténtalo de nuevo."
+
+msgid "Canceled."
+msgstr "Cancelado."
+
+msgid "You need root access to do this."
+msgstr "Necesitas acceso root para hacer esto."
+
+msgid "Another install or update is running. Try again when it's done."
+msgstr "Hay otra instalación o actualización en curso. Inténtalo de nuevo cuando termine."
+
+msgid "This app isn't available right now."
+msgstr "Esta aplicación no está disponible ahora."
+
+msgid "Something went wrong. Try again later."
+msgstr "Algo salió mal. Inténtalo de nuevo más tarde."
+
+msgctxt "a size in gigabytes"
+msgid "%1 GB"
+msgstr "%1 GB"
+
+msgctxt "a size in megabytes"
+msgid "%1 MB"
+msgstr "%1 MB"
+
+msgctxt "a size in kilobytes"
+msgid "%1 KB"
+msgstr "%1 KB"
+
+msgctxt "a size in bytes"
+msgid "%1 bytes"
+msgstr "%1 bytes"
+
+msgctxt "bytes downloaded of the whole download"
+msgid "%1 of %2"
+msgstr "%1 de %2"
+
+msgid "App components"
+msgstr "Componentes de aplicaciones"
+
+msgid "Open Store"
+msgstr "Abrir Store"
+
+msgid "Apps for Raye Linux"
+msgstr "Aplicaciones para Raye Linux"
+
+msgid "App to show: its id, or an appstream:// link"
+msgstr "Aplicación que mostrar: su id o un vínculo appstream://"
+
+msgid "%1 is still installing. We'll let you know when it's ready."
+msgstr "%1 aún se está instalando. Te avisaremos cuando esté lista."
+
+msgid "One app is still installing. We'll let you know when it's ready."
+msgid_plural "%1 apps are still installing. We'll let you know when they're ready."
+msgstr[0] "Una aplicación aún se está instalando. Te avisaremos cuando esté lista."
+msgstr[1] "%1 aplicaciones aún se están instalando. Te avisaremos cuando estén listas."
+
+msgid "%1 is ready"
+msgstr "%1 está lista"
+
+msgid "Find it in Start."
+msgstr "Búscala en Inicio."
+
+msgid "We couldn't remove %1"
+msgstr "No pudimos quitar %1"
+
+msgid "We couldn't update %1"
+msgstr "No pudimos actualizar %1"
+
+msgid "We couldn't install %1"
+msgstr "No pudimos instalar %1"
+
+msgctxt "start menu search, an app the user can install"
+msgid "Get %1…"
+msgstr "Obtener %1…"
+
+msgid "Installed on this PC · system"
+msgstr "Instalada en este PC · sistema"
+
+msgctxt "@info where the app comes from"
+msgid "System"
+msgstr "Sistema"
+
+msgid "%1 is open. It will be closed, then removed from this PC with what only it needed. Your own files are kept."
+msgstr "%1 está abierta. Se cerrará y se quitará de este PC, junto con lo que solo ella necesitaba. Tus archivos se conservan."
+
+msgid "Close and uninstall"
+msgstr "Cerrar y desinstalar"
+
+msgid "Other apps or Raye itself need this, so it can't be removed."
+msgstr "Otras aplicaciones o el propio Raye la necesitan, así que no se puede quitar."
+
+msgid "That didn't work. The system says: %1"
+msgstr "Eso no funcionó. El sistema dice: %1"
+
+msgid "%1 is still on this PC."
+msgstr "%1 sigue en este PC."
+
+msgid "Open the page of this app"
+msgstr "Abrir la página de esta aplicación"
+
+msgid "Remove this app, with no window, and print how it goes as JSON lines"
+msgstr "Quitar esta aplicación, sin ventana, e imprimir el progreso como líneas JSON"
+
+msgid "This app isn't on this PC."
+msgstr "Esta aplicación no está en este PC."
+
+msgid "This app can't be removed here."
+msgstr "Esta aplicación no se puede quitar aquí."
+
+msgctxt "@action:button %1 is what was typed"
+msgid "See all results for “%1”"
+msgstr "Ver todos los resultados para “%1”"
+
+msgctxt "@title navigation"
+msgid "Settings"
+msgstr "Configuración"
+
+msgctxt "@title the Store's settings page"
+msgid "Settings"
+msgstr "Configuración"
+
+msgctxt "@title"
+msgid "App updates"
+msgstr "Actualizaciones de aplicaciones"
+
+msgid "Update apps automatically"
+msgstr "Actualizar las aplicaciones automáticamente"
+
+msgid "Once a day, when this PC is plugged in and idle. Raye Update looks after the system."
+msgstr "Una vez al día, cuando el PC está enchufado y sin usar. Raye Update se encarga del sistema."
+
+msgctxt "@title"
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Show system packages"
+msgstr "Mostrar paquetes del sistema"
+
+msgid "Also list tools and other parts of the system when you search."
+msgstr "Mostrar también herramientas y otras partes del sistema al buscar."
+
+msgctxt "@title"
+msgid "About this app"
+msgstr "Acerca de esta aplicación"
+
+msgctxt "@info %1 is a version number"
+msgid "Version %1"
+msgstr "Versión %1"
+
+msgctxt "@info a switch is on"
+msgid "On"
+msgstr "Activado"
+
+msgctxt "@info a switch is off"
+msgid "Off"
+msgstr "Desactivado"
+
+msgctxt "@info where the app comes from"
+msgid "Its maker's installer, checked by Raye"
+msgstr "El instalador de su creador, comprobado por Raye"
+
+msgctxt "@info a Windows program checked one by one"
+msgid "Optimized for Raye"
+msgstr "Optimizado para Raye"
+
+msgctxt "@info a Windows program on the standard settings"
+msgid "Works on Raye"
+msgstr "Funciona en Raye"
+
+msgctxt "@info a Windows program Raye tried: part of it doesn't work"
+msgid "Partly works on Raye"
+msgstr "Funciona en parte en Raye"
+
+msgctxt "@info a game whose anti-cheat refuses this system"
+msgid "Doesn't work on Raye"
+msgstr "No funciona en Raye"
+
+msgctxt "@info the version made for this system, not the Windows one"
+msgid "Native app"
+msgstr "Aplicación nativa"
+
+msgid "Raye installed and tried this program itself, and runs it with settings made for it."
+msgstr "Raye instaló y probó este programa por sí mismo, y lo ejecuta con una configuración hecha para él."
+
+msgid "Runs with Raye's standard settings for Windows programs. It hasn't been checked one by one yet."
+msgstr "Se ejecuta con la configuración estándar de Raye para programas de Windows. Aún no se ha comprobado uno por uno."
+
+msgid "Raye tried it: it opens and does most of its job, but not everything works here."
+msgstr "Raye lo probó: se abre y hace casi todo su trabajo, pero no todo funciona aquí."
+
+msgid "Its anti-cheat refuses this system. Raye won't try to get around it: that gets accounts banned."
+msgstr "Su antitrampas rechaza este sistema. Raye no intentará evitarlo: eso hace que se bloqueen cuentas."
+
+msgid "This is the native version, not the Windows one. It starts faster and fits in better on Raye."
+msgstr "Esta es la versión nativa, no la de Windows. Se inicia más rápido y se integra mejor en Raye."
+
+msgid "Finish in the setup window that opened."
+msgstr "Termina en la ventana de instalación que se abrió."
+
+msgid "Its maker's own installer, checked by Raye · %1"
+msgstr "El instalador propio de su creador, comprobado por Raye · %1"
+
+msgid "Its maker's own installer, checked by Raye"
+msgstr "El instalador propio de su creador, comprobado por Raye"
+
+msgctxt "@title row of Windows programs"
+msgid "Optimized for Raye"
+msgstr "Optimizados para Raye"
+
+msgctxt "@title row of Windows programs"
+msgid "Your Windows favorites"
+msgstr "Tus favoritos de Windows"
+
+msgid "This one can't run on Raye for now, for the reason given with it."
+msgstr "Este no puede ejecutarse en Raye por ahora, por el motivo indicado."
+
+msgid "%1 is already installed"
+msgstr "%1 ya está instalada"
+
+msgid "A newer version of %1 is installed"
+msgstr "Hay instalada una versión más reciente de %1"
+
+msgid "A newer version of this app is already installed."
+msgstr "Ya hay instalada una versión más reciente de esta aplicación."
+
+msgid "App Installer"
+msgstr "Instalador de aplicaciones"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Downloading what it needs…"
+msgstr "Descargando lo que necesita…"
+
+msgid "Getting ready…"
+msgstr "Preparando…"
+
+msgid "Hide details"
+msgstr "Ocultar detalles"
+
+msgid "Install %1?"
+msgstr "¿Instalar %1?"
+
+msgid "Installing %1"
+msgstr "Instalando %1"
+
+msgid "On this PC: %1"
+msgstr "En este PC: %1"
+
+msgid "Open the small window that installs this .deb file"
+msgstr "Abrir la ventana pequeña que instala este archivo .deb"
+
+msgid "Publisher: %1"
+msgstr "Editor: %1"
+
+msgid "Reading the app…"
+msgstr "Leyendo la aplicación…"
+
+msgid "Show details"
+msgstr "Mostrar detalles"
+
+msgid "Something went wrong while installing this app."
+msgstr "Algo salió mal al instalar esta aplicación."
+
+msgid "The app's own setup didn't finish. Try again, or ask whoever made it."
+msgstr "La instalación propia de la aplicación no terminó. Inténtalo de nuevo o pregunta a quien la creó."
+
+msgid "There isn't enough free space on this PC."
+msgstr "No hay suficiente espacio libre en este PC."
+
+msgid "This app can't be installed"
+msgstr "Esta aplicación no se puede instalar"
+
+msgid "This app can't be installed alongside %1, which is already on this PC."
+msgstr "Esta aplicación no se puede instalar junto a %1, que ya está en este PC."
+
+msgid "This app can't be installed alongside an app that's already on this PC."
+msgstr "Esta aplicación no se puede instalar junto a una aplicación que ya está en este PC."
+
+msgid "This app doesn't come from the Store, so Raye can't check it. Install it only if you trust where you got it."
+msgstr "Esta aplicación no viene de Store, así que Raye no puede comprobarla. Instálala solo si confías en su origen."
+
+msgid "This app is made for a different kind of processor (%1) and can't run on this PC."
+msgstr "Esta aplicación está hecha para otro tipo de procesador (%1) y no puede ejecutarse en este PC."
+
+msgid "This app is made for a different kind of processor and can't run on this PC."
+msgstr "Esta aplicación está hecha para otro tipo de procesador y no puede ejecutarse en este PC."
+
+msgid "This app needs %1, which Raye can't find. It may be made for a different system."
+msgstr "Esta aplicación necesita %1, que Raye no encuentra. Puede que esté hecha para otro sistema."
+
+msgid "This app needs other parts that Raye can't find. It may be made for a different system."
+msgstr "Esta aplicación necesita otras partes que Raye no encuentra. Puede que esté hecha para otro sistema."
+
+msgid "This file is damaged and can't be installed. Try downloading it again."
+msgstr "Este archivo está dañado y no se puede instalar. Intenta descargarlo de nuevo."
+
+msgid "This file is too large to be an app package."
+msgstr "Este archivo es demasiado grande para ser un paquete de aplicación."
+
+msgid "This file isn't an app package."
+msgstr "Este archivo no es un paquete de aplicación."
+
+msgid "Update"
+msgstr "Actualizar"
+
+msgid "Update %1?"
+msgstr "¿Actualizar %1?"
+
+msgid "Version %1"
+msgstr "Versión %1"
+
+msgid "Waiting for your password…"
+msgstr "Esperando tu contraseña…"
+
+msgid "We can't find this file. It may have been moved or deleted."
+msgstr "No encontramos este archivo. Puede que se haya movido o eliminado."
+
+msgid "We can't open this file"
+msgstr "No podemos abrir este archivo"
+
+msgid "We couldn't download what this app needs. Check your internet connection and try again."
+msgstr "No pudimos descargar lo que necesita esta aplicación. Revisa tu conexión a Internet e inténtalo de nuevo."
+
+msgid "You don't have permission to open this file."
+msgstr "No tienes permiso para abrir este archivo."
+
+msgctxt "how far an install is"
+msgid "%1%"
+msgstr "%1 %"
+
+msgid "This file changed after it was opened. Open it again to install it."
+msgstr "Este archivo cambió después de abrirse. Vuelve a abrirlo para instalarlo."
+
+msgid "This file would replace a part of Raye itself, so it can't be installed this way."
+msgstr "Este archivo reemplazaría una parte del propio Raye, así que no se puede instalar de esta forma."
+
+msgctxt "@info %1 is one to three Windows program names"
+msgid "Instead of %1"
+msgstr "En lugar de %1"
+
+msgctxt "@info separator between program names"
+msgid ", "
+msgstr ", "
+
+msgid "%1 has no version for Raye. This app does the same kind of work."
+msgstr "%1 no tiene versión para Raye. Esta aplicación hace el mismo tipo de trabajo."
+
+msgid "These Windows programs have no version for Raye. This app does the same kind of work."
+msgstr "Estos programas de Windows no tienen versión para Raye. Esta aplicación hace el mismo tipo de trabajo."
+
+msgid "Raye turns on Steam Play for every game when it installs Steam, so Windows games install and start with one click. Games whose anti-cheat refuses Linux still won't start."
+msgstr "Raye activa Steam Play para todos los juegos al instalar Steam, así que los juegos de Windows se instalan y se inician con un clic. Los juegos cuyo antitrampas rechaza Linux seguirán sin iniciarse."
+
+msgid "Sign in to Epic Games, GOG and Amazon from Heroic to see all your games. The first time it starts, Heroic downloads what Windows games need to run."
+msgstr "Inicia sesión en Epic Games, GOG y Amazon desde Heroic para ver todos tus juegos. La primera vez que se inicia, Heroic descarga lo que necesitan los juegos de Windows para ejecutarse."
+
+msgctxt "@info what Steam brings"
+msgid "Your Steam library. Windows games run too: Steam Play is already on."
+msgstr "Tu biblioteca de Steam. Los juegos de Windows también funcionan: Steam Play ya está activado."
+
+msgctxt "@info what Heroic brings"
+msgid "Your Epic Games, GOG and Amazon games, in one launcher."
+msgstr "Tus juegos de Epic Games, GOG y Amazon, en un solo iniciador."
+
+msgctxt "@title"
+msgid "Bring your PC games"
+msgstr "Trae tus juegos de PC"
+
+msgctxt "@title row of games"
+msgid "More game launchers"
+msgstr "Más iniciadores de juegos"
+
+msgctxt "@title row of apps"
+msgid "Coming from Windows?"
+msgstr "¿Vienes de Windows?"
+
+msgctxt "@action:button report a review"
+msgid "Report"
+msgstr "Denunciar"
+
+msgctxt "@action:button send a review"
+msgid "Post"
+msgstr "Publicar"
+
+msgctxt "@action:button the person's own review"
+msgid "Delete"
+msgstr "Eliminar"
+
+msgctxt "@action:button while a review is sent"
+msgid "Posting…"
+msgstr "Publicando…"
+
+msgctxt "@action:button"
+msgid "Helpful, one person said so"
+msgid_plural "Helpful, %1 people said so"
+msgstr[0] "Útil, según una persona"
+msgstr[1] "Útil, según %1 personas"
+
+msgctxt "@action:button"
+msgid "Not helpful, one person said so"
+msgid_plural "Not helpful, %1 people said so"
+msgstr[0] "No útil, según una persona"
+msgstr[1] "No útil, según %1 personas"
+
+msgctxt "@action:button"
+msgid "Read more"
+msgstr "Leer más"
+
+msgctxt "@action:button"
+msgid "Show more reviews"
+msgstr "Mostrar más opiniones"
+
+msgctxt "@action:button"
+msgid "Write a review"
+msgstr "Escribir una opinión"
+
+msgctxt "@info a label over the person's own review"
+msgid "Your review"
+msgstr "Tu opinión"
+
+msgctxt "@info a rating of 1 star out of 5"
+msgid "Hated it"
+msgstr "No me gustó nada"
+
+msgctxt "@info a rating of 2 stars out of 5"
+msgid "Didn't like it"
+msgstr "No me gustó"
+
+msgctxt "@info a rating of 3 stars out of 5"
+msgid "It's OK"
+msgstr "Está bien"
+
+msgctxt "@info a rating of 4 stars out of 5"
+msgid "Liked it"
+msgstr "Me gustó"
+
+msgctxt "@info a rating of 5 stars out of 5"
+msgid "Loved it"
+msgstr "Me encantó"
+
+msgctxt "@info a rating of none yet"
+msgid "Pick a rating"
+msgstr "Elige una valoración"
+
+msgctxt "@info a review posted without a name"
+msgid "Anonymous"
+msgstr "Anónimo"
+
+msgctxt "@info a review written in another language than the reader's"
+msgid "Other language"
+msgstr "Otro idioma"
+
+msgctxt "@info after voting on a review"
+msgid "Thanks for your feedback"
+msgstr "Gracias por tus comentarios"
+
+msgctxt "@info characters used out of the most allowed"
+msgid "%1/%2"
+msgstr "%1/%2"
+
+msgctxt "@info how many ratings, on an app card: (1.2K)"
+msgid "(%1)"
+msgstr "(%1)"
+
+msgctxt "@info:placeholder"
+msgid "Anonymous"
+msgstr "Anónimo"
+
+msgctxt "@info:placeholder"
+msgid "Sum it up in a few words"
+msgstr "Resúmela en pocas palabras"
+
+msgctxt "@info:placeholder"
+msgid "What did you like? What could be better?"
+msgstr "¿Qué te gustó? ¿Qué podría mejorar?"
+
+msgctxt "@info"
+msgid "No stars yet"
+msgstr "Aún no hay estrellas"
+
+msgctxt "@info"
+msgid "One star"
+msgid_plural "%1 stars"
+msgstr[0] "Una estrella"
+msgstr[1] "%1 estrellas"
+
+msgctxt "@info"
+msgid "Was this helpful?"
+msgstr "¿Te resultó útil?"
+
+msgctxt "@label:textbox"
+msgid "Name shown with your review"
+msgstr "Nombre que se muestra con tu opinión"
+
+msgctxt "@label:textbox"
+msgid "Title"
+msgstr "Título"
+
+msgctxt "@label:textbox"
+msgid "Your review"
+msgstr "Tu opinión"
+
+msgctxt "@label"
+msgid "Rating"
+msgstr "Valoración"
+
+msgctxt "@title:window"
+msgid "Rate and review"
+msgstr "Valorar y opinar"
+
+msgctxt "@title"
+msgid "Ratings and reviews"
+msgstr "Valoraciones y opiniones"
+
+msgid "Choose how many stars you give it."
+msgstr "Elige cuántas estrellas le das."
+
+msgid "Delete your review?"
+msgstr "¿Eliminar tu opinión?"
+
+msgid "Give your review a title."
+msgstr "Ponle un título a tu opinión."
+
+msgid "Install the app to review it."
+msgstr "Instala la aplicación para opinar sobre ella."
+
+msgid "It will be removed from the Open Desktop Ratings Service. You can write a new one after."
+msgstr "Se quitará de Open Desktop Ratings Service. Después puedes escribir otra."
+
+msgid "Leave it empty to post without a name."
+msgstr "Déjalo vacío para publicar sin nombre."
+
+msgid "Leave out the < sign. Reviews are plain text."
+msgstr "Quita el signo <. Las opiniones son texto sin formato."
+
+msgid "No reviews yet."
+msgstr "Aún no hay opiniones."
+
+msgid "No reviews yet. Be the first to write one."
+msgstr "Aún no hay opiniones. Sé el primero en escribir una."
+
+msgid "Report it if it's rude, spam, or not about the app. The review is hidden for you now, and for everyone once several people report it."
+msgstr "Denúnciala si es ofensiva, spam o no trata de la aplicación. La opinión se oculta para ti ahora, y para todos cuando varias personas la denuncien."
+
+msgid "Report this review?"
+msgstr "¿Denunciar esta opinión?"
+
+msgid "Reviews can't be written on this PC."
+msgstr "En este PC no se pueden escribir opiniones."
+
+msgid "Reviews from this PC have been turned off by the Open Desktop Ratings Service."
+msgstr "Open Desktop Ratings Service desactivó las opiniones de este PC."
+
+msgid "The review service didn't accept your review. Try again later."
+msgstr "El servicio de opiniones no aceptó tu opinión. Inténtalo de nuevo más tarde."
+
+msgid "The title can be one character at most."
+msgid_plural "The title can be %1 characters at most."
+msgstr[0] "El título puede tener como máximo un carácter."
+msgstr[1] "El título puede tener como máximo %1 caracteres."
+
+msgid "We couldn't send your review. Check your internet connection and try again."
+msgstr "No pudimos enviar tu opinión. Revisa tu conexión a Internet e inténtalo de nuevo."
+
+msgid "Write a few words about the app."
+msgstr "Escribe unas palabras sobre la aplicación."
+
+msgid "You've already reviewed this app."
+msgstr "Ya opinaste sobre esta aplicación."
+
+msgid "Your review can be one character at most."
+msgid_plural "Your review can be %1 characters at most."
+msgstr[0] "Tu opinión puede tener como máximo un carácter."
+msgstr[1] "Tu opinión puede tener como máximo %1 caracteres."
+
+msgid "Your review has a word that isn't allowed. Change it and try again."
+msgstr "Tu opinión tiene una palabra no permitida. Cámbiala e inténtalo de nuevo."
+
+msgid "Your review is public. It's sent to the Open Desktop Ratings Service, which other app stores show too, with the app's version and your language. Apart from the name above, Raye sends nothing that says who you are."
+msgstr "Tu opinión es pública. Se envía a Open Desktop Ratings Service, que también muestran otras tiendas de aplicaciones, junto con la versión de la aplicación y tu idioma. Aparte del nombre de arriba, Raye no envía nada que diga quién eres."
+
+msgctxt "@action:button %1 is the maker, like TikTok"
+msgid "Get it from %1"
+msgstr "Obtener en %1"
+
+msgid "%1 gives its installer only to people signed in to their account. Sign in on the page that opens, download it, then open the file from your Downloads folder: Raye sets it up from there."
+msgstr "%1 solo da su instalador a quienes iniciaron sesión en su cuenta. Inicia sesión en la página que se abre, descárgalo y abre el archivo desde tu carpeta Descargas: Raye lo configura desde ahí."
+
+msgid "Its maker's own installer, from its maker's page, not checked by Raye"
+msgstr "El instalador propio de su creador, desde la página del creador, no comprobado por Raye"
+
+msgctxt "@info where the app comes from"
+msgid "Its maker's page"
+msgstr "La página de su creador"
+
+msgid "Updates for Raye Linux"
+msgstr "Actualizaciones de Raye Linux"
+
+msgid "Raye Update installs them, with the security fixes and the drivers."
+msgstr "Raye Update las instala, con las correcciones de seguridad y los controladores."
+
+msgctxt "@action:button"
+msgid "Open Raye Update"
+msgstr "Abrir Raye Update"
+
+msgctxt "@title where apps are downloaded from"
+msgid "Where apps come from"
+msgstr "De dónde vienen las aplicaciones"
+
+msgctxt "@title"
+msgid "Repair"
+msgstr "Reparar"
+
+msgid "Repair packages"
+msgstr "Reparar paquetes"
+
+msgid "Done. The packages are in order."
+msgstr "Listo. Los paquetes están en orden."
+
+msgid "Some packages could not be repaired. Try again after a restart."
+msgstr "Algunos paquetes no se pudieron reparar. Inténtalo de nuevo después de reiniciar."
+
+msgid "Finish installs that stopped halfway and add what is missing."
+msgstr "Termina las instalaciones que se quedaron a medias y agrega lo que falta."
+
+msgctxt "@info:status"
+msgid "Repairing…"
+msgstr "Reparando…"
+
+msgctxt "@action:button"
+msgid "Repair"
+msgstr "Reparar"
+
+msgid "Delete downloaded packages"
+msgstr "Eliminar paquetes descargados"
+
+msgid "Done. Installed apps are not touched."
+msgstr "Listo. Las aplicaciones instaladas no se tocan."
+
+msgid "They could not be deleted. Try again in a moment."
+msgstr "No se pudieron eliminar. Inténtalo de nuevo en un momento."
+
+msgid "Frees the space taken by packages that are already installed."
+msgstr "Libera el espacio que ocupan los paquetes que ya están instalados."
+
+msgctxt "@info:status"
+msgid "Deleting…"
+msgstr "Eliminando…"
+
+msgctxt "@action:button"
+msgid "Delete"
+msgstr "Eliminar"
+
+msgctxt "@info a source is used"
+msgid "In use"
+msgstr "En uso"
+
+msgctxt "@info a source is not used"
+msgid "Not in use"
+msgstr "Sin usar"
+
+msgctxt "@info keyboard shortcut"
+msgid "Search"
+msgstr "Buscar"
+
+msgctxt "@info a key on the keyboard"
+msgid "Esc"
+msgstr "Esc"
+
+msgctxt "@info keyboard shortcut"
+msgid "Clear the search, or close a window"
+msgstr "Borrar la búsqueda o cerrar una ventana"
+
+msgctxt "@info keys on the keyboard"
+msgid "Alt+Left  /  Backspace"
+msgstr "Alt+Izquierda  /  Retroceso"
+
+msgctxt "@info keyboard shortcut"
+msgid "Go back"
+msgstr "Ir atrás"
+
+msgctxt "@info keys on the keyboard"
+msgid "Alt+Right"
+msgstr "Alt+Derecha"
+
+msgctxt "@info keyboard shortcut"
+msgid "Go forward"
+msgstr "Ir adelante"
+
+msgctxt "@info keyboard shortcut"
+msgid "Refresh"
+msgstr "Actualizar"
+
+msgctxt "@info keyboard shortcut"
+msgid "Home"
+msgstr "Inicio"
+
+msgctxt "@info keyboard shortcut"
+msgid "Apps"
+msgstr "Aplicaciones"
+
+msgctxt "@info keyboard shortcut"
+msgid "Games"
+msgstr "Juegos"
+
+msgctxt "@info keyboard shortcut"
+msgid "Library"
+msgstr "Biblioteca"
+
+msgctxt "@info keyboard shortcut"
+msgid "Store settings"
+msgstr "Configuración de Store"
+
+msgctxt "@info a key on the keyboard"
+msgid "Enter"
+msgstr "Entrar"
+
+msgctxt "@info keyboard shortcut"
+msgid "Open the selected app"
+msgstr "Abrir la aplicación seleccionada"
+
+msgctxt "@info keys on the keyboard"
+msgid "Arrows"
+msgstr "Flechas"
+
+msgctxt "@info keyboard shortcut"
+msgid "Scroll, or move between apps"
+msgstr "Desplazarse o moverse entre aplicaciones"
+
+msgctxt "@info keys on the keyboard"
+msgid "Page Up  /  Page Down  /  Space"
+msgstr "RePág  /  AvPág  /  Espacio"
+
+msgctxt "@info keyboard shortcut"
+msgid "Scroll by a page"
+msgstr "Desplazarse una página"
+
+msgctxt "@info keys on the keyboard"
+msgid "Home  /  End"
+msgstr "Inicio  /  Fin"
+
+msgctxt "@info keyboard shortcut"
+msgid "Go to the top or the bottom"
+msgstr "Ir al principio o al final"
+
+msgctxt "@info keyboard shortcut"
+msgid "Show these shortcuts"
+msgstr "Mostrar estos atajos"
+
+msgctxt "@info keyboard shortcut"
+msgid "Close the Store"
+msgstr "Cerrar Store"
+
+msgctxt "@title:window"
+msgid "Keyboard shortcuts"
+msgstr "Métodos abreviados de teclado"
+
+msgctxt "@info:tooltip a place and its keyboard shortcut"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "@info:tooltip"
+msgid "Back (Alt+Left)"
+msgstr "Atrás (Alt+Izquierda)"
+
+msgctxt "@info:tooltip"
+msgid "Search (Ctrl+F)"
+msgstr "Buscar (Ctrl+F)"
+
+msgid "Installing it removes %1 from this PC: this app brings its own."
+msgstr "Instalarla quita %1 de este PC: esta aplicación trae el suyo."
+
+msgid "Installing this app would remove a part of Raye, so it can't be installed this way."
+msgstr "Instalar esta aplicación quitaría una parte de Raye, así que no se puede instalar de esta forma."
+
+msgid "Installing this app would remove %1, a part of Raye, so it can't be installed this way."
+msgstr "Instalar esta aplicación quitaría %1, una parte de Raye, así que no se puede instalar de esta forma."
+
+msgid "%1 is also in the Store, and that's the one we recommend: it updates by itself and is set up for Raye."
+msgstr "%1 también está en Store, y es la que recomendamos: se actualiza sola y está configurada para Raye."
+
+msgid "Get it from the Store"
+msgstr "Obtener en Store"
+
+msgctxt "@label the app's format: APT package, Flatpak, AppImage"
+msgid "Format"
+msgstr "Formato"
+
+msgctxt "@action:button %1 is a format, like APT package"
+msgid "%1 (recommended)"
+msgstr "%1 (recomendado)"
+
+msgid "Free · an AppImage from its makers, checked by Raye"
+msgstr "Gratis · una AppImage de sus creadores, comprobada por Raye"
+
+msgctxt "@info where the app comes from"
+msgid "An AppImage from its makers, checked by Raye"
+msgstr "Una AppImage de sus creadores, comprobada por Raye"
+
+msgctxt "@item app format"
+msgid "APT package"
+msgstr "Paquete APT"
+
+msgctxt "@item app format, a package file from the app's makers"
+msgid ".deb package"
+msgstr "Paquete .deb"
+
+msgctxt "@item app format"
+msgid "Flatpak"
+msgstr "Flatpak"
+
+msgctxt "@item app format"
+msgid "AppImage"
+msgstr "AppImage"
+
+msgid "From Raye Linux's packages: it fits the system and Raye Update keeps it up to date."
+msgstr "De los paquetes de Raye Linux: se adapta al sistema y Raye Update la mantiene actualizada."
+
+msgid "Its makers' own package, checked by Raye before it installs."
+msgstr "El paquete propio de sus creadores, comprobado por Raye antes de instalarse."
+
+msgid "From Flathub: it runs in a sandbox, and the Store keeps it up to date."
+msgstr "De Flathub: se ejecuta en un espacio aislado y Store la mantiene actualizada."
+
+msgid "One file in your own folder, for you only: no password needed."
+msgstr "Un archivo en tu propia carpeta, solo para ti: no necesita contraseña."
+
+msgid "Checking the download…"
+msgstr "Comprobando la descarga…"
+
+msgid "Getting it ready · %1%"
+msgstr "Preparando · %1 %"
+
+msgid "Getting it ready…"
+msgstr "Preparando…"
+
+msgid "The download was damaged or isn't the expected file, so nothing was installed. Try again."
+msgstr "La descarga estaba dañada o no es el archivo esperado, así que no se instaló nada. Inténtalo de nuevo."
+
+msgid "The program's setup stopped before the end. Try again."
+msgstr "La instalación del programa se detuvo antes de terminar. Inténtalo de nuevo."
+
+msgid "The program's setup closed before the program was installed. Try again."
+msgstr "La instalación del programa se cerró antes de que el programa se instalara. Inténtalo de nuevo."
+
