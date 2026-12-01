@@ -157,6 +157,55 @@ private Q_SLOTS:
         QCOMPARE(deb.icon(), QUrl());
     }
 
+    // A read that fails for no reason the file gives is tried once more,
+    // and the window opens normally (2026-11-29: a .deb failed at once,
+    // and the same file installed a few minutes later).
+    void readRetriesOnce()
+    {
+        const QString count = m_dir.filePath(QStringLiteral("reads"));
+        QFile::remove(count);
+        QFile good(m_dir.filePath(QStringLiteral("good.out")));
+        QVERIFY(good.open(QIODevice::WriteOnly));
+        good.write(infoJson.arg(m_dir.filePath(QStringLiteral("icon.png")), QStringLiteral("true"), QString(), QStringLiteral("null"), QStringLiteral("[]"), sha).toUtf8());
+        good.close();
+        const QString path = m_dir.filePath(QStringLiteral("flaky"));
+        QFile f(path);
+        QVERIFY(f.open(QIODevice::WriteOnly));
+        f.write(QStringLiteral("#!/bin/sh\necho x >> '%1'\nif [ $(wc -l < '%1') -lt 2 ]; then echo 'Traceback: boom' >&2; exit 1; fi\ncat '%2'\n")
+                    .arg(count, good.fileName()).toUtf8());
+        f.close();
+        f.setPermissions(QFile::ReadOwner | QFile::WriteOwner | QFile::ExeOwner);
+        DebFile deb(QStringLiteral("/tmp/hello.deb"), {path});
+        deb.load();
+        waitFor(deb, DebFile::Ready);
+        QFile reads(count);
+        QVERIFY(reads.open(QIODevice::ReadOnly));
+        QCOMPARE(reads.readAll().count('\n'), 2);
+    }
+
+    // Two failed reads: the words say the file could not be READ (not
+    // "while installing"), and the helper's own words are in the details.
+    void readFailsWithReadingWords()
+    {
+        DebFile deb(QStringLiteral("/tmp/hello.deb"), script(QStringLiteral("info"), QStringLiteral(R"({"ok": false, "error": "unknown"})"), 1));
+        deb.load();
+        waitFor(deb, DebFile::Failed);
+        QCOMPARE(deb.errorText(), DebFile::readingText(QStringLiteral("unknown")));
+        QVERIFY(deb.errorText() != DebFile::reasonText(QStringLiteral("unknown")));
+        QVERIFY(deb.details().contains(QStringLiteral("last words of apt")));
+    }
+
+    void readingCodesHaveWords()
+    {
+        const QString installing = DebFile::reasonText(QStringLiteral("unknown"));
+        for (const char *code : {"notfound", "noaccess", "badpath", "unknown"}) {
+            const QString text = DebFile::readingText(QString::fromLatin1(code));
+            QVERIFY2(!text.isEmpty() && text != installing, code);
+        }
+        // the codes the window already words keep them
+        QCOMPARE(DebFile::readingText(QStringLiteral("broken")), DebFile::reasonText(QStringLiteral("broken")));
+    }
+
     void helperMissing()
     {
         DebFile deb(QStringLiteral("/tmp/hello.deb"), {m_dir.filePath(QStringLiteral("nothing-here"))});

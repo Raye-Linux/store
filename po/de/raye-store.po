@@ -1696,3 +1696,15 @@ msgstr "Das Setup des Programms wurde vorzeitig beendet. Versuchen Sie es erneut
 msgid "The program's setup closed before the program was installed. Try again."
 msgstr "Das Setup des Programms wurde geschlossen, bevor das Programm installiert war. Versuchen Sie es erneut."
 
+
+#: src/debfile.cpp
+msgid "This file isn't there anymore. It may have been moved, renamed or deleted."
+msgstr "Diese Datei ist nicht mehr da. Sie wurde vielleicht verschoben, umbenannt oder gelöscht."
+
+#: src/debfile.cpp
+msgid "This file can't be opened from where it is. Move it to your Downloads folder and try again."
+msgstr "Diese Datei kann von hier aus nicht geöffnet werden. Verschieben Sie sie in Ihren Ordner „Downloads“ und versuchen Sie es erneut."
+
+#: src/debfile.cpp
+msgid "Raye couldn't read this file. Try opening it again."
+msgstr "Raye konnte diese Datei nicht lesen. Versuchen Sie, sie noch einmal zu öffnen."

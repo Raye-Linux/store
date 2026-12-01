@@ -87,6 +87,8 @@ public:
     // plain words for a reason the helper gave; what is the package it
     // is about, or the processor type for "architecture"
     static QString reasonText(const QString &code, const QString &what = {});
+    // why a .deb could not be read (the helper's "info" codes)
+    static QString readingText(const QString &code);
     // the app's name in the language of locale, from {"": "...", "fr": "..."}
     static QString pickName(const QJsonObject &names, const QLocale &locale = QLocale());
     // "Jane Maker <jane@example.org>" -> "Jane Maker"
@@ -124,6 +126,8 @@ private:
     QUrl m_icon;
     QString m_sizeText;
     int m_percent = -1;
+    // how many times the file has been read: a failed read is tried once more
+    int m_reads = 0;
     QString m_phaseText;
     QString m_errorTitle;
     QString m_errorText;

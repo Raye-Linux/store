@@ -10,6 +10,7 @@
 #include <QFileInfo>
 #include <QJsonDocument>
 #include <QRegularExpression>
+#include <QTimer>
 
 DebFile::DebFile(const QString &path, const QStringList &helper, const QStringList &privileged, QObject *parent)
     : QObject(parent)
@@ -26,7 +27,7 @@ DebFile::DebFile(const QString &path, const QStringList &helper, const QStringLi
     });
     connect(&m_reader, &QProcess::errorOccurred, this, [this](QProcess::ProcessError e) {
         if (e == QProcess::FailedToStart)
-            fail(i18n("We can't open this file"), reasonText(QStringLiteral("unknown")));
+            fail(i18n("We can't open this file"), readingText(QStringLiteral("unknown")));
     });
     connect(&m_installer, &QProcess::readyReadStandardOutput, this, &DebFile::readLines);
     connect(&m_installer, &QProcess::finished, this, &DebFile::installEnded);
@@ -43,6 +44,7 @@ QString DebFile::fileName() const
 
 void DebFile::load()
 {
+    ++m_reads;
     m_state = Reading;
     Q_EMIT changed();
     m_reader.start(m_helper.first(), m_helper.mid(1) + QStringList{QStringLiteral("info"), m_path, m_icons.path()});
@@ -51,10 +53,24 @@ void DebFile::load()
 void DebFile::readInfo(int code)
 {
     Q_UNUSED(code)
-    const QJsonObject info = QJsonDocument::fromJson(m_reader.readAllStandardOutput().trimmed()).object();
+    const QByteArray out = m_reader.readAllStandardOutput().trimmed();
+    const QString err = QString::fromUtf8(m_reader.readAllStandardError()).trimmed();
+    const QJsonObject info = QJsonDocument::fromJson(out).object();
     if (!info.value(QStringLiteral("ok")).toBool()) {
         const QString error = info.value(QStringLiteral("error")).toString(QStringLiteral("unknown"));
-        fail(i18n("We can't open this file"), reasonText(error));
+        // said where it can be found later: the window only shows words
+        qWarning("App Installer could not read %s: %s (helper exit %d)%s%s", qUtf8Printable(m_path), qUtf8Printable(error), code,
+                 err.isEmpty() ? "" : ": ", qUtf8Printable(err.right(2000)));
+        // A read that failed for no reason the file gives (the helper said
+        // nothing usable, or the file was not there yet) is tried once more:
+        // seen on 2026-11-29, a 258 MB .deb opened from Files failed at once,
+        // and the same file read and installed a few minutes later.
+        if ((error == QLatin1String("unknown") || error == QLatin1String("notfound")) && m_reads < 2) {
+            QTimer::singleShot(1000, this, &DebFile::load);
+            return;
+        }
+        m_details = err.right(2000);
+        fail(i18n("We can't open this file"), readingText(error));
         return;
     }
     m_package = info.value(QStringLiteral("package")).toString();
@@ -189,6 +205,21 @@ void DebFile::installEnded(int code, QProcess::ExitStatus status)
         ? Installer::reasonText(Installer::ReasonNotAllowed)
         : reasonText(m_reason.isEmpty() ? QStringLiteral("unknown") : m_reason, m_reasonWhat);
     fail(i18n("We couldn't install %1", m_name), text);
+}
+
+QString DebFile::readingText(const QString &code)
+{
+    // The codes of the helper's "info" step: what went wrong reading the
+    // file, never "while installing" (nothing was being installed yet).
+    if (code == QLatin1String("notfound"))
+        return i18n("This file isn't there anymore. It may have been moved, renamed or deleted.");
+    if (code == QLatin1String("noaccess"))
+        return i18n("You don't have permission to open this file.");
+    if (code == QLatin1String("badpath"))
+        return i18n("This file can't be opened from where it is. Move it to your Downloads folder and try again.");
+    if (code == QLatin1String("unknown"))
+        return i18n("Raye couldn't read this file. Try opening it again.");
+    return reasonText(code);
 }
 
 void DebFile::fail(const QString &title, const QString &text)

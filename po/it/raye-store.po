@@ -1696,3 +1696,15 @@ msgstr "L'installazione del programma si è interrotta prima della fine. Riprova
 msgid "The program's setup closed before the program was installed. Try again."
 msgstr "L'installazione del programma si è chiusa prima che il programma fosse installato. Riprova."
 
+
+#: src/debfile.cpp
+msgid "This file isn't there anymore. It may have been moved, renamed or deleted."
+msgstr "Questo file non c'è più. Potrebbe essere stato spostato, rinominato o eliminato."
+
+#: src/debfile.cpp
+msgid "This file can't be opened from where it is. Move it to your Downloads folder and try again."
+msgstr "Questo file non può essere aperto da dove si trova. Spostalo nella cartella Download e riprova."
+
+#: src/debfile.cpp
+msgid "Raye couldn't read this file. Try opening it again."
+msgstr "Raye non è riuscito a leggere questo file. Prova ad aprirlo di nuovo."
