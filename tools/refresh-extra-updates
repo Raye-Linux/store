@@ -1,0 +1,180 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Generate extras-updates.json and its Raye signature on the release machine.
+
+Upload both files to dl.rayelinux.com/store/, signature first.
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import runpy
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.request
+
+UPDATES = "extras-updates.json"
+API = "https://api.github.com/repos/{repo}/releases?per_page=50"
+VERSION = re.compile(r"^[0-9][A-Za-z0-9.+~-]{0,127}$")
+PACKAGE = re.compile(r"^[a-z0-9][a-z0-9+.-]+$")
+REPO = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+MAX_SIZE = 1024 * 1024 * 1024
+USER_AGENT = "raye-store-refresh-extra-updates/1.0"
+
+
+class RefreshError(Exception):
+    pass
+
+
+def compare_versions(a, b):
+    return int(subprocess.run(["dpkg", "--compare-versions", a, "gt", b]).returncode == 0)
+
+
+class HttpsOnly(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not newurl.startswith("https://"):
+            raise urllib.error.URLError("redirect away from https refused")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def _open(url):
+    if not url.startswith("https://"):
+        raise RefreshError(f"not https: {url}")
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    return urllib.request.build_opener(HttpsOnly).open(request, timeout=60)
+
+
+def get_json(url):
+    try:
+        with _open(url) as response:
+            return json.loads(response.read(16 * 1024 * 1024))
+    except (OSError, ValueError) as e:
+        raise RefreshError(f"{url}: {e}") from None
+
+
+def download(url, dest):
+    try:
+        with _open(url) as response, open(dest, "wb") as out:
+            size = 0
+            while chunk := response.read(1 << 20):
+                size += len(chunk)
+                if size > MAX_SIZE:
+                    raise RefreshError(f"{url}: too large")
+                out.write(chunk)
+    except OSError as e:
+        raise RefreshError(f"{url}: {e}") from None
+
+
+def pick(releases, asset, compare=compare_versions):
+    """(version, url, GitHub's sha256 or None) of the highest published
+    release that has the asset, or None."""
+    best = None
+    for r in releases if isinstance(releases, list) else []:
+        if not isinstance(r, dict) or r.get("draft") or r.get("prerelease"):
+            continue
+        tag = str(r.get("tag_name", ""))
+        version = tag[1:] if tag.startswith("v") else tag
+        if not VERSION.fullmatch(version):
+            continue
+        for a in r.get("assets") or []:
+            if isinstance(a, dict) and a.get("name") == asset:
+                digest = str(a.get("digest") or "")
+                digest = digest[7:] if re.fullmatch(r"sha256:[0-9a-f]{64}", digest) else None
+                found = (version, str(a.get("browser_download_url", "")), digest)
+                if best is None or compare(version, best[0]) > 0:
+                    best = found
+    return best
+
+
+def control_of(path):
+    r = subprocess.run(["dpkg-deb", "--showformat=${Package}\n${Version}\n", "--show", path],
+                       capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    return r.stdout.split("\n")[:2] if r.returncode == 0 else None
+
+
+def build(catalog, workdir, get_json=get_json, download=download, compare=compare_versions, now=None):
+    """The list, as a dict; RefreshError when any app cannot be checked."""
+    apps = []
+    for app in catalog.get("apps", []):
+        source = app.get("updates") if isinstance(app, dict) else None
+        if not isinstance(source, dict):
+            continue
+        package, pinned = str(app.get("package", "")), str(app.get("version", ""))
+        repo, asset = str(source.get("github", "")), str(source.get("asset", ""))
+        if not (PACKAGE.fullmatch(package) and REPO.fullmatch(repo) and asset.endswith(".deb")):
+            raise RefreshError(f"{app.get('id')}: bad catalog entry")
+        found = pick(get_json(API.format(repo=repo)), asset, compare)
+        if found is None:
+            raise RefreshError(f"{package}: no release of {repo} has {asset}")
+        version, url, github_sha256 = found
+        if compare(version, pinned) <= 0:
+            continue
+        if not url.startswith("https://"):
+            raise RefreshError(f"{package}: not https: {url}")
+        fd, path = tempfile.mkstemp(dir=workdir, suffix=".deb")
+        os.close(fd)
+        try:
+            download(url, path)
+            with open(path, "rb") as f:
+                sha256 = hashlib.file_digest(f, "sha256").hexdigest()
+            if github_sha256 and github_sha256 != sha256:
+                raise RefreshError(f"{package} {version}: the file does not match GitHub's SHA-256")
+            if control_of(path) != [package, version]:
+                raise RefreshError(f"{package} {version}: the file is another package or version")
+        finally:
+            os.unlink(path)
+        apps.append({"package": package, "version": version, "url": url, "sha256": sha256})
+    return {"format": 1, "generated": int(now if now is not None else time.time()), "apps": apps}
+
+
+def write_signed(feed, out, gnupghome, key, keyring):
+    """extras-updates.json and its .sig in out, once gpgv accepts them."""
+    feeds = runpy.run_path(str(Path(__file__).resolve().parents[1] / "src/raye-store-feeds"))
+    os.makedirs(out, exist_ok=True)
+    data = (json.dumps(feed, indent=1, sort_keys=True) + "\n").encode()
+    with tempfile.TemporaryDirectory() as tmp:
+        sig = Path(tmp) / "sig"
+        result = subprocess.run(["gpg", "--batch", "--homedir", gnupghome,
+                                 "--local-user", key + "!", "--digest-algo", "SHA512",
+                                 "--detach-sign", "--output", str(sig), "-"],
+                                input=data, capture_output=True)
+        if result.returncode:
+            raise RefreshError(result.stderr.decode(errors="replace").strip())
+        signature = sig.read_bytes()
+        if not feeds["signature_ok"](data, signature, keyring):
+            raise RefreshError(f"the signature is not accepted by {keyring}")
+        feeds["write_bytes"](out, UPDATES + ".sig", signature)
+        feeds["write_bytes"](out, UPDATES, data)
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog="refresh-extra-updates")
+    p.add_argument("--catalog", required=True)
+    p.add_argument("--out", required=True)
+    p.add_argument("--gnupghome", required=True)
+    p.add_argument("--key", required=True, help="fingerprint of the signing (sub)key")
+    p.add_argument("--keyring", default="/usr/share/keyrings/raye-archive-keyring.gpg")
+    args = p.parse_args(argv)
+    if not os.path.isdir(args.gnupghome):
+        print(f"refresh-extra-updates: no {args.gnupghome}", file=sys.stderr)
+        return 1
+    try:
+        with open(args.catalog, encoding="utf-8") as f:
+            catalog = json.load(f)
+        os.makedirs(args.out, exist_ok=True)
+        feed = build(catalog, args.out)
+        write_signed(feed, args.out, args.gnupghome, args.key, args.keyring)
+    except (OSError, ValueError, RefreshError) as e:
+        print(f"refresh-extra-updates: {e}; nothing written", file=sys.stderr)
+        return 1
+    print(f"wrote {os.path.join(args.out, UPDATES)} with {len(feed['apps'])} apps")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

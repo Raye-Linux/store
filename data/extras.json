@@ -182,6 +182,42 @@
             "categories": [
                 "Game"
             ]
+        },
+        {
+            "id": "ai.opencode.opencode",
+            "name": "OpenCode",
+            "summary": {
+                "en": "An AI that writes and fixes code with you",
+                "fr": "Une IA qui écrit et corrige du code avec vous"
+            },
+            "description": {
+                "en": "<p>OpenCode is an AI coding agent. Open a project folder, say what you want in plain words, and it reads your code, makes the changes and runs your tests, showing each step so you can keep or undo it.</p><p>It works with the AI service you pick, from paid ones to free models, and with your own account where it has one.</p>",
+                "fr": "<p>OpenCode est un agent de programmation par IA. Ouvrez le dossier d'un projet, dites ce que vous voulez avec vos mots, et il lit votre code, fait les changements et lance vos tests, en montrant chaque étape pour que vous la gardiez ou l'annuliez.</p><p>Il fonctionne avec le service d'IA de votre choix, des services payants aux modèles gratuits, et avec votre propre compte quand vous en avez un.</p>"
+            },
+            "icon": "/usr/share/raye-store/icons/opencode.png",
+            "developer": "Anomaly Innovations",
+            "license": "MIT",
+            "homepage": "https://opencode.ai/",
+            "keywords": [
+                "ai",
+                "coding",
+                "agent",
+                "code",
+                "programming",
+                "programmation"
+            ],
+            "desktop": "ai.opencode.desktop.desktop",
+            "package": "opencode",
+            "version": "2.4.3",
+            "url": "https://github.com/anomalyco/opencode/releases/download/v2.4.3/opencode-desktop-linux-amd64.deb",
+            "sha256": "2bca6be7eb9449622ca73d493bbca49c761e5edabb594ca6bd5f28e67c890979",
+            "updates": {
+                "github": "anomalyco/opencode",
+                "asset": "opencode-desktop-linux-amd64.deb"
+            },
+            "categories": [
+                "Development"
+            ]
         }
     ]
 }

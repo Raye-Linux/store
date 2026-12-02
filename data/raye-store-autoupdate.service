@@ -13,6 +13,9 @@ ExecCondition=/bin/sh -c 'case "$$(busctl --system get-property org.freedesktop.
 # apps and the runtimes they share; system packages stay with Raye Update.
 # Offline is not an error: tomorrow tries again.
 ExecStart=-/usr/bin/flatpak update --system --noninteractive -y
+# the apps Raye offers as their makers' .deb, up to the newest version
+# Raye signs for (raye-store-extra; no password, see 51-raye-store.rules)
+ExecStart=-/usr/bin/pkexec /usr/libexec/raye-store-extra update-all
 Nice=19
 CPUSchedulingPolicy=idle
 IOSchedulingClass=idle

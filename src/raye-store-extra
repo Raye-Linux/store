@@ -5,6 +5,7 @@ installs a .deb file someone opened.
 
     raye-store-extra install <package>
     raye-store-extra remove <package>
+    raye-store-extra update-all
     raye-store-extra install <archive package>   (one apt-foreign.json lists)
     raye-store-extra install-file </path/to/file.deb> <sha256>
     raye-store-extra info </path/to/file.deb> <folder for its icon>
@@ -56,6 +57,7 @@ import hashlib
 import json
 import os
 import re
+import runpy
 import select
 import shutil
 import stat
@@ -75,6 +77,7 @@ CACHE = "/var/cache/raye-store"
 PACKAGE = re.compile(r"^[a-z0-9][a-z0-9+.-]+$")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 MAX_SIZE = 512 * 1024 * 1024
+FEEDS = "/var/cache/raye-store/feeds"
 
 
 def entry_for(package, path=CATALOG):
@@ -88,6 +91,81 @@ def entry_for(package, path=CATALOG):
                 raise ValueError("the catalog entry has no SHA-256")
             return app
     raise LookupError(f"{package} is not offered by Raye")
+
+
+def signed_updates(directory=FEEDS, keyring=None):
+    feeds = runpy.run_path(os.path.join(os.path.dirname(__file__), "raye-store-feeds"))
+    name = feeds["UPDATES"]
+    data = feeds["read_bytes"](directory, name, feeds["UPDATES_MAX"])
+    sig = feeds["read_bytes"](directory, name + ".sig", feeds["SIGNATURE_MAX"])
+    if not data or not sig or not feeds["signature_ok"](data, sig, keyring or feeds["KEYRING"]):
+        return {}
+    if feeds["generated"](data) is None:
+        return {}
+    found = {}
+    for app in json.loads(data)["apps"]:
+        if not isinstance(app, dict):
+            continue
+        package, version, url, sha256 = (app.get(k) for k in ("package", "version", "url", "sha256"))
+        if (all(isinstance(v, str) for v in (package, version, url, sha256))
+                and PACKAGE.fullmatch(package) and VERSION.fullmatch(version)
+                and url.startswith("https://") and SHA256.fullmatch(sha256)):
+            found[package] = app
+    return found
+
+
+def newest(app, updates, compare=None):
+    newer = updates.get(app.get("package"))
+    if newer and (compare or compare_versions)(newer["version"], app["version"]) > 0:
+        return dict(app, **{key: newer[key] for key in ("version", "url", "sha256")})
+    return app
+
+
+def check_deb(path, package, version, run=subprocess.run):
+    result = run(["dpkg-deb", "--showformat=${Package}\n${Version}\n", "--show", path],
+                 capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    if result.returncode or result.stdout.splitlines()[:2] != [package, version]:
+        raise ValueError(f"the download is not {package} {version}")
+
+
+def install_checked(app, env, *, check=True, watch=None, automatic=False):
+    if not automatic:
+        say("phase downloading")
+    deb = download(app["url"], app["sha256"], report=None if automatic else say, watch=watch)
+    try:
+        if check:
+            check_deb(deb, app["package"], app["version"])
+        if not automatic:
+            say("phase installing")
+        return install_deb(deb, env)
+    finally:
+        os.unlink(deb)
+
+
+def update_all(catalog=CATALOG):
+    with open(catalog) as f:
+        apps = json.load(f).get("apps", [])
+    updates = signed_updates()
+    env = dict(os.environ, DEBIAN_FRONTEND="noninteractive")
+    failed = False
+    for app in apps:
+        package = app.get("package") if isinstance(app, dict) else None
+        if not isinstance(package, str) or not PACKAGE.fullmatch(package):
+            continue
+        current = installed_version(package)
+        target = newest(app, updates)
+        if (not current or not str(target.get("url", "")).startswith("https://")
+                or not SHA256.fullmatch(str(target.get("sha256", "")))
+                or compare_versions(target["version"], current) <= 0):
+            continue
+        try:
+            if install_checked(target, env, check=target is not app, automatic=True):
+                raise ValueError("apt could not install it")
+            say(f"updated {package} {target['version']}")
+        except (OSError, ValueError) as e:
+            say(f"failed {package} {e}")
+            failed = True
+    return int(failed)
 
 
 class Cancelled(Exception):
@@ -880,6 +958,15 @@ def main(argv):
             print("usage: pkexec raye-store-extra repair|clean", file=sys.stderr)
             return 2
         return repair() if argv[1] == "repair" else clean_downloads()
+    if len(argv) >= 2 and argv[1] == "update-all":
+        if len(argv) != 2 or os.geteuid() != 0:
+            print("usage: pkexec raye-store-extra update-all", file=sys.stderr)
+            return 2
+        try:
+            return update_all()
+        except (OSError, ValueError) as e:
+            print(f"raye-store-extra: {e}", file=sys.stderr)
+            return 1
     if len(argv) >= 2 and argv[1] == "install-file":
         # only as root, through pkexec, for someone
         if len(argv) != 4 or os.geteuid() != 0 or "PKEXEC_UID" not in os.environ:
@@ -922,20 +1009,15 @@ def main(argv):
     if verb == "remove":
         say("phase removing")
         return subprocess.run(["apt-get", "remove", "-y", "-q", package], env=env, stdin=subprocess.DEVNULL).returncode
-    say("phase downloading")
+    pinned, app = app, newest(app, signed_updates())
     try:
-        deb = download(app["url"], app["sha256"], report=say, watch=CancelWatch(stdin_fd()))
+        return install_checked(app, env, check=app is not pinned, watch=CancelWatch(stdin_fd()))
     except Cancelled:
         print("raye-store-extra: cancelled", file=sys.stderr)
         return 3
     except (OSError, ValueError) as e:
         print(f"raye-store-extra: {e}", file=sys.stderr)
         return 1
-    say("phase installing")
-    try:
-        return install_deb(deb, env)
-    finally:
-        os.unlink(deb)
 
 
 def foreign_entry(package, path=FOREIGN):

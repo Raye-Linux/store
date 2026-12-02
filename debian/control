@@ -3,7 +3,7 @@ Section: admin
 Priority: optional
 Maintainer: techoraye <190692880+techoraye@users.noreply.github.com>
 Build-Depends: debhelper-compat (= 13), cmake, extra-cmake-modules, ninja-build,
-               pkgconf, python3,
+               pkgconf, python3, gpg, gpg-agent, gpgv,
                qt6-base-dev, qt6-declarative-dev, libkf6coreaddons-dev,
                libkf6i18n-dev, libkf6notifications-dev, libkirigami-dev,
                libkf6dbusaddons-dev, libkf6windowsystem-dev, gettext,
@@ -20,7 +20,7 @@ Vcs-Git: https://github.com/Raye-Linux/store.git
 
 Package: raye-store
 Architecture: amd64
-Depends: flatpak, packagekit, appstream, polkitd, pkexec, kio-extras, kde-cli-tools, raye-style,
+Depends: flatpak, packagekit, appstream, polkitd, pkexec, kio-extras, kde-cli-tools, raye-style, gpgv,
          qml6-module-org-kde-kirigami, qml6-module-qtquick-layouts,
          qml6-module-qtquick-controls, qml6-module-qtquick-effects,
          qml6-module-org-kde-kirigamiaddons-components,

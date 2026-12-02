@@ -313,7 +313,7 @@ class FeedsTest(unittest.TestCase):
         self.assertEqual(feeds.main(["fetch", "--out", self.out,
                                      "--api", self.server.base + "/api/",
                                      "--odrs", self.server.base + "/odrs",
-                                     "--today", "2026-10-31"]), 0)
+                                     "--today", "2026-10-31", "--updates", ""]), 0)
         self.assertEqual(len(self.load("popular.json")), 6)
         with self.assertRaises(SystemExit):
             feeds.main(["fetch", "--out", self.out, "--today", "tomorrow; rm -rf /"])

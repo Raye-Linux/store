@@ -78,6 +78,18 @@ class TestExtras(unittest.TestCase):
         collections = (ROOT / "src" / "qml" / "ui" / "Collections.qml").read_text(encoding="utf-8")
         self.assertIn('"org.quadrahq.Quadra", "org.vinegarhq.Sober"', collections)
 
+    def test_opencode_as_its_makers_deb(self):
+        # one OpenCode in the Store: the Flathub id, so the .deb (ranked
+        # before Flatpak) and the Flatpak are two ways to install one app
+        opencode = [a for a in extras() if a.get("package") == "opencode"]
+        self.assertEqual(len(opencode), 1)
+        app = opencode[0]
+        self.assertEqual(app["id"], "ai.opencode.opencode")
+        self.assertEqual(app["desktop"], "ai.opencode.desktop.desktop")
+        self.assertTrue(app["url"].startswith("https://github.com/anomalyco/opencode/releases/download/v"))
+        self.assertEqual(app["updates"], {"github": "anomalyco/opencode",
+                                          "asset": "opencode-desktop-linux-amd64.deb"})
+
     def test_foreign_architecture_list(self):
         listed = json.loads((DATA / "apt-foreign.json").read_text(encoding="utf-8"))["packages"]
         self.assertEqual(listed["steam-installer"]["architectures"], ["i386"])
