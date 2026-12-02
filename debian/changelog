@@ -1,3 +1,10 @@
+raye-store (1.0.5) resolute; urgency=medium
+
+  * OpenCode is in the Store, from its own .deb, and stays up to date
+    automatically with versions Raye signs.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 02 Dec 2026 19:32:56 +0000
+
 raye-store (1.0.4) resolute; urgency=medium
 
   * A Windows setup that left files out (FL Studio: QuickFontCache DLL
