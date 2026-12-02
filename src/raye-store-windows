@@ -421,6 +421,21 @@ def watch_setup(proc, folders, expected, report=say, tick=1.0, clock=time.monoto
             report("progress %d" % percent)
 
 
+# a setup that left less than this share of the program's installed size
+# was cut short: stopped too early, or the PC went to sleep or off
+COMPLETE = 0.97
+
+
+def short_of(folders, expected, measure=folder_bytes):
+    """True when the program's folders hold clearly less than the catalog
+    says: files are missing (FL Studio then fails on QuickFontCache.dll)."""
+    if not folders or not expected:
+        return False
+    # nothing at all is a setup closed without installing, not a cut one
+    have = sum(measure(f) for f in folders)
+    return 0 < have < expected * COMPLETE
+
+
 def main_program(space, program, folders):
     """the C:\\ path of the program's main exe in its space, or "" """
     main = (program.get("main") or "").lower()
@@ -521,11 +536,31 @@ def install(space, program, run=subprocess.run, opener=None, watch=None, popen=s
         folders = [folders] if isinstance(folders, str) else folders
         user = os.environ.get("USER") or os.path.basename(os.path.expanduser("~"))
         folders = [os.path.join(space_dir(space), "drive_c", f.replace("{user}", user)) for f in folders]
-        # the setup holds the lock too: if the Store closes while it runs,
-        # its folder stays until it ends
-        proc = popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                     stderr=subprocess.DEVNULL, env=env, pass_fds=(lock,))
-        rc = watch_setup(proc, folders, int(inst.get("installed_size") or 0), report=bar.line, tick=tick)
+        expected = int(inst.get("installed_size") or 0)
+
+        def setup():
+            # the setup holds the lock too: if the Store closes while it
+            # runs, its folder stays until it ends
+            proc = popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, env=env, pass_fds=(lock,))
+            return watch_setup(proc, folders, expected, report=bar.line, tick=tick)
+
+        rc = setup()
+        if short_of(folders, expected):
+            # files are missing: the same setup again repairs the install,
+            # as a Windows setup does when run over itself
+            print("raye-store-windows: the setup of %s left files out, running it again"
+                  % (program.get("name") or space), file=sys.stderr)
+            before = sum(folder_bytes(f) for f in folders)
+            rc = setup()
+            # a second run that adds nothing means the setup holds itself
+            # complete: the catalog's size is off (a newer WebView2), not the
+            # program
+            if short_of(folders, expected) and sum(folder_bytes(f) for f in folders) > before:
+                say("error setup-stopped")
+                print("raye-store-windows: the setup of %s still left files out" % (program.get("name") or space),
+                      file=sys.stderr)
+                return 1
         found = programs_in(space, run)
         if found:
             try:

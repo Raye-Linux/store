@@ -66,8 +66,10 @@ class Runner:
     """Stands in for the runner and raye-windows: records what was run,
     and has the space hold a program once the setup ran."""
 
-    def __init__(self, installs=True, rc=0, prepare_rc=0, writes=None):
+    def __init__(self, installs=True, rc=0, prepare_rc=0, writes=None, sizes=(1000,)):
         self.installs = installs
+        # how many bytes each run of the setup leaves (the last one repeats)
+        self.sizes = list(sizes)
         self.rc = rc
         self.prepare_rc = prepare_rc
         # a file the setup leaves in the space, under drive_c
@@ -85,7 +87,8 @@ class Runner:
         if self.writes:
             made = pathlib.Path(rsw.space_dir("winrar"), "drive_c", self.writes)
             made.parent.mkdir(parents=True, exist_ok=True)
-            made.write_bytes(b"MZ")
+            size = self.sizes.pop(0) if len(self.sizes) > 1 else self.sizes[0]
+            made.write_bytes(b"MZ".ljust(size, b"\0"))
         self.seen_file = (os.path.basename(argv[1]), open(argv[1], "rb").read())
         self.ran = True
         return Done(self.rc)
@@ -424,6 +427,38 @@ class TestWindowsHelper(unittest.TestCase):
         p["main"] = "WinRAR.exe"
         p["installer"].update(silent=["/S"], folder="Program Files/WinRAR", installed_size=1000)
         return p
+
+    def setups_run(self, run):
+        return [c for c in run.calls if c[1] != "--space" and c[0] == rsw.RUNNER]
+
+    def test_a_setup_that_left_files_out_runs_again(self):
+        # a setup cut short leaves part of the program (FL Studio without
+        # QuickFontCache.dll): the same setup again completes it
+        run = Runner(writes="Program Files/WinRAR/WinRAR.exe", sizes=(300, 1000))
+        rc, lines = self.installed_with_lines(run, self.quiet_program())
+        self.assertEqual(rc, 0)
+        self.assertEqual(len(self.setups_run(run)), 2)
+
+    def test_still_missing_files_is_not_called_installed(self):
+        run = Runner(writes="Program Files/WinRAR/WinRAR.exe", sizes=(300, 600))
+        rc, lines = self.installed_with_lines(run, self.quiet_program())
+        self.assertEqual(rc, 1)
+        self.assertIn("error setup-stopped", lines)
+        self.assertEqual(len(self.setups_run(run)), 2)
+
+    def test_a_rerun_that_adds_nothing_is_taken_as_complete(self):
+        # the catalog's size can be off (a part downloaded at install time
+        # is newer): the setup run again changes nothing, so it is complete
+        run = Runner(writes="Program Files/WinRAR/WinRAR.exe", sizes=(500, 500))
+        rc, lines = self.installed_with_lines(run, self.quiet_program())
+        self.assertEqual(rc, 0)
+        self.assertNotIn("error setup-stopped", lines)
+
+    def test_a_complete_setup_runs_once(self):
+        run = Runner(writes="Program Files/WinRAR/WinRAR.exe", sizes=(980,))
+        rc, _ = self.installed_with_lines(run, self.quiet_program())
+        self.assertEqual(rc, 0)
+        self.assertEqual(len(self.setups_run(run)), 1)
 
     def test_one_bar_from_the_download_to_the_end(self):
         # one bar for the whole install: it never goes back between the
