@@ -33,6 +33,7 @@ to say it in the user's words; the detail goes to stderr.
 While it downloads, a line "cancel" on stdin stops it (exit code 3).
 """
 
+import fcntl
 import hashlib
 import json
 import os
@@ -319,6 +320,39 @@ def cache_dir():
     return path
 
 
+def claim(work):
+    """Hold a lock on a work folder for as long as this process lives: the
+    system frees it when the process dies (power off, crash, kill)."""
+    fd = os.open(os.path.join(work, ".lock"), os.O_RDWR | os.O_CREAT | os.O_CLOEXEC, 0o600)
+    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    return fd
+
+
+def sweep(cache):
+    """Remove the work folders of installs that were cut short (the PC went
+    to sleep or off, the Store was killed): a downloaded installer can weigh
+    gigabytes. A folder another install still holds is left alone."""
+    try:
+        names = os.listdir(cache)
+    except OSError:
+        return
+    for name in names:
+        path = os.path.join(cache, name)
+        if not name.startswith("tmp") or os.path.islink(path) or not os.path.isdir(path):
+            continue
+        try:
+            fd = os.open(os.path.join(path, ".lock"), os.O_RDWR | os.O_CREAT | os.O_CLOEXEC, 0o600)
+        except OSError:
+            continue
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            os.close(fd)
+            continue
+        shutil.rmtree(path, ignore_errors=True)
+        os.close(fd)
+
+
 def space_dir(space):
     base = os.environ.get("XDG_DATA_HOME") or os.path.join(os.path.expanduser("~"), ".local", "share")
     return os.path.join(base, "raye", "windows", space)
@@ -458,7 +492,10 @@ def install(space, program, run=subprocess.run, opener=None, watch=None, popen=s
     inst = program["installer"]
     bar = Bar(say)
     bar.phase("downloading")
-    work = tempfile.mkdtemp(dir=cache_dir())
+    cache = cache_dir()
+    sweep(cache)
+    work = tempfile.mkdtemp(dir=cache)
+    lock = claim(work)
     try:
         # the file keeps the maker's name: the runner picks the profile,
         # and with it the space, from that name
@@ -484,8 +521,10 @@ def install(space, program, run=subprocess.run, opener=None, watch=None, popen=s
         folders = [folders] if isinstance(folders, str) else folders
         user = os.environ.get("USER") or os.path.basename(os.path.expanduser("~"))
         folders = [os.path.join(space_dir(space), "drive_c", f.replace("{user}", user)) for f in folders]
+        # the setup holds the lock too: if the Store closes while it runs,
+        # its folder stays until it ends
         proc = popen(argv, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
-                     stderr=subprocess.DEVNULL, env=env)
+                     stderr=subprocess.DEVNULL, env=env, pass_fds=(lock,))
         rc = watch_setup(proc, folders, int(inst.get("installed_size") or 0), report=bar.line, tick=tick)
         found = programs_in(space, run)
         if found:
@@ -508,6 +547,7 @@ def install(space, program, run=subprocess.run, opener=None, watch=None, popen=s
         return 1
     finally:
         shutil.rmtree(work, ignore_errors=True)
+        os.close(lock)
 
 
 def png_size(path):

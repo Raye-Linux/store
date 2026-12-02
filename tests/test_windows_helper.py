@@ -526,5 +526,54 @@ class TestWindowsHelper(unittest.TestCase):
         self.assertEqual(rsw.main(["x", "purge", "windows:winrar"]), 2)
 
 
+
+class Sweep(unittest.TestCase):
+    """An install cut short (the PC went off, the Store was killed) leaves
+    its downloaded installer behind; the next install removes it, unless an
+    install still holds it."""
+
+    def test_left_folders_go_held_ones_stay(self):
+        import fcntl
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = pathlib.Path(tmp)
+            left = cache / "tmpleft1"
+            left.mkdir()
+            (left / "flstudio_win64.exe").write_bytes(b"x" * 1000)
+            held = cache / "tmpheld1"
+            held.mkdir()
+            fd = rsw.claim(str(held))
+            other = cache / "search-index"
+            other.write_text("keep")
+            keep_dir = cache / "notmine"
+            keep_dir.mkdir()
+            try:
+                rsw.sweep(str(cache))
+                self.assertFalse(left.exists())
+                self.assertTrue(held.exists())
+                self.assertTrue(other.exists())
+                self.assertTrue(keep_dir.exists())
+            finally:
+                os.close(fd)
+            rsw.sweep(str(cache))
+            self.assertFalse(held.exists())
+
+    def test_install_sweeps_first_and_hands_the_lock_to_the_setup(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ, {"XDG_CACHE_HOME": tmp}):
+            cache = pathlib.Path(tmp) / "raye-store" / "windows"
+            cache.mkdir(parents=True)
+            (cache / "tmpold").mkdir()
+            seen = {}
+            def popen(argv, **kw):
+                seen["pass_fds"] = kw.get("pass_fds")
+                raise OSError("stop here")
+            with self.assertRaises(OSError):
+                rsw.install("winrar", program(), opener=FakeOpener(PAYLOAD), popen=popen)
+            self.assertFalse((cache / "tmpold").exists())
+            self.assertEqual(len(seen["pass_fds"]), 1)
+            self.assertEqual(list(cache.iterdir()), [])
+
+
+
 if __name__ == "__main__":
     unittest.main()
