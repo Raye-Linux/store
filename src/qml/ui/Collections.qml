@@ -46,7 +46,8 @@ QtObject {
     // Heroic: Battle.net, EA and Ubisoft through Lutris or Bottles,
     // Minecraft, Roblox, Xbox cloud games, streaming from another PC
     readonly property var launchers: ["net.lutris.Lutris", "com.usebottles.bottles", "com.mojang.Minecraft",
-        "org.prismlauncher.PrismLauncher", "org.quadrahq.Quadra", "org.vinegarhq.Sober", "io.github.unknownskl.greenlight", "io.itch.itch",
+        "org.prismlauncher.PrismLauncher", "dev.playhorizon.Horizon", "org.quadrahq.Quadra", "org.vinegarhq.Sober",
+        "io.github.unknownskl.greenlight", "io.itch.itch",
         "com.vysp3r.ProtonPlus", "com.moonlight_stream.Moonlight", "com.valvesoftware.SteamLink",
         "com.parsecgaming.parsec", "io.github.benjamimgois.goverlay", "org.libretro.RetroArch"]
 

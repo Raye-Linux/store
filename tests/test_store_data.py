@@ -90,6 +90,21 @@ class TestExtras(unittest.TestCase):
         self.assertEqual(app["updates"], {"github": "anomalyco/opencode",
                                           "asset": "opencode-desktop-linux-amd64.deb"})
 
+    def test_horizon_comes_as_its_appimage(self):
+        horizon = [a for a in extras() if a["id"] == "dev.playhorizon.Horizon"]
+        self.assertEqual(len(horizon), 1)
+        app = horizon[0]
+        self.assertNotIn("package", app)
+        self.assertNotIn("url", app)
+        self.assertEqual(app["categories"], ["Game"])
+        self.assertEqual(
+            app["appimage"]["url"],
+            f"https://dl.playhorizon.dev/launcher%40{app['version']}/horizon-launcher-linux-x86_64.AppImage",
+        )
+        self.assertRegex(app["appimage"]["sha256"], r"^[0-9a-f]{64}$")
+        self.assertEqual(app["icon"], "/usr/share/raye-store/icons/horizon.png")
+        self.assertTrue((DATA / "icons" / "horizon.png").is_file())
+
     def test_foreign_architecture_list(self):
         listed = json.loads((DATA / "apt-foreign.json").read_text(encoding="utf-8"))["packages"]
         self.assertEqual(listed["steam-installer"]["architectures"], ["i386"])

@@ -218,6 +218,30 @@
             "categories": [
                 "Development"
             ]
+        },
+        {
+            "id": "dev.playhorizon.Horizon",
+            "name": "Horizon",
+            "summary": {
+                "en": "Play Minecraft: Java Edition with a client rewritten in Rust",
+                "fr": "Jouez à Minecraft: Java Edition avec un client réécrit en Rust"
+            },
+            "description": {
+                "en": "<p>Horizon is a Rust rewrite of the Minecraft: Java Edition 26.3 client. You need a Microsoft account that owns Minecraft: Java Edition. Install the game with the official launcher and play version 26.3 once before using Horizon. Raye turns on Game Mode while you play.</p><p>Horizon is made independently of Mojang and Microsoft and contains no Minecraft code or assets. Fabric and NeoForge mods do not work. You need Vulkan-capable graphics.</p>",
+                "fr": "<p>Horizon est une réécriture en Rust du client Minecraft: Java Edition 26.3. Vous devez posséder Minecraft: Java Edition sur votre compte Microsoft. Installez le jeu avec le lanceur officiel et jouez une fois à la version 26.3 avant d’utiliser Horizon. Raye active le mode jeu pendant que vous jouez.</p><p>Horizon est développé indépendamment de Mojang et de Microsoft et ne contient ni code ni ressources de Minecraft. Les mods Fabric et NeoForge ne fonctionnent pas. Une carte graphique compatible avec Vulkan est nécessaire.</p>"
+            },
+            "icon": "/usr/share/raye-store/icons/horizon.png",
+            "developer": "Horizon",
+            "license": "LGPL-3.0-or-later",
+            "homepage": "https://playhorizon.dev/",
+            "version": "0.2.108",
+            "appimage": {
+                "url": "https://dl.playhorizon.dev/launcher%400.2.108/horizon-launcher-linux-x86_64.AppImage",
+                "sha256": "b6dc64739a1e98b6553f157d504201b042fb35caac5a8f6aab25665a709a3487"
+            },
+            "categories": [
+                "Game"
+            ]
         }
     ]
 }
