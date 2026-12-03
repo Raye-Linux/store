@@ -127,6 +127,18 @@ bool writeFile(const QString &path, const QByteArray &content, QFileDevice::Perm
     return f.commit();
 }
 
+bool unredirectedDirectory(const QString &path)
+{
+    QFileInfo directory(QDir(path).absolutePath());
+    while (!directory.exists() && !directory.isSymLink()) {
+        const QString parent = directory.absolutePath();
+        if (parent == directory.absoluteFilePath())
+            return false;
+        directory.setFile(parent);
+    }
+    return directory.isDir() && directory.canonicalFilePath() == directory.absoluteFilePath();
+}
+
 // our files in a folder: raye-win-<slug>-*.desktop that say so inside
 QStringList ownFiles(const QString &dir, const QString &slug)
 {
@@ -492,19 +504,44 @@ QString runnerAppId(const QString &slug)
     return QStringLiteral("org.raye.windows.") + id;
 }
 
-void removeSpaceEntries(const QString &slug, const EntryPaths &paths)
+bool removeSpaceEntries(const QString &slug, const EntryPaths &paths)
 {
     if (!isValidSlug(slug))
-        return;
-    QFile::remove(paths.applications + QLatin1Char('/') + runnerAppId(slug) + QStringLiteral(".desktop"));
-    for (const QString &file : ownFiles(paths.applications, slug)) {
-        removeIcons(QFileInfo(file).completeBaseName(), paths.icons);
-        QFile::remove(file);
+        return false;
+    bool ok = true;
+    const auto removeFile = [&ok](const QString &path) {
+        const QFileInfo file(path);
+        if (!file.exists() && !file.isSymLink())
+            return;
+        // Reject redirected parent directories. Unlinking the file itself
+        // is safe even when it is a dangling symlink.
+        const QFileInfo parent(file.absolutePath());
+        if (parent.canonicalFilePath() != parent.absoluteFilePath() || !QFile::remove(path))
+            ok = false;
+    };
+    const auto removeLaunchers = [&](const QString &folder) {
+        for (const QString &file : ownFiles(folder, slug)) {
+            const QString id = QFileInfo(file).completeBaseName();
+            for (int size : {32, 48, 64, 128, 256})
+                removeFile(QStringLiteral("%1/%2x%2/apps/%3.png").arg(paths.icons).arg(size).arg(id));
+            if (ok)
+                removeFile(file);
+        }
+    };
+    if (!paths.applications.isEmpty())
+        removeFile(paths.applications + QLatin1Char('/') + runnerAppId(slug) + QStringLiteral(".desktop"));
+    removeLaunchers(paths.applications);
+    removeLaunchers(paths.desktop);
+    // Registry-derived icons use a fixed 16-hex-digit suffix.
+    const QRegularExpression cacheIcon(QStringLiteral("^%1-[0-9a-f]{16}\\.png$").arg(slug));
+    const QDir cache(paths.cache + QStringLiteral("/icons"));
+    if (!paths.cache.isEmpty()) {
+        for (const QString &file : cache.entryList(QDir::Files | QDir::System)) {
+            if (cacheIcon.match(file).hasMatch())
+                removeFile(cache.filePath(file));
+        }
     }
-    for (const QString &file : ownFiles(paths.desktop, slug)) {
-        removeIcons(QFileInfo(file).completeBaseName(), paths.icons);
-        QFile::remove(file);
-    }
+    return ok;
 }
 
 namespace {
@@ -607,6 +644,26 @@ Uninstall uninstallProgram(const QString &root, const QString &slug, const QStri
     Space space;
     if (!findSpace(root, slug, &space))
         return Uninstall::NotFound;
+    if (QFileInfo(space.path).canonicalFilePath() != QFileInfo(space.path).absoluteFilePath())
+        return Uninstall::CleanupFailed;
+    for (const QString &folder : {paths.applications, paths.desktop}) {
+        if (!folder.isEmpty() && !unredirectedDirectory(folder))
+            return Uninstall::CleanupFailed;
+    }
+    if (!paths.icons.isEmpty()) {
+        for (int size : {32, 48, 64, 128, 256}) {
+            if (!unredirectedDirectory(QStringLiteral("%1/%2x%2/apps").arg(paths.icons).arg(size)))
+                return Uninstall::CleanupFailed;
+        }
+    }
+    const bool shared = isSharedSpace(space, root);
+    int matches = 0;
+    for (const UninstallEntry &item : spacePrograms(space, root)) {
+        if (item.key.compare(key, Qt::CaseInsensitive) == 0)
+            ++matches;
+    }
+    if (matches > 1)
+        return Uninstall::NotRemovable;
     auto find = [&](UninstallEntry *found) {
         for (const UninstallEntry &e : spacePrograms(space, root)) {
             if (e.key.compare(key, Qt::CaseInsensitive) == 0) {
@@ -647,11 +704,18 @@ Uninstall uninstallProgram(const QString &root, const QString &slug, const QStri
 
     UninstallEntry still;
     if (find(&still))
-        return Uninstall::StillInstalled; // cancelled, or failed: nothing removed
+        return runner.exitCode() == 0 ? Uninstall::StillInstalled : Uninstall::RunnerFailed;
     scanSpace(space, paths);
-    if (spacePrograms(space, root).isEmpty() && spaceEntries(slug, paths).isEmpty()) {
-        removeSpaceEntries(slug, paths);
-        return removeSpaceFolder(root, slug) ? Uninstall::SpaceRemoved : Uninstall::Removed;
+    if (!shared && spacePrograms(space, root).isEmpty() && spaceEntries(slug, paths).isEmpty()) {
+        return removeSpaceEntries(slug, paths) && removeSpaceFolder(root, slug)
+            ? Uninstall::SpaceRemoved : Uninstall::CleanupFailed;
+    }
+    if (!paths.cache.isEmpty()) {
+        const QString hash = QString::fromLatin1(QCryptographicHash::hash(
+            (e.view + QLatin1Char('\n') + e.key).toUtf8(), QCryptographicHash::Sha1).toHex().left(16));
+        const QFileInfo folder(paths.cache + QStringLiteral("/icons"));
+        if (folder.canonicalFilePath() == folder.absoluteFilePath())
+            QFile::remove(folder.absoluteFilePath() + QLatin1Char('/') + slug + QLatin1Char('-') + hash + QStringLiteral(".png"));
     }
     return Uninstall::Removed;
 }

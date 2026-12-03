@@ -45,7 +45,7 @@ QList<Entry> spaceEntries(const QString &slug, const EntryPaths &paths);
 // removes every entry, launcher and icon of a space
 // the hidden desktop file raye-run-windows writes for a space
 QString runnerAppId(const QString &slug);
-void removeSpaceEntries(const QString &slug, const EntryPaths &paths);
+bool removeSpaceEntries(const QString &slug, const EntryPaths &paths);
 
 // one word of an Exec= line, quoted and escaped as desktop files want
 QString desktopExecArg(const QString &arg);
@@ -75,6 +75,7 @@ enum class Uninstall {
     NoCommand,
     StillInstalled,   // its uninstaller ran but the program is still there
     RunnerFailed,
+    CleanupFailed,
 };
 // runs the program's uninstaller through the runner (which shows the
 // "Removing" window), then tidies up after it

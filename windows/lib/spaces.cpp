@@ -1,6 +1,7 @@
 #include "spaces.h"
 
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QRegularExpression>
 #include <QSet>
@@ -222,13 +223,33 @@ QList<UninstallEntry> spacePrograms(const Space &space, const QString &root)
     return out;
 }
 
+bool isSharedSpace(const Space &space, const QString &root)
+{
+    if (space.slug == QLatin1String("default") || spacePrograms(space, root).size() > 1)
+        return true;
+    // Some installer profiles deliberately put add-ons in another program's space.
+    const QDir profiles(qEnvironmentVariable("RAYE_WINDOWS_PROFILES_PATH",
+                                             QStringLiteral("/usr/share/raye/windows-profiles")));
+    const QByteArray host = "space=\"" + space.slug.toUtf8() + "\"";
+    for (const QString &name : profiles.entryList({QStringLiteral("*.profile")}, QDir::Files)) {
+        QFile profile(profiles.filePath(name));
+        if (!profile.open(QIODevice::ReadOnly))
+            continue;
+        while (!profile.atEnd()) {
+            if (profile.readLine().trimmed() == host)
+                return true;
+        }
+    }
+    return false;
+}
+
 bool removeSpaceFolder(const QString &root, const QString &slug)
 {
     if (!isValidSlug(slug) || root.isEmpty())
         return false;
     const QString path = QDir(root).absolutePath() + QLatin1Char('/') + slug;
     const QFileInfo fi(path);
-    if (!fi.exists() || fi.isSymLink() || !fi.isDir())
+    if (!fi.isDir() || fi.canonicalFilePath() != fi.absoluteFilePath())
         return false;
     std::error_code ec;
     // remove_all removes links, never what they point to (dosdevices/z: is /)

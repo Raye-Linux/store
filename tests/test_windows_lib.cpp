@@ -163,7 +163,7 @@ private Q_SLOTS:
     void initTestCase()
     {
         QVERIFY(m_tmp.isValid());
-        m_root = m_tmp.path() + QStringLiteral("/spaces");
+        m_root = m_tmp.path() + QStringLiteral("/xdg-data/raye/windows");
         m_paths.applications = m_tmp.path() + QStringLiteral("/applications");
         m_paths.icons = m_tmp.path() + QStringLiteral("/icons/hicolor");
         m_paths.desktop = m_tmp.path() + QStringLiteral("/Desktop");
@@ -764,6 +764,24 @@ private Q_SLOTS:
         QCOMPARE(uninstallProgram(m_root, QStringLiteral("raye-test"), QStringLiteral("RayeTestTool"), paths), Uninstall::RunnerFailed);
     }
 
+    void uninstallInSharedSpaceKeepsThePrefix()
+    {
+        EntryPaths paths = m_paths;
+        paths.runner = fakeRunner();
+        const QString space = m_root + QStringLiteral("/default");
+        QVERIFY(QDir().rename(m_root + QStringLiteral("/solo"), space));
+        const QString other = space + QStringLiteral("/drive_c/Program Files/Other/other.exe");
+        put(other, "other program");
+        qputenv("FAKE_MODE", "remove");
+        qputenv("FAKE_SPACE", QFile::encodeName(space));
+        QCOMPARE(uninstallProgram(m_root, QStringLiteral("default"), QStringLiteral("RayeTestTool"), paths),
+                 Uninstall::Removed);
+        QVERIFY(QFileInfo::exists(other));
+        QVERIFY(listPrograms(m_root, paths, QStringLiteral("default")).isEmpty());
+        QVERIFY(QDir(space).removeRecursively());
+        makeSoloSpace();
+    }
+
     void uninstallLastProgramRemovesTheSpace()
     {
         EntryPaths paths = m_paths;
@@ -847,6 +865,10 @@ private Q_SLOTS:
             QSKIP("raye-windows is not built next to the tests");
         QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
         env.insert(QStringLiteral("RAYE_WINDOWS_SPACES"), m_root);
+        env.insert(QStringLiteral("RAYE_RUN_WINDOWS"), fakeRunner());
+        const QString stopLog = m_tmp.path() + QStringLiteral("/stop.log");
+        env.insert(QStringLiteral("FAKE_LOG"), stopLog);
+        env.insert(QStringLiteral("FAKE_MODE"), QStringLiteral("cancel"));
         env.insert(QStringLiteral("XDG_DATA_HOME"), m_tmp.path() + QStringLiteral("/xdg-data"));
         env.insert(QStringLiteral("XDG_CACHE_HOME"), m_tmp.path() + QStringLiteral("/xdg-cache"));
         env.insert(QStringLiteral("HOME"), m_tmp.path() + QStringLiteral("/home"));
@@ -883,6 +905,42 @@ private Q_SLOTS:
         QCOMPARE(scanned.value(QStringLiteral("added")).toArray().size(), 4); // into this XDG_DATA_HOME
         QVERIFY(QFileInfo::exists(m_tmp.path() + QStringLiteral("/xdg-data/applications/raye-win-raye-test-chatty.desktop")));
 
+        if (!QFileInfo::exists(m_root + QStringLiteral("/solo")))
+            makeSoloSpace();
+        const QString apps = m_tmp.path() + QStringLiteral("/xdg-data/applications/");
+        const QString runnerEntry = apps + QStringLiteral("org.raye.windows.solo.desktop");
+        put(runnerEntry, "[Desktop Entry]\nNoDisplay=true\n");
+        run({QStringLiteral("scan"), QStringLiteral("solo")}, &code);
+        QCOMPARE(code, 0);
+        const QString shortcut = apps + QStringLiteral("raye-win-solo-raye-test-tool.desktop");
+        QVERIFY(QFileInfo::exists(shortcut));
+        const QString icon = m_tmp.path() + QStringLiteral("/xdg-data/icons/hicolor/256x256/apps/raye-win-solo-raye-test-tool.png");
+        QVERIFY(QFileInfo::exists(icon));
+        run({QStringLiteral("remove-space"), QStringLiteral("raye-test")}, &code);
+        QCOMPARE(code, 5);
+        run({QStringLiteral("remove-space"), QStringLiteral("linked")}, &code);
+        QCOMPARE(code, 3);
+        env.insert(QStringLiteral("FAKE_MODE"), QStringLiteral("fail"));
+        run({QStringLiteral("remove-space"), QStringLiteral("solo")}, &code);
+        QCOMPARE(code, 1);
+        QVERIFY(QFileInfo::exists(m_root + QStringLiteral("/solo")));
+        QVERIFY(QFileInfo::exists(shortcut));
+        env.insert(QStringLiteral("FAKE_MODE"), QStringLiteral("cancel"));
+        run({QStringLiteral("remove-space"), QStringLiteral("solo")}, &code);
+        QCOMPARE(code, 0);
+        QFile log(stopLog);
+        QVERIFY(log.open(QIODevice::ReadOnly));
+        QCOMPARE(log.readAll(), QByteArray("--space\nsolo\n--stop\n"));
+        QVERIFY(!QFileInfo::exists(m_root + QStringLiteral("/solo")));
+        QVERIFY(!QFileInfo::exists(shortcut));
+        QVERIFY(!QFileInfo::exists(runnerEntry));
+        QVERIFY(!QFileInfo::exists(icon));
+        QVERIFY(QFileInfo::exists(m_root + QStringLiteral("/.changed")));
+        const auto after = QJsonDocument::fromJson(run({QStringLiteral("list"), QStringLiteral("solo"), QStringLiteral("--json")}, &code)).array();
+        QCOMPARE(code, 0);
+        QVERIFY(after.isEmpty());
+        QVERIFY(QFileInfo::exists(apps + QStringLiteral("raye-win-raye-test-chatty.desktop")));
+
         run({QStringLiteral("scan"), QStringLiteral("nope")}, &code);
         QCOMPARE(code, 3);
         run({QStringLiteral("scan"), QStringLiteral("../x")}, &code);
@@ -909,6 +967,7 @@ private:
         if (!QFileInfo::exists(path)) {
             put(path, "#!/bin/sh\n"
                       "[ -n \"$FAKE_LOG\" ] && printf '%s\\n' \"$@\" > \"$FAKE_LOG\"\n"
+                      "[ \"$FAKE_MODE\" = fail ] && exit 1\n"
                       "[ \"$FAKE_MODE\" = remove ] || exit 0\n"
                       "printf 'WINE REGISTRY Version 2\\n#arch=win64\\n' > \"$FAKE_SPACE/system.reg\"\n"
                       "rm -f \"$FAKE_SPACE/drive_c/Program Files/Raye Test/tool.exe\"\n"

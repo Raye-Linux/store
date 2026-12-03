@@ -3,12 +3,13 @@
 //
 //   raye-windows scan <space> [--json]       Start menu entries after an installer
 //   raye-windows list [<space>] [--json]     every installed program
+//   raye-windows remove-space <space>       remove a dedicated space
 //   raye-windows uninstall <space> <key>     remove one, with the Removing window
 //   raye-windows info <file.exe> [--icon-size N]
 //                                            name, publisher, icon (JSON)
 //
-// RAYE_WINDOWS_SPACES and RAYE_RUN_WINDOWS replace the spaces folder and the
-// runner (used by the tests).
+// RAYE_WINDOWS_SPACES overrides the scan/list root. RAYE_RUN_WINDOWS
+// overrides the runner in tests.
 #include "entries.h"
 #include "pe.h"
 #include "spaces.h"
@@ -18,9 +19,12 @@
 #include <QDateTime>
 #include <QDir>
 #include <QFileInfo>
+#include <QHash>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QProcess>
+#include <QStandardPaths>
 #include <QSaveFile>
 #include <QTextStream>
 
@@ -51,7 +55,7 @@ void printJson(const QJsonValue &v)
 int usage()
 {
     err(QStringLiteral("usage: raye-windows scan <space> [--json] | list [<space>] [--json] | "
-                       "uninstall <space> <key> [--json] | info <file> [--icon-size N]"));
+                       "remove-space <space> | uninstall <space> <key> [--json] | info <file> [--icon-size N]"));
     return Usage;
 }
 
@@ -104,7 +108,12 @@ int list(const QString &root, const EntryPaths &paths, const QString &slug, bool
     const QList<Program> programs = listPrograms(root, paths, slug);
     if (json) {
         QJsonArray array;
+        QHash<QString, bool> shared;
         for (const Program &p : programs) {
+            if (!shared.contains(p.space)) {
+                const Space space{p.space, QDir(root).filePath(p.space)};
+                shared.insert(p.space, isSharedSpace(space, root));
+            }
             array.append(QJsonObject{
                 {QStringLiteral("space"), p.space}, {QStringLiteral("key"), p.entry.key},
                 {QStringLiteral("view"), p.entry.view}, {QStringLiteral("name"), p.entry.name},
@@ -114,6 +123,7 @@ int list(const QString &root, const EntryPaths &paths, const QString &slug, bool
                 {QStringLiteral("installDate"), orNull(p.entry.installDate)},
                 {QStringLiteral("icon"), orNull(p.icon)},
                 {QStringLiteral("removable"), !p.entry.noRemove},
+                {QStringLiteral("shared"), shared.value(p.space)},
                 {QStringLiteral("desktopFiles"), QJsonArray::fromStringList(p.desktopFiles)}});
         }
         printJson(array);
@@ -122,6 +132,47 @@ int list(const QString &root, const EntryPaths &paths, const QString &slug, bool
     for (const Program &p : programs) {
         out(QStringLiteral("%1\t%2\t%3\t%4").arg(p.entry.name, p.entry.version, p.space, p.entry.key));
     }
+    return Ok;
+}
+
+void removed(const QString &root)
+{
+    // The Store caches the registry-derived installed list while open.
+    const QFileInfo folder(root);
+    if (folder.canonicalFilePath() != folder.absoluteFilePath())
+        return;
+    QSaveFile change(root + QStringLiteral("/.changed"));
+    if (change.open(QIODevice::WriteOnly)) {
+        change.write("windows\n");
+        change.commit();
+    }
+    const QString programs = QStandardPaths::findExecutable(QStringLiteral("raye-windows-programs"));
+    if (!programs.isEmpty())
+        QProcess::execute(programs, {});
+}
+
+int removeSpace(const QString &root, const EntryPaths &paths, const QString &slug)
+{
+    Space space;
+    if (!findSpace(root, slug, &space))
+        return NotFound;
+    if (QFileInfo(space.path).canonicalFilePath() != QFileInfo(space.path).absoluteFilePath()
+        || isSharedSpace(space, root)) {
+        err(QStringLiteral("cannot remove this space as a single program"));
+        return CannotRemove;
+    }
+    QProcess stop;
+    stop.start(paths.runner, {QStringLiteral("--space"), slug, QStringLiteral("--stop")});
+    if (!stop.waitForFinished(30000) || stop.exitStatus() != QProcess::NormalExit || stop.exitCode() != 0) {
+        err(QStringLiteral("could not stop the space"));
+        return Failed;
+    }
+    // Recheck after Wine has flushed the registry.
+    if (isSharedSpace(space, root))
+        return CannotRemove;
+    if (!removeSpaceEntries(slug, paths) || !removeSpaceFolder(root, slug))
+        return Failed;
+    removed(root);
     return Ok;
 }
 
@@ -136,11 +187,14 @@ int uninstall(const QString &root, const EntryPaths &paths, const QString &slug,
         {Uninstall::NotRemovable, "not-removable", CannotRemove, "%1 cannot be uninstalled"},
         {Uninstall::NoCommand, "no-uninstaller", CannotRemove, "%1 has no uninstaller"},
         {Uninstall::StillInstalled, "still-installed", StillThere, "%1 is still installed"},
+        {Uninstall::CleanupFailed, "cleanup-failed", Failed, "could not finish removing %1"},
         {Uninstall::RunnerFailed, "failed", Failed, "could not start the uninstaller"},
     };
     for (const auto &row : table) {
         if (row.r != r)
             continue;
+        if (row.code == Ok || r == Uninstall::CleanupFailed)
+            removed(root);
         if (json) {
             printJson(QJsonObject{{QStringLiteral("result"), QLatin1String(row.word)},
                                   {QStringLiteral("name"), orNull(name)},
@@ -231,8 +285,10 @@ int main(int argc, char **argv)
         return scan(root, paths, args.at(0), json);
     if (command == QLatin1String("list") && args.size() <= 1)
         return list(root, paths, args.value(0), json);
+    if (command == QLatin1String("remove-space") && args.size() == 1)
+        return removeSpace(defaultSpacesRoot(), paths, args.at(0));
     if (command == QLatin1String("uninstall") && args.size() == 2)
-        return uninstall(root, paths, args.at(0), args.at(1), json);
+        return uninstall(defaultSpacesRoot(), paths, args.at(0), args.at(1), json);
     if (command == QLatin1String("info") && args.size() == 1)
         return info(paths, args.at(0), iconSize);
     return usage();

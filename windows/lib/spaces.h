@@ -21,6 +21,7 @@ QString defaultSpacesRoot();
 bool isValidSlug(const QString &slug);
 // every space with a drive_c, by name; the ready space (.template) is not one
 QList<Space> listSpaces(const QString &root);
+bool isSharedSpace(const Space &space, const QString &root);
 bool findSpace(const QString &root, const QString &slug, Space *out);
 
 // the account folder Wine made in the space (drive_c/users/<name>)

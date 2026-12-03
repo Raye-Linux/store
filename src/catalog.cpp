@@ -554,10 +554,32 @@ void readInstalledNow(InstalledNow &now)
         QProcess windows;
         windows.start(tool, {QStringLiteral("list"), QStringLiteral("--json")});
         windows.waitForFinished(20000);
+        QHash<QString, QString> names;
+        QFile data(windowsDataFile());
+        if (data.open(QIODevice::ReadOnly)) {
+            const auto programs = QJsonDocument::fromJson(data.readAll()).object().value(QStringLiteral("programs")).toArray();
+            for (const QJsonValue &v : programs) {
+                const auto program = v.toObject();
+                names.insert(program.value(QStringLiteral("profile")).toString(),
+                             program.value(QStringLiteral("name")).toString());
+            }
+        }
         for (const QJsonValue &v : QJsonDocument::fromJson(windows.readAllStandardOutput()).array()) {
-            const QString ref = windowsRef(v.toObject().value(QStringLiteral("space")).toString());
-            if (isWindowsRef(ref))
-                found.insert(ref);
+            const auto program = v.toObject();
+            const QString space = program.value(QStringLiteral("space")).toString();
+            const QString ref = windowsRef(space);
+            if (!isWindowsRef(ref))
+                continue;
+            // A plug-in left in a shared space does not keep its host installed.
+            const QString catalogName = names.value(space);
+            if (program.value(QStringLiteral("shared")).toBool() && !catalogName.isEmpty()) {
+                const QString name = program.value(QStringLiteral("name")).toString();
+                const QString suffix = name.mid(catalogName.size()).trimmed();
+                if (!name.startsWith(catalogName, Qt::CaseInsensitive)
+                    || (!suffix.isEmpty() && !suffix.front().isDigit()))
+                    continue;
+            }
+            found.insert(ref);
         }
     }
 }
@@ -1616,9 +1638,10 @@ void Catalog::findSystemCopies()
 
 QStringList Catalog::defaultWatchFiles()
 {
-    // flatpak touches .changed after every install, update or removal;
-    // dpkg rewrites its status file
-    return {QStringLiteral("/var/lib/flatpak/.changed"), QStringLiteral("/var/lib/dpkg/status")};
+    // Flatpak and the Windows tool publish a change marker. Dpkg rewrites its status file.
+    return {QStringLiteral("/var/lib/flatpak/.changed"), QStringLiteral("/var/lib/dpkg/status"),
+            QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation)
+                + QStringLiteral("/raye/windows/.changed")};
 }
 
 void Catalog::watchInstalled(const QStringList &files)
@@ -1642,13 +1665,23 @@ void Catalog::watchInstalled(const QStringList &files)
 void Catalog::rewatch()
 {
     // a file replaced by a new one (dpkg renames its status into place)
-    // drops out of the watch: watch it again, and its folder while the
-    // file does not exist
+    // drops out of the watch. Watch its nearest existing parent as well.
+    QStringList directories;
     for (const QString &file : std::as_const(m_watchFiles)) {
         if (QFileInfo::exists(file) && !m_watcher->files().contains(file))
             m_watcher->addPath(file);
-        const QString dir = QFileInfo(file).absolutePath();
-        if (!QFileInfo::exists(file) && QFileInfo::exists(dir) && !m_watcher->directories().contains(dir))
+        QDir dir(QFileInfo(file).absolutePath());
+        while (!dir.exists() && !dir.isRoot())
+            dir.setPath(QFileInfo(dir.absolutePath()).absolutePath());
+        if (dir.exists() && !directories.contains(dir.absolutePath()))
+            directories.append(dir.absolutePath());
+    }
+    for (const QString &dir : m_watcher->directories()) {
+        if (!directories.contains(dir))
+            m_watcher->removePath(dir);
+    }
+    for (const QString &dir : directories) {
+        if (!m_watcher->directories().contains(dir))
             m_watcher->addPath(dir);
     }
 }
