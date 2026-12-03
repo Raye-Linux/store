@@ -54,6 +54,7 @@
         {"windows": "Cubase", "apps": ["org.ardour.Ardour", "com.bitwig.BitwigStudio"]},
         {"windows": "Pro Tools", "apps": ["org.ardour.Ardour"]},
         {"windows": "Remote Desktop Connection", "words": ["Remote Desktop", "RDP", "mstsc"], "apps": ["org.remmina.Remmina", "org.kde.krdc"]},
+        {"windows": "SPICE", "words": ["virt-viewer for Windows", "remote viewer"], "apps": ["remote-viewer.desktop"]},
         {"windows": "Quick Assist", "apps": ["com.teamviewer.TeamViewer", "com.rustdesk.RustDesk", "com.anydesk.Anydesk"]},
         {"windows": "KeePass", "apps": ["org.keepassxc.KeePassXC"]},
         {"windows": "LastPass", "apps": ["com.bitwarden.desktop", "org.keepassxc.KeePassXC"]},

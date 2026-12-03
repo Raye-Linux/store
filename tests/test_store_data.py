@@ -182,6 +182,11 @@ class TestAlternatives(unittest.TestCase):
         for store in ("Battle.net", "EA app", "Ubisoft Connect"):
             self.assertEqual(found[store][0], "net.lutris.Lutris")
 
+    def test_spice_leads_to_remote_viewer(self):
+        spice = next(alt for alt in alternatives() if alt["windows"] == "SPICE")
+        self.assertEqual(spice["apps"], ["remote-viewer.desktop"])
+        self.assertCountEqual(spice["words"], ["virt-viewer for Windows", "remote viewer"])
+
     def test_dj_software_leads_to_mixxx(self):
         found = {alt["windows"]: alt for alt in alternatives()}
         for name in ("rekordbox", "Serato DJ", "Virtual DJ", "Traktor"):
