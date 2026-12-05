@@ -1,0 +1,1723 @@
+# Ukrainian for Raye (raye-store).
+msgid ""
+msgstr ""
+"Project-Id-Version: raye-store\n"
+"Language: uk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgctxt "@title"
+msgid "Screenshots"
+msgstr "Знімки екрана"
+
+msgctxt "@action:button screenshots"
+msgid "Previous"
+msgstr "Назад"
+
+msgctxt "@action:button screenshots"
+msgid "Next"
+msgstr "Далі"
+
+msgctxt "@title"
+msgid "Description"
+msgstr "Опис"
+
+msgctxt "@action:button"
+msgid "Show less"
+msgstr "Показати менше"
+
+msgctxt "@action:button"
+msgid "Show more"
+msgstr "Показати більше"
+
+msgctxt "@title"
+msgid "Ratings"
+msgstr "Оцінки"
+
+msgctxt "@info"
+msgid "One rating"
+msgid_plural "%1 ratings"
+msgstr[0] "%1 оцінка"
+msgstr[1] "%1 оцінки"
+msgstr[2] "%1 оцінок"
+
+msgid "Not enough people have rated this app yet."
+msgstr "Ще недостатньо людей оцінили цю програму."
+
+msgctxt "@title"
+msgid "What's new"
+msgstr "Що нового"
+
+msgctxt "@info"
+msgid "Version %1"
+msgstr "Версія %1"
+
+msgctxt "@title"
+msgid "Additional information"
+msgstr "Додаткова інформація"
+
+msgctxt "@title row of apps"
+msgid "People also like"
+msgstr "Іншим також подобається"
+
+msgctxt "@info:tooltip"
+msgid "The maker checked this app's page on Flathub"
+msgstr "Розробник перевірив сторінку цієї програми на Flathub"
+
+msgctxt "@info 4.5 · 1.2K ratings"
+msgid "%1 · %2 ratings"
+msgstr "%1 · %2 оцінок"
+
+msgid "Not enough ratings yet"
+msgstr "Ще недостатньо оцінок"
+
+msgctxt "@info age rating"
+msgid "Ages %1+"
+msgstr "Вік %1+"
+
+msgctxt "@info age rating"
+msgid "Everyone"
+msgstr "Для всіх"
+
+msgctxt "@info an early version"
+msgid "Preview"
+msgstr "Попередня версія"
+
+msgid "Install"
+msgstr "Установити"
+
+msgid "Open"
+msgstr "Відкрити"
+
+msgid "Uninstall"
+msgstr "Видалити"
+
+msgid "Preview: an early version that is still being written. Expect missing features."
+msgstr "Попередня версія: рання версія, яка ще розробляється. Деякі функції можуть бути відсутні."
+
+msgid "Free · from Flathub"
+msgstr "Безкоштовно · з Flathub"
+
+msgid "Free · offered by Raye, from its makers"
+msgstr "Безкоштовно · пропонує Raye, від розробників"
+
+msgid "Free · a Raye Linux package"
+msgstr "Безкоштовно · пакунок Raye Linux"
+
+msgctxt "@label"
+msgid "Made by"
+msgstr "Розробник"
+
+msgctxt "@label"
+msgid "License"
+msgstr "Ліцензія"
+
+msgctxt "@info license"
+msgid "Proprietary"
+msgstr "Пропрієтарна"
+
+msgctxt "@info license: %1 is its name"
+msgid "Free and open source (%1)"
+msgstr "Вільне та відкрите ПЗ (%1)"
+
+msgctxt "@label"
+msgid "Version"
+msgstr "Версія"
+
+msgctxt "@label"
+msgid "Last update"
+msgstr "Останнє оновлення"
+
+msgctxt "@label"
+msgid "Category"
+msgstr "Категорія"
+
+msgctxt "@label"
+msgid "Age rating"
+msgstr "Віковий рейтинг"
+
+msgctxt "@label"
+msgid "Installs last month"
+msgstr "Установлень за минулий місяць"
+
+msgctxt "@label"
+msgid "Comes from"
+msgstr "Джерело"
+
+msgctxt "@label"
+msgid "Website"
+msgstr "Вебсайт"
+
+msgctxt "@label"
+msgid "Help"
+msgstr "Довідка"
+
+msgctxt "@info link"
+msgid "Get help"
+msgstr "Отримати довідку"
+
+msgctxt "@label"
+msgid "Problems"
+msgstr "Проблеми"
+
+msgctxt "@info link"
+msgid "Report a problem"
+msgstr "Повідомити про проблему"
+
+msgid "Uninstall %1?"
+msgstr "Видалити %1?"
+
+msgid "It will be removed from this PC, with what only it needed. Your own files are kept."
+msgstr "Її буде видалено із цього ПК разом із тим, що було потрібне лише їй. Ваші власні файли збережуться."
+
+msgctxt "@title row of apps"
+msgid "Top free games"
+msgstr "Найпопулярніші безкоштовні ігри"
+
+msgctxt "@title row of apps"
+msgid "Trending games"
+msgstr "У тренді серед ігор"
+
+msgctxt "@title row of apps"
+msgid "Best rated games"
+msgstr "Найвище оцінені ігри"
+
+msgctxt "@title row of apps"
+msgid "New games"
+msgstr "Нові ігри"
+
+msgctxt "@title row of games"
+msgid "Action"
+msgstr "Екшн"
+
+msgctxt "@title row of games"
+msgid "Strategy"
+msgstr "Стратегії"
+
+msgctxt "@title row of games"
+msgid "Racing"
+msgstr "Перегони"
+
+msgctxt "@title row of games"
+msgid "Puzzle and casual"
+msgstr "Головоломки та казуальні"
+
+msgctxt "@title row of games"
+msgid "Arcade"
+msgstr "Аркади"
+
+msgctxt "@title row of games"
+msgid "Shooters"
+msgstr "Шутери"
+
+msgctxt "@title row of games"
+msgid "Adventure and role-playing"
+msgstr "Пригоди та рольові ігри"
+
+msgctxt "@title row of games"
+msgid "Simulation"
+msgstr "Симулятори"
+
+msgctxt "@title row of games"
+msgid "Family"
+msgstr "Сімейні"
+
+msgctxt "@title row of games"
+msgid "Play online with others"
+msgstr "Грайте онлайн з іншими"
+
+msgctxt "@title row of games"
+msgid "Emulators"
+msgstr "Емулятори"
+
+msgctxt "@title row of games"
+msgid "Launchers and tools"
+msgstr "Запускачі та інструменти"
+
+msgctxt "@title row of apps"
+msgid "Recently updated"
+msgstr "Нещодавно оновлені"
+
+msgctxt "@title row of apps"
+msgid "Top free apps"
+msgstr "Найпопулярніші безкоштовні програми"
+
+msgctxt "@title row of apps"
+msgid "Trending apps"
+msgstr "У тренді серед програм"
+
+msgctxt "@title row of apps"
+msgid "Best rated"
+msgstr "Найвище оцінені"
+
+msgctxt "@title row of apps"
+msgid "New and notable"
+msgstr "Нові та варті уваги"
+
+msgctxt "@title row of apps"
+msgid "Productivity"
+msgstr "Продуктивність"
+
+msgctxt "@title row of apps"
+msgid "Photo and design"
+msgstr "Фото та дизайн"
+
+msgctxt "@title row of apps"
+msgid "Video"
+msgstr "Відео"
+
+msgctxt "@title row of apps"
+msgid "Music and audio"
+msgstr "Музика та аудіо"
+
+msgctxt "@title row of apps"
+msgid "Watch and listen"
+msgstr "Дивіться та слухайте"
+
+msgctxt "@title row of apps"
+msgid "Internet"
+msgstr "Інтернет"
+
+msgctxt "@title row of apps"
+msgid "Social"
+msgstr "Спілкування"
+
+msgctxt "@title row of apps"
+msgid "Developer tools"
+msgstr "Інструменти розробника"
+
+msgctxt "@title row of apps"
+msgid "Education"
+msgstr "Освіта"
+
+msgctxt "@title row of apps"
+msgid "Science"
+msgstr "Наука"
+
+msgctxt "@title row of apps"
+msgid "Money"
+msgstr "Фінанси"
+
+msgctxt "@title row of apps"
+msgid "Security and privacy"
+msgstr "Безпека та конфіденційність"
+
+msgctxt "@title row of apps"
+msgid "Utilities and tools"
+msgstr "Утиліти та інструменти"
+
+msgctxt "@title page"
+msgid "Games"
+msgstr "Ігри"
+
+msgctxt "@title page"
+msgid "Apps"
+msgstr "Програми"
+
+msgid "Free games, and the launchers for the ones you already own."
+msgstr "Безкоштовні ігри та запускачі для тих, якими ви вже володієте."
+
+msgid "Every app here is free."
+msgstr "Усі програми тут безкоштовні."
+
+msgctxt "@title"
+msgid "Collections"
+msgstr "Добірки"
+
+msgctxt "@title row of apps"
+msgid "Trending"
+msgstr "У тренді"
+
+msgctxt "@title row of apps"
+msgid "Essential apps"
+msgstr "Необхідні програми"
+
+msgctxt "@title"
+msgid "Browse by category"
+msgstr "Огляд за категоріями"
+
+msgctxt "@title"
+msgid "The apps can't be shown right now"
+msgstr "Програми зараз неможливо показати"
+
+msgid "Raye couldn't load the list of apps. Check that you're connected to the internet, then try again."
+msgstr "Raye не вдалося завантажити список програм. Перевірте підключення до інтернету та спробуйте ще раз."
+
+msgctxt "@action:button"
+msgid "Try again"
+msgstr "Спробувати знову"
+
+msgid "Canceling…"
+msgstr "Скасування…"
+
+msgid "Waiting…"
+msgstr "Очікування…"
+
+msgid "Starting…"
+msgstr "Запуск…"
+
+msgid "Updating · %1%"
+msgstr "Оновлення · %1%"
+
+msgid "Downloading · %1%"
+msgstr "Завантаження · %1%"
+
+msgid "Updating…"
+msgstr "Оновлення…"
+
+msgid "Downloading…"
+msgstr "Завантаження…"
+
+msgid "Finishing the update…"
+msgstr "Завершення оновлення…"
+
+msgid "Installing…"
+msgstr "Установлення…"
+
+msgid "Installing means you accept its <a href=\"%1\">license terms&lt;/a&gt;."
+msgstr "Установлення означає, що ви приймаєте її <a href=\"%1\">ліцензійні умови&lt;/a&gt;."
+
+msgid "Installing · %1%"
+msgstr "Установлення · %1%"
+
+msgid "Removing…"
+msgstr "Видалення…"
+
+msgid "Cancel"
+msgstr "Скасувати"
+
+msgid "Stop and leave nothing installed"
+msgstr "Зупинити й нічого не встановлювати"
+
+msgctxt "@info time"
+msgid "Just now"
+msgstr "Щойно"
+
+msgctxt "@info time"
+msgid "One minute ago"
+msgid_plural "%1 minutes ago"
+msgstr[0] "%1 хвилину тому"
+msgstr[1] "%1 хвилини тому"
+msgstr[2] "%1 хвилин тому"
+
+msgctxt "@info time"
+msgid "One hour ago"
+msgid_plural "%1 hours ago"
+msgstr[0] "%1 годину тому"
+msgstr[1] "%1 години тому"
+msgstr[2] "%1 годин тому"
+
+msgctxt "@info time"
+msgid "Yesterday"
+msgid_plural "%1 days ago"
+msgstr[0] "%1 день тому"
+msgstr[1] "%1 дні тому"
+msgstr[2] "%1 днів тому"
+
+msgid "Library"
+msgstr "Бібліотека"
+
+msgctxt "@info:status"
+msgid "Checking…"
+msgstr "Перевірка…"
+
+msgctxt "@action:button"
+msgid "Get updates"
+msgstr "Отримати оновлення"
+
+msgid "Update all"
+msgstr "Оновити все"
+
+msgctxt "@title the PCs of the Raye account"
+msgid "Your devices"
+msgstr "Ваші пристрої"
+
+msgid "The apps on your other PCs"
+msgstr "Програми на інших ваших ПК"
+
+msgid "Downloads"
+msgstr "Завантаження"
+
+msgid "One update available"
+msgid_plural "%1 updates available"
+msgstr[0] "Доступне %1 оновлення"
+msgstr[1] "Доступні %1 оновлення"
+msgstr[2] "Доступно %1 оновлень"
+
+msgctxt "@info version 1.2 → 1.3"
+msgid "Version %1 → %2"
+msgstr "Версія %1 → %2"
+
+msgctxt "@action:button"
+msgid "Update"
+msgstr "Оновити"
+
+msgctxt "@title"
+msgid "Installed"
+msgstr "Установлено"
+
+msgctxt "@option:radio show"
+msgid "All"
+msgstr "Усі"
+
+msgctxt "@option:radio show"
+msgid "Apps"
+msgstr "Програми"
+
+msgctxt "@option:radio show"
+msgid "Games"
+msgstr "Ігри"
+
+msgctxt "@info kind of app"
+msgid "Game"
+msgstr "Гра"
+
+msgctxt "@info kind of app"
+msgid "App"
+msgstr "Програма"
+
+msgctxt "@action:button more actions for an app"
+msgid "More"
+msgstr "Більше"
+
+msgctxt "@action:inmenu"
+msgid "Show in Store"
+msgstr "Показати в Store"
+
+msgctxt "@action:inmenu"
+msgid "Uninstall…"
+msgstr "Видалити…"
+
+msgctxt "@title"
+msgid "No games yet"
+msgstr "Ігор ще немає"
+
+msgctxt "@title"
+msgid "No apps yet"
+msgstr "Програм ще немає"
+
+msgid "Apps you install from the Store show up here."
+msgstr "Програми, які ви встановлюєте зі Store, з’являються тут."
+
+msgctxt "@action:button"
+msgid "Browse apps"
+msgstr "Оглянути програми"
+
+msgctxt "@title"
+msgid "Recent activity"
+msgstr "Нещодавня активність"
+
+msgctxt "@info"
+msgid "Uninstalled"
+msgstr "Видалено"
+
+msgctxt "@info"
+msgid "Updated"
+msgstr "Оновлено"
+
+msgctxt "@info"
+msgid "Installed"
+msgstr "Установлено"
+
+msgctxt "@info"
+msgid "Canceled"
+msgstr "Скасовано"
+
+msgctxt "@info"
+msgid "Couldn't uninstall"
+msgstr "Не вдалося видалити"
+
+msgctxt "@info"
+msgid "Couldn't update"
+msgstr "Не вдалося оновити"
+
+msgctxt "@info"
+msgid "Couldn't install"
+msgstr "Не вдалося встановити"
+
+msgctxt "@title search results"
+msgid "Results for “%1”"
+msgstr "Результати для «%1»"
+
+msgctxt "@info"
+msgid "One app"
+msgid_plural "%1 apps"
+msgstr[0] "%1 програма"
+msgstr[1] "%1 програми"
+msgstr[2] "%1 програм"
+
+msgctxt "@option:radio search in"
+msgid "All"
+msgstr "Усі"
+
+msgctxt "@option:radio search in"
+msgid "Apps"
+msgstr "Програми"
+
+msgctxt "@option:radio search in"
+msgid "Games"
+msgstr "Ігри"
+
+msgctxt "@option:radio sort by"
+msgid "Most popular"
+msgstr "Найпопулярніші"
+
+msgctxt "@option:radio sort by"
+msgid "Top rated"
+msgstr "Найвище оцінені"
+
+msgctxt "@option:radio sort by"
+msgid "Newest"
+msgstr "Найновіші"
+
+msgctxt "@option:radio sort by"
+msgid "Name"
+msgstr "Назва"
+
+msgctxt "@title"
+msgid "No results for “%1”"
+msgstr "Немає результатів для «%1»"
+
+msgid "Try searching in all apps and games, or check the spelling."
+msgstr "Спробуйте шукати серед усіх програм та ігор або перевірте правопис."
+
+msgid "Check the spelling, or try a shorter or different word."
+msgstr "Перевірте правопис або спробуйте коротше чи інше слово."
+
+msgctxt "@action:button"
+msgid "Search everything"
+msgstr "Шукати всюди"
+
+msgid "Store"
+msgstr "Store"
+
+msgid "That did not work: %1"
+msgstr "Це не спрацювало: %1"
+
+msgid "Home"
+msgstr "Головна"
+
+msgctxt "@title navigation"
+msgid "Apps"
+msgstr "Програми"
+
+msgctxt "@title navigation"
+msgid "Games"
+msgstr "Ігри"
+
+msgid "One update"
+msgid_plural "%1 updates"
+msgstr[0] "%1 оновлення"
+msgstr[1] "%1 оновлення"
+msgstr[2] "%1 оновлень"
+
+msgid "Back"
+msgstr "Назад"
+
+msgctxt "@action:button the Raye account"
+msgid "Account"
+msgstr "Обліковий запис"
+
+msgctxt "@info on an app card"
+msgid "Installed"
+msgstr "Установлено"
+
+msgctxt "@info on an app card: an early version"
+msgid "Preview"
+msgstr "Попередня версія"
+
+msgctxt "@info on an app card: costs nothing"
+msgid "Free"
+msgstr "Безкоштовно"
+
+msgctxt "@action:button scroll a row of apps"
+msgid "Previous"
+msgstr "Назад"
+
+msgctxt "@action:button scroll a row of apps"
+msgid "Next"
+msgstr "Далі"
+
+msgctxt "@title collection"
+msgid "Work from home"
+msgstr "Робота з дому"
+
+msgctxt "@info collection"
+msgid "Calls, chat, documents, mail"
+msgstr "Дзвінки, чат, документи, пошта"
+
+msgctxt "@title collection"
+msgid "Start streaming"
+msgstr "Почати стрімінг"
+
+msgctxt "@info collection"
+msgid "Go live, record, clean up your sound"
+msgstr "Виходьте в ефір, записуйте, очищуйте звук"
+
+msgctxt "@title collection"
+msgid "Make music"
+msgstr "Створення музики"
+
+msgctxt "@info collection"
+msgid "Record, compose, mix"
+msgstr "Записуйте, створюйте, зводьте"
+
+msgctxt "@title collection"
+msgid "Edit photos and videos"
+msgstr "Редагування фото й відео"
+
+msgctxt "@info collection"
+msgid "Retouch, draw, cut, export"
+msgstr "Ретушуйте, малюйте, монтуйте, експортуйте"
+
+msgctxt "@title collection"
+msgid "Play together"
+msgstr "Грайте разом"
+
+msgctxt "@info collection"
+msgid "Games and the apps to play with friends"
+msgstr "Ігри та програми для гри з друзями"
+
+msgctxt "@title category"
+msgid "Productivity"
+msgstr "Продуктивність"
+
+msgctxt "@title category"
+msgid "Photo & design"
+msgstr "Фото та дизайн"
+
+msgctxt "@title category"
+msgid "Music & video"
+msgstr "Музика та відео"
+
+msgctxt "@title category"
+msgid "Internet"
+msgstr "Інтернет"
+
+msgctxt "@title category"
+msgid "Social"
+msgstr "Спілкування"
+
+msgctxt "@title category"
+msgid "Education"
+msgstr "Освіта"
+
+msgctxt "@title category"
+msgid "Developer tools"
+msgstr "Інструменти розробника"
+
+msgctxt "@title category"
+msgid "Utilities"
+msgstr "Утиліти"
+
+msgctxt "@title game genre"
+msgid "Action"
+msgstr "Екшн"
+
+msgctxt "@title game genre"
+msgid "Adventure"
+msgstr "Пригоди"
+
+msgctxt "@title game genre"
+msgid "Strategy"
+msgstr "Стратегії"
+
+msgctxt "@title game genre"
+msgid "Puzzle"
+msgstr "Головоломки"
+
+msgctxt "@title game genre"
+msgid "Simulation"
+msgstr "Симулятори"
+
+msgctxt "@title game genre"
+msgid "Emulators"
+msgstr "Емулятори"
+
+msgctxt "@title game genre"
+msgid "Launchers"
+msgstr "Запускачі"
+
+msgctxt "@info category of one app"
+msgid "Game"
+msgstr "Гра"
+
+msgctxt "@info a number in thousands, as in 1.2K ratings"
+msgid "%1K"
+msgstr "%1 тис."
+
+msgctxt "@info a number in millions, as in 3.4M downloads"
+msgid "%1M"
+msgstr "%1 млн"
+
+msgctxt "@info where the app comes from"
+msgid "Flathub"
+msgstr "Flathub"
+
+msgctxt "@info where the app comes from"
+msgid "Raye, from its makers"
+msgstr "Raye, від розробників"
+
+msgctxt "@info where the app comes from"
+msgid "Raye Linux packages"
+msgstr "Пакунки Raye Linux"
+
+msgctxt "@info date format, Qt syntax"
+msgid "MMMM d, yyyy"
+msgstr "d MMMM yyyy"
+
+msgctxt "@info:status"
+msgid "Removing…"
+msgstr "Видалення…"
+
+msgctxt "@info:status"
+msgid "Waiting…"
+msgstr "Очікування…"
+
+msgctxt "@info:status percent done"
+msgid "%1%"
+msgstr "%1%"
+
+msgctxt "@info:status"
+msgid "Installing…"
+msgstr "Установлення…"
+
+msgctxt "@action:button start the app"
+msgid "Open"
+msgstr "Відкрити"
+
+msgctxt "@action:button"
+msgid "Install"
+msgstr "Установити"
+
+msgctxt "@action:button"
+msgid "Open %1"
+msgstr "Відкрити %1"
+
+msgctxt "@action:button"
+msgid "Install %1"
+msgstr "Установити %1"
+
+msgctxt "@title the featured apps at the top"
+msgid "Featured"
+msgstr "Рекомендовані"
+
+msgctxt "@action:button featured apps"
+msgid "Previous"
+msgstr "Назад"
+
+msgctxt "@action:button featured apps"
+msgid "Next"
+msgstr "Далі"
+
+msgctxt "@action:button close the message"
+msgid "Close"
+msgstr "Закрити"
+
+msgctxt "@action:button"
+msgid "Show the screenshot"
+msgstr "Показати знімок екрана"
+
+msgctxt "@info screenshot 2 of 5"
+msgid "%1 of %2"
+msgstr "%1 з %2"
+
+msgctxt "@action:button"
+msgid "Close"
+msgstr "Закрити"
+
+msgctxt "@info:placeholder"
+msgid "Search apps and games"
+msgstr "Пошук програм та ігор"
+
+msgctxt "@action:button empty the search box"
+msgid "Clear"
+msgstr "Очистити"
+
+msgctxt "@action:button"
+msgid "Search"
+msgstr "Шукати"
+
+msgctxt "@action:button more apps of this row"
+msgid "See all"
+msgstr "Переглянути все"
+
+msgctxt "@info:status something is loading"
+msgid "Loading"
+msgstr "Завантаження"
+
+msgctxt "@info rating"
+msgid "%1 out of 5 stars"
+msgstr "%1 із 5 зірок"
+
+msgid "You're offline. Check your internet connection and try again."
+msgstr "Ви не в мережі. Перевірте підключення до інтернету та спробуйте ще раз."
+
+msgid "There isn't enough space on this PC. Free up some space and try again."
+msgstr "На цьому ПК недостатньо місця. Звільніть трохи місця та спробуйте ще раз."
+
+msgid "Canceled."
+msgstr "Скасовано."
+
+msgid "You need root access to do this."
+msgstr "Для цього потрібні права root."
+
+msgid "Another install or update is running. Try again when it's done."
+msgstr "Триває інше встановлення або оновлення. Спробуйте ще раз, коли воно завершиться."
+
+msgid "This app isn't available right now."
+msgstr "Ця програма зараз недоступна."
+
+msgid "Something went wrong. Try again later."
+msgstr "Щось пішло не так. Спробуйте пізніше."
+
+msgctxt "a size in gigabytes"
+msgid "%1 GB"
+msgstr "%1 ГБ"
+
+msgctxt "a size in megabytes"
+msgid "%1 MB"
+msgstr "%1 МБ"
+
+msgctxt "a size in kilobytes"
+msgid "%1 KB"
+msgstr "%1 КБ"
+
+msgctxt "a size in bytes"
+msgid "%1 bytes"
+msgstr "%1 байт"
+
+msgctxt "bytes downloaded of the whole download"
+msgid "%1 of %2"
+msgstr "%1 з %2"
+
+msgid "App components"
+msgstr "Компоненти програм"
+
+msgid "Open Store"
+msgstr "Відкрити Store"
+
+msgid "Apps for Raye Linux"
+msgstr "Програми для Raye Linux"
+
+msgid "App to show: its id, or an appstream:// link"
+msgstr "Програма для показу: її ідентифікатор або посилання appstream://"
+
+msgid "%1 is still installing. We'll let you know when it's ready."
+msgstr "%1 ще встановлюється. Ми повідомимо, коли вона буде готова."
+
+msgid "One app is still installing. We'll let you know when it's ready."
+msgid_plural "%1 apps are still installing. We'll let you know when they're ready."
+msgstr[0] "%1 програма ще встановлюється. Ми повідомимо, коли вона буде готова."
+msgstr[1] "%1 програми ще встановлюються. Ми повідомимо, коли вони будуть готові."
+msgstr[2] "%1 програм ще встановлюються. Ми повідомимо, коли вони будуть готові."
+
+msgid "%1 is ready"
+msgstr "%1 готова"
+
+msgid "Find it in Start."
+msgstr "Знайдіть її в меню «Пуск»."
+
+msgid "We couldn't remove %1"
+msgstr "Не вдалося видалити %1"
+
+msgid "We couldn't update %1"
+msgstr "Не вдалося оновити %1"
+
+msgid "We couldn't install %1"
+msgstr "Не вдалося встановити %1"
+
+msgctxt "start menu search, an app the user can install"
+msgid "Get %1…"
+msgstr "Отримати %1…"
+
+msgid "Installed on this PC · system"
+msgstr "Установлено на цьому ПК · система"
+
+msgctxt "@info where the app comes from"
+msgid "System"
+msgstr "Система"
+
+msgid "%1 is open. It will be closed, then removed from this PC with what only it needed. Your own files are kept."
+msgstr "%1 відкрита. Її буде закрито, а потім видалено із цього ПК разом із тим, що було потрібне лише їй. Ваші власні файли збережуться."
+
+msgid "Close and uninstall"
+msgstr "Закрити та видалити"
+
+msgid "Other apps or Raye itself need this, so it can't be removed."
+msgstr "Цей компонент потрібен іншим програмам або самій Raye, тому його не можна видалити."
+
+msgid "That didn't work. The system says: %1"
+msgstr "Це не спрацювало. Система повідомляє: %1"
+
+msgid "%1 is still on this PC."
+msgstr "%1 досі на цьому ПК."
+
+msgid "Open the page of this app"
+msgstr "Відкрити сторінку цієї програми"
+
+msgid "Remove this app, with no window, and print how it goes as JSON lines"
+msgstr "Видалити цю програму без вікна та вивести перебіг як рядки JSON"
+
+msgid "This app isn't on this PC."
+msgstr "Цієї програми немає на цьому ПК."
+
+msgid "This app can't be removed here."
+msgstr "Цю програму не можна видалити звідси."
+
+msgctxt "@action:button %1 is what was typed"
+msgid "See all results for “%1”"
+msgstr "Переглянути всі результати для «%1»"
+
+msgctxt "@title navigation"
+msgid "Settings"
+msgstr "Параметри"
+
+msgctxt "@title the Store's settings page"
+msgid "Settings"
+msgstr "Параметри"
+
+msgctxt "@title"
+msgid "App updates"
+msgstr "Оновлення програм"
+
+msgid "Update apps automatically"
+msgstr "Оновлювати програми автоматично"
+
+msgid "Once a day, when this PC is plugged in and idle. Raye Update looks after the system."
+msgstr "Раз на день, коли цей ПК підключено до живлення і він неактивний. Оновлення Raye дбає про систему."
+
+msgctxt "@title"
+msgid "Search"
+msgstr "Пошук"
+
+msgid "Show system packages"
+msgstr "Показувати системні пакунки"
+
+msgid "Also list tools and other parts of the system when you search."
+msgstr "Також показувати інструменти та інші частини системи під час пошуку."
+
+msgctxt "@title"
+msgid "About this app"
+msgstr "Про цю програму"
+
+msgctxt "@info %1 is a version number"
+msgid "Version %1"
+msgstr "Версія %1"
+
+msgctxt "@info a switch is on"
+msgid "On"
+msgstr "Увімк."
+
+msgctxt "@info a switch is off"
+msgid "Off"
+msgstr "Вимк."
+
+msgctxt "@info where the app comes from"
+msgid "Its maker's installer, checked by Raye"
+msgstr "Установлювач від розробника, перевірений Raye"
+
+msgctxt "@info a Windows program checked one by one"
+msgid "Optimized for Raye"
+msgstr "Оптимізовано для Raye"
+
+msgctxt "@info a Windows program on the standard settings"
+msgid "Works on Raye"
+msgstr "Працює в Raye"
+
+msgctxt "@info a Windows program Raye tried: part of it doesn't work"
+msgid "Partly works on Raye"
+msgstr "Частково працює в Raye"
+
+msgctxt "@info a game whose anti-cheat refuses this system"
+msgid "Doesn't work on Raye"
+msgstr "Не працює в Raye"
+
+msgctxt "@info the version made for this system, not the Windows one"
+msgid "Native app"
+msgstr "Нативна програма"
+
+msgid "Raye installed and tried this program itself, and runs it with settings made for it."
+msgstr "Raye сама встановила та перевірила цю програму й запускає її зі спеціально підібраними параметрами."
+
+msgid "Runs with Raye's standard settings for Windows programs. It hasn't been checked one by one yet."
+msgstr "Працює зі стандартними параметрами Raye для програм Windows. Її ще не перевірено окремо."
+
+msgid "Raye tried it: it opens and does most of its job, but not everything works here."
+msgstr "Raye перевірила її: вона відкривається та виконує більшість завдань, але не все працює тут."
+
+msgid "Its anti-cheat refuses this system. Raye won't try to get around it: that gets accounts banned."
+msgstr "Її античит відхиляє цю систему. Raye не намагатиметься обійти його: це призводить до блокування облікових записів."
+
+msgid "This is the native version, not the Windows one. It starts faster and fits in better on Raye."
+msgstr "Це нативна версія, а не версія для Windows. Вона запускається швидше та краще вписується в Raye."
+
+msgid "Finish in the setup window that opened."
+msgstr "Завершіть у вікні налаштування, яке відкрилося."
+
+msgid "Its maker's own installer, checked by Raye · %1"
+msgstr "Власний установлювач від розробника, перевірений Raye · %1"
+
+msgid "Its maker's own installer, checked by Raye"
+msgstr "Власний установлювач від розробника, перевірений Raye"
+
+msgctxt "@title row of Windows programs"
+msgid "Optimized for Raye"
+msgstr "Оптимізовано для Raye"
+
+msgctxt "@title row of Windows programs"
+msgid "Your Windows favorites"
+msgstr "Ваші улюблені програми Windows"
+
+msgid "This one can't run on Raye for now, for the reason given with it."
+msgstr "Ця програма поки не може працювати в Raye з наведеної поруч причини."
+
+msgid "%1 is already installed"
+msgstr "%1 уже встановлено"
+
+msgid "A newer version of %1 is installed"
+msgstr "Установлено новішу версію %1"
+
+msgid "A newer version of this app is already installed."
+msgstr "На цьому ПК уже встановлено новішу версію цієї програми."
+
+msgid "App Installer"
+msgstr "Установлювач програм"
+
+msgid "Close"
+msgstr "Закрити"
+
+msgid "Downloading what it needs…"
+msgstr "Завантаження потрібних компонентів…"
+
+msgid "Getting ready…"
+msgstr "Підготовка…"
+
+msgid "Hide details"
+msgstr "Сховати подробиці"
+
+msgid "Install %1?"
+msgstr "Установити %1?"
+
+msgid "Installing %1"
+msgstr "Установлення %1"
+
+msgid "On this PC: %1"
+msgstr "На цьому ПК: %1"
+
+msgid "Open the small window that installs this .deb file"
+msgstr "Відкрити невелике вікно для встановлення цього файлу .deb"
+
+msgid "Publisher: %1"
+msgstr "Видавець: %1"
+
+msgid "Reading the app…"
+msgstr "Читання програми…"
+
+msgid "Show details"
+msgstr "Показати подробиці"
+
+msgid "Something went wrong while installing this app."
+msgstr "Під час встановлення цієї програми щось пішло не так."
+
+msgid "The app's own setup didn't finish. Try again, or ask whoever made it."
+msgstr "Власний установлювач програми не завершився. Спробуйте ще раз або зверніться до розробника."
+
+msgid "There isn't enough free space on this PC."
+msgstr "На цьому ПК недостатньо вільного місця."
+
+msgid "This app can't be installed"
+msgstr "Цю програму не можна встановити"
+
+msgid "This app can't be installed alongside %1, which is already on this PC."
+msgstr "Цю програму не можна встановити поруч із %1, яка вже є на цьому ПК."
+
+msgid "This app can't be installed alongside an app that's already on this PC."
+msgstr "Цю програму не можна встановити поруч із програмою, яка вже є на цьому ПК."
+
+msgid "This app doesn't come from the Store, so Raye can't check it. Install it only if you trust where you got it."
+msgstr "Ця програма не зі Store, тому Raye не може її перевірити. Установлюйте її, лише якщо довіряєте джерелу."
+
+msgid "This app is made for a different kind of processor (%1) and can't run on this PC."
+msgstr "Цю програму створено для іншого типу процесора (%1), і вона не може працювати на цьому ПК."
+
+msgid "This app is made for a different kind of processor and can't run on this PC."
+msgstr "Цю програму створено для іншого типу процесора, і вона не може працювати на цьому ПК."
+
+msgid "This app needs %1, which Raye can't find. It may be made for a different system."
+msgstr "Цій програмі потрібен компонент %1, якого Raye не може знайти. Можливо, її створено для іншої системи."
+
+msgid "This app needs other parts that Raye can't find. It may be made for a different system."
+msgstr "Цій програмі потрібні інші компоненти, яких Raye не може знайти. Можливо, її створено для іншої системи."
+
+msgid "This file is damaged and can't be installed. Try downloading it again."
+msgstr "Цей файл пошкоджено, і його неможливо встановити. Спробуйте завантажити його знову."
+
+msgid "This file is too large to be an app package."
+msgstr "Цей файл занадто великий для пакунка програми."
+
+msgid "This file isn't an app package."
+msgstr "Цей файл не є пакунком програми."
+
+msgid "Update"
+msgstr "Оновити"
+
+msgid "Update %1?"
+msgstr "Оновити %1?"
+
+msgid "Version %1"
+msgstr "Версія %1"
+
+msgid "Waiting for your password…"
+msgstr "Очікування вашого пароля…"
+
+msgid "We can't find this file. It may have been moved or deleted."
+msgstr "Не вдається знайти цей файл. Можливо, його переміщено або видалено."
+
+msgid "We can't open this file"
+msgstr "Не вдається відкрити цей файл"
+
+msgid "We couldn't download what this app needs. Check your internet connection and try again."
+msgstr "Не вдалося завантажити те, що потрібно цій програмі. Перевірте підключення до інтернету та спробуйте ще раз."
+
+msgid "You don't have permission to open this file."
+msgstr "У вас немає дозволу на відкриття цього файлу."
+
+msgctxt "how far an install is"
+msgid "%1%"
+msgstr "%1%"
+
+msgid "This file changed after it was opened. Open it again to install it."
+msgstr "Цей файл змінився після відкриття. Відкрийте його знову, щоб установити."
+
+msgid "This file would replace a part of Raye itself, so it can't be installed this way."
+msgstr "Цей файл замінив би частину самої Raye, тому його не можна встановити в такий спосіб."
+
+msgctxt "@info %1 is one to three Windows program names"
+msgid "Instead of %1"
+msgstr "Замість %1"
+
+msgctxt "@info separator between program names"
+msgid ", "
+msgstr ", "
+
+msgid "%1 has no version for Raye. This app does the same kind of work."
+msgstr "%1 не має версії для Raye. Ця програма виконує таку саму роботу."
+
+msgid "These Windows programs have no version for Raye. This app does the same kind of work."
+msgstr "Ці програми Windows не мають версії для Raye. Ця програма виконує таку саму роботу."
+
+msgid "Raye turns on Steam Play for every game when it installs Steam, so Windows games install and start with one click. Games whose anti-cheat refuses Linux still won't start."
+msgstr "Raye вмикає Steam Play для кожної гри під час встановлення Steam, тож ігри для Windows установлюються та запускаються в один клік. Ігри, чий античит відхиляє Linux, усе одно не запустяться."
+
+msgid "Sign in to Epic Games, GOG and Amazon from Heroic to see all your games. The first time it starts, Heroic downloads what Windows games need to run."
+msgstr "Увійдіть в Epic Games, GOG та Amazon із Heroic, щоб бачити всі свої ігри. Під час першого запуску Heroic завантажує те, що потрібно іграм для Windows."
+
+msgctxt "@info what Steam brings"
+msgid "Your Steam library. Windows games run too: Steam Play is already on."
+msgstr "Ваша бібліотека Steam. Ігри для Windows також працюють: Steam Play уже ввімкнено."
+
+msgctxt "@info what Heroic brings"
+msgid "Your Epic Games, GOG and Amazon games, in one launcher."
+msgstr "Ваші ігри з Epic Games, GOG та Amazon в одному запускачі."
+
+msgctxt "@title"
+msgid "Bring your PC games"
+msgstr "Перенесіть свої ігри для ПК"
+
+msgctxt "@title row of games"
+msgid "More game launchers"
+msgstr "Більше ігрових запускачів"
+
+msgctxt "@title row of apps"
+msgid "Coming from Windows?"
+msgstr "Переходите з Windows?"
+
+msgctxt "@action:button report a review"
+msgid "Report"
+msgstr "Поскаржитися"
+
+msgctxt "@action:button send a review"
+msgid "Post"
+msgstr "Опублікувати"
+
+msgctxt "@action:button the person's own review"
+msgid "Delete"
+msgstr "Видалити"
+
+msgctxt "@action:button while a review is sent"
+msgid "Posting…"
+msgstr "Публікація…"
+
+msgctxt "@action:button"
+msgid "Helpful, one person said so"
+msgid_plural "Helpful, %1 people said so"
+msgstr[0] "Корисно, так вважає %1 людина"
+msgstr[1] "Корисно, так вважають %1 людини"
+msgstr[2] "Корисно, так вважають %1 людей"
+
+msgctxt "@action:button"
+msgid "Not helpful, one person said so"
+msgid_plural "Not helpful, %1 people said so"
+msgstr[0] "Некорисно, так вважає %1 людина"
+msgstr[1] "Некорисно, так вважають %1 людини"
+msgstr[2] "Некорисно, так вважають %1 людей"
+
+msgctxt "@action:button"
+msgid "Read more"
+msgstr "Читати далі"
+
+msgctxt "@action:button"
+msgid "Show more reviews"
+msgstr "Показати більше відгуків"
+
+msgctxt "@action:button"
+msgid "Write a review"
+msgstr "Написати відгук"
+
+msgctxt "@info a label over the person's own review"
+msgid "Your review"
+msgstr "Ваш відгук"
+
+msgctxt "@info a rating of 1 star out of 5"
+msgid "Hated it"
+msgstr "Жахливо"
+
+msgctxt "@info a rating of 2 stars out of 5"
+msgid "Didn't like it"
+msgstr "Не сподобалося"
+
+msgctxt "@info a rating of 3 stars out of 5"
+msgid "It's OK"
+msgstr "Нормально"
+
+msgctxt "@info a rating of 4 stars out of 5"
+msgid "Liked it"
+msgstr "Сподобалося"
+
+msgctxt "@info a rating of 5 stars out of 5"
+msgid "Loved it"
+msgstr "У захваті"
+
+msgctxt "@info a rating of none yet"
+msgid "Pick a rating"
+msgstr "Виберіть оцінку"
+
+msgctxt "@info a review posted without a name"
+msgid "Anonymous"
+msgstr "Анонімно"
+
+msgctxt "@info a review written in another language than the reader's"
+msgid "Other language"
+msgstr "Інша мова"
+
+msgctxt "@info after voting on a review"
+msgid "Thanks for your feedback"
+msgstr "Дякуємо за ваш відгук"
+
+msgctxt "@info characters used out of the most allowed"
+msgid "%1/%2"
+msgstr "%1/%2"
+
+msgctxt "@info how many ratings, on an app card: (1.2K)"
+msgid "(%1)"
+msgstr "(%1)"
+
+msgctxt "@info:placeholder"
+msgid "Anonymous"
+msgstr "Анонімно"
+
+msgctxt "@info:placeholder"
+msgid "Sum it up in a few words"
+msgstr "Підсумуйте кількома словами"
+
+msgctxt "@info:placeholder"
+msgid "What did you like? What could be better?"
+msgstr "Що вам сподобалося? Що можна покращити?"
+
+msgctxt "@info"
+msgid "No stars yet"
+msgstr "Ще немає зірок"
+
+msgctxt "@info"
+msgid "One star"
+msgid_plural "%1 stars"
+msgstr[0] "%1 зірка"
+msgstr[1] "%1 зірки"
+msgstr[2] "%1 зірок"
+
+msgctxt "@info"
+msgid "Was this helpful?"
+msgstr "Чи було це корисно?"
+
+msgctxt "@label:textbox"
+msgid "Name shown with your review"
+msgstr "Ім’я, що показуватиметься з вашим відгуком"
+
+msgctxt "@label:textbox"
+msgid "Title"
+msgstr "Заголовок"
+
+msgctxt "@label:textbox"
+msgid "Your review"
+msgstr "Ваш відгук"
+
+msgctxt "@label"
+msgid "Rating"
+msgstr "Оцінка"
+
+msgctxt "@title:window"
+msgid "Rate and review"
+msgstr "Оцінити та залишити відгук"
+
+msgctxt "@title"
+msgid "Ratings and reviews"
+msgstr "Оцінки та відгуки"
+
+msgid "Choose how many stars you give it."
+msgstr "Виберіть, скільки зірок ви ставите."
+
+msgid "Delete your review?"
+msgstr "Видалити ваш відгук?"
+
+msgid "Give your review a title."
+msgstr "Додайте заголовок до вашого відгуку."
+
+msgid "Install the app to review it."
+msgstr "Установіть програму, щоб оцінити її."
+
+msgid "It will be removed from the Open Desktop Ratings Service. You can write a new one after."
+msgstr "Його буде видалено з Open Desktop Ratings Service. Після цього ви зможете написати новий."
+
+msgid "Leave it empty to post without a name."
+msgstr "Залиште порожнім, щоб опублікувати без імені."
+
+msgid "Leave out the < sign. Reviews are plain text."
+msgstr "Не використовуйте знак <. Відгуки — це звичайний текст."
+
+msgid "No reviews yet."
+msgstr "Відгуків ще немає."
+
+msgid "No reviews yet. Be the first to write one."
+msgstr "Відгуків ще немає. Станьте першим, хто напише відгук."
+
+msgid "Report it if it's rude, spam, or not about the app. The review is hidden for you now, and for everyone once several people report it."
+msgstr "Поскаржтеся, якщо він грубий, є спамом або не стосується програми. Відгук буде сховано для вас зараз, а для всіх — коли на нього поскаржаться кілька людей."
+
+msgid "Report this review?"
+msgstr "Поскаржитися на цей відгук?"
+
+msgid "Reviews can't be written on this PC."
+msgstr "На цьому ПК не можна писати відгуки."
+
+msgid "Reviews from this PC have been turned off by the Open Desktop Ratings Service."
+msgstr "Відгуки із цього ПК вимкнено службою Open Desktop Ratings Service."
+
+msgid "The review service didn't accept your review. Try again later."
+msgstr "Служба відгуків не прийняла ваш відгук. Спробуйте пізніше."
+
+msgid "The title can be one character at most."
+msgid_plural "The title can be %1 characters at most."
+msgstr[0] "Заголовок може містити щонайбільше %1 символ."
+msgstr[1] "Заголовок може містити щонайбільше %1 символи."
+msgstr[2] "Заголовок може містити щонайбільше %1 символів."
+
+msgid "We couldn't send your review. Check your internet connection and try again."
+msgstr "Не вдалося надіслати ваш відгук. Перевірте підключення до інтернету та спробуйте ще раз."
+
+msgid "Write a few words about the app."
+msgstr "Напишіть кілька слів про програму."
+
+msgid "You've already reviewed this app."
+msgstr "Ви вже оцінили цю програму."
+
+msgid "Your review can be one character at most."
+msgid_plural "Your review can be %1 characters at most."
+msgstr[0] "Ваш відгук може містити щонайбільше %1 символ."
+msgstr[1] "Ваш відгук може містити щонайбільше %1 символи."
+msgstr[2] "Ваш відгук може містити щонайбільше %1 символів."
+
+msgid "Your review has a word that isn't allowed. Change it and try again."
+msgstr "Ваш відгук містить заборонене слово. Змініть його та спробуйте ще раз."
+
+msgid "Your review is public. It's sent to the Open Desktop Ratings Service, which other app stores show too, with the app's version and your language. Apart from the name above, Raye sends nothing that says who you are."
+msgstr "Ваш відгук є публічним. Його надсилають до Open Desktop Ratings Service, яку показують і інші крамниці програм, разом із версією програми та вашою мовою. Окрім зазначеного вище імені, Raye не надсилає нічого, що вказує на вашу особу."
+
+msgctxt "@action:button %1 is the maker, like TikTok"
+msgid "Get it from %1"
+msgstr "Отримати від %1"
+
+msgid "%1 gives its installer only to people signed in to their account. Sign in on the page that opens, download it, then open the file from your Downloads folder: Raye sets it up from there."
+msgstr "%1 надає свій установлювач лише тим, хто ввійшов у свій обліковий запис. Увійдіть на сторінці, що відкриється, завантажте його, а потім відкрийте файл із папки «Завантаження»: Raye встановить його звідти."
+
+msgid "Its maker's own installer, from its maker's page, not checked by Raye"
+msgstr "Власний установлювач від розробника зі сторінки розробника, не перевірений Raye"
+
+msgctxt "@info where the app comes from"
+msgid "Its maker's page"
+msgstr "Сторінка розробника"
+
+msgid "Updates for Raye Linux"
+msgstr "Оновлення для Raye Linux"
+
+msgid "Raye Update installs them, with the security fixes and the drivers."
+msgstr "Їх установлює Оновлення Raye разом із виправленнями безпеки та драйверами."
+
+msgctxt "@action:button"
+msgid "Open Raye Update"
+msgstr "Відкрити Оновлення Raye"
+
+msgctxt "@title where apps are downloaded from"
+msgid "Where apps come from"
+msgstr "Джерела завантаження програм"
+
+msgctxt "@title"
+msgid "Repair"
+msgstr "Відновлення"
+
+msgid "Repair packages"
+msgstr "Відновити пакунки"
+
+msgid "Done. The packages are in order."
+msgstr "Готово. Пакунки в порядку."
+
+msgid "Some packages could not be repaired. Try again after a restart."
+msgstr "Деякі пакунки не вдалося відновити. Спробуйте ще раз після перезавантаження."
+
+msgid "Finish installs that stopped halfway and add what is missing."
+msgstr "Завершити встановлення, що зупинилися на півдорозі, і додати те, чого бракує."
+
+msgctxt "@info:status"
+msgid "Repairing…"
+msgstr "Відновлення…"
+
+msgctxt "@action:button"
+msgid "Repair"
+msgstr "Відновити"
+
+msgid "Delete downloaded packages"
+msgstr "Видалити завантажені пакунки"
+
+msgid "Done. Installed apps are not touched."
+msgstr "Готово. Установлені програми не змінено."
+
+msgid "They could not be deleted. Try again in a moment."
+msgstr "Їх не вдалося видалити. Спробуйте через мить."
+
+msgid "Frees the space taken by packages that are already installed."
+msgstr "Звільняє місце, зайняте пакунками, які вже встановлено."
+
+msgctxt "@info:status"
+msgid "Deleting…"
+msgstr "Видалення…"
+
+msgctxt "@action:button"
+msgid "Delete"
+msgstr "Видалити"
+
+msgctxt "@info a source is used"
+msgid "In use"
+msgstr "Використовується"
+
+msgctxt "@info a source is not used"
+msgid "Not in use"
+msgstr "Не використовується"
+
+msgctxt "@info keyboard shortcut"
+msgid "Search"
+msgstr "Пошук"
+
+msgctxt "@info a key on the keyboard"
+msgid "Esc"
+msgstr "Esc"
+
+msgctxt "@info keyboard shortcut"
+msgid "Clear the search, or close a window"
+msgstr "Очистити пошук або закрити вікно"
+
+msgctxt "@info keys on the keyboard"
+msgid "Alt+Left  /  Backspace"
+msgstr "Alt+Left  /  Backspace"
+
+msgctxt "@info keyboard shortcut"
+msgid "Go back"
+msgstr "Назад"
+
+msgctxt "@info keys on the keyboard"
+msgid "Alt+Right"
+msgstr "Alt+Right"
+
+msgctxt "@info keyboard shortcut"
+msgid "Go forward"
+msgstr "Уперед"
+
+msgctxt "@info keyboard shortcut"
+msgid "Refresh"
+msgstr "Оновити"
+
+msgctxt "@info keyboard shortcut"
+msgid "Home"
+msgstr "Головна"
+
+msgctxt "@info keyboard shortcut"
+msgid "Apps"
+msgstr "Програми"
+
+msgctxt "@info keyboard shortcut"
+msgid "Games"
+msgstr "Ігри"
+
+msgctxt "@info keyboard shortcut"
+msgid "Library"
+msgstr "Бібліотека"
+
+msgctxt "@info keyboard shortcut"
+msgid "Store settings"
+msgstr "Параметри Store"
+
+msgctxt "@info a key on the keyboard"
+msgid "Enter"
+msgstr "Enter"
+
+msgctxt "@info keyboard shortcut"
+msgid "Open the selected app"
+msgstr "Відкрити вибрану програму"
+
+msgctxt "@info keys on the keyboard"
+msgid "Arrows"
+msgstr "Стрілки"
+
+msgctxt "@info keyboard shortcut"
+msgid "Scroll, or move between apps"
+msgstr "Прокручувати або переходити між програмами"
+
+msgctxt "@info keys on the keyboard"
+msgid "Page Up  /  Page Down  /  Space"
+msgstr "Page Up  /  Page Down  /  Space"
+
+msgctxt "@info keyboard shortcut"
+msgid "Scroll by a page"
+msgstr "Прокручувати на сторінку"
+
+msgctxt "@info keys on the keyboard"
+msgid "Home  /  End"
+msgstr "Home  /  End"
+
+msgctxt "@info keyboard shortcut"
+msgid "Go to the top or the bottom"
+msgstr "Перейти вгору або вниз"
+
+msgctxt "@info keyboard shortcut"
+msgid "Show these shortcuts"
+msgstr "Показати ці клавіатурні скорочення"
+
+msgctxt "@info keyboard shortcut"
+msgid "Close the Store"
+msgstr "Закрити Store"
+
+msgctxt "@title:window"
+msgid "Keyboard shortcuts"
+msgstr "Клавіатурні скорочення"
+
+msgctxt "@info:tooltip a place and its keyboard shortcut"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+msgctxt "@info:tooltip"
+msgid "Back (Alt+Left)"
+msgstr "Назад (Alt+Left)"
+
+msgctxt "@info:tooltip"
+msgid "Search (Ctrl+F)"
+msgstr "Пошук (Ctrl+F)"
+
+msgid "Installing it removes %1 from this PC: this app brings its own."
+msgstr "Установлення видалить %1 із цього ПК: ця програма має власний компонент."
+
+msgid "Installing this app would remove a part of Raye, so it can't be installed this way."
+msgstr "Установлення цієї програми видалило б частину Raye, тому її не можна встановити в такий спосіб."
+
+msgid "Installing this app would remove %1, a part of Raye, so it can't be installed this way."
+msgstr "Установлення цієї програми видалило б %1, частину Raye, тому її не можна встановити в такий спосіб."
+
+msgid "%1 is also in the Store, and that's the one we recommend: it updates by itself and is set up for Raye."
+msgstr "%1 також є в Store, і саме її ми рекомендуємо: вона оновлюється сама та налаштована для Raye."
+
+msgid "Get it from the Store"
+msgstr "Отримати зі Store"
+
+msgctxt "@label the app's format: APT package, Flatpak, AppImage"
+msgid "Format"
+msgstr "Формат"
+
+msgctxt "@action:button %1 is a format, like APT package"
+msgid "%1 (recommended)"
+msgstr "%1 (рекомендовано)"
+
+msgid "Free · an AppImage from its makers, checked by Raye"
+msgstr "Безкоштовно · AppImage від розробників, перевірений Raye"
+
+msgctxt "@info where the app comes from"
+msgid "An AppImage from its makers, checked by Raye"
+msgstr "AppImage від розробників, перевірений Raye"
+
+msgctxt "@item app format"
+msgid "APT package"
+msgstr "Пакунок APT"
+
+msgctxt "@item app format, a package file from the app's makers"
+msgid ".deb package"
+msgstr "Пакунок .deb"
+
+msgctxt "@item app format"
+msgid "Flatpak"
+msgstr "Flatpak"
+
+msgctxt "@item app format"
+msgid "AppImage"
+msgstr "AppImage"
+
+msgid "From Raye Linux's packages: it fits the system and Raye Update keeps it up to date."
+msgstr "Із пакунків Raye Linux: підходить до системи, а Оновлення Raye підтримує його актуальним."
+
+msgid "Its makers' own package, checked by Raye before it installs."
+msgstr "Власний пакунок від розробників, перевірений Raye перед установленням."
+
+msgid "From Flathub: it runs in a sandbox, and the Store keeps it up to date."
+msgstr "Із Flathub: працює в ізольованому середовищі, а Store підтримує його актуальним."
+
+msgid "One file in your own folder, for you only: no password needed."
+msgstr "Один файл у вашій папці, лише для вас: пароль не потрібен."
+
+msgid "Checking the download…"
+msgstr "Перевірка завантаження…"
+
+msgid "Getting it ready · %1%"
+msgstr "Підготовка · %1%"
+
+msgid "Getting it ready…"
+msgstr "Підготовка…"
+
+msgid "The download was damaged or isn't the expected file, so nothing was installed. Try again."
+msgstr "Завантаження було пошкоджено або це не очікуваний файл, тому нічого не встановлено. Спробуйте ще раз."
+
+msgid "The program's setup stopped before the end. Try again."
+msgstr "Установлення програми зупинилося до завершення. Спробуйте ще раз."
+
+msgid "The program's setup closed before the program was installed. Try again."
+msgstr "Установлення програми закрилося до того, як програму було встановлено. Спробуйте ще раз."
+
+
+#: src/debfile.cpp
+msgid "This file isn't there anymore. It may have been moved, renamed or deleted."
+msgstr "Цього файлу більше немає. Можливо, його переміщено, перейменовано або видалено."
+
+#: src/debfile.cpp
+msgid "This file can't be opened from where it is. Move it to your Downloads folder and try again."
+msgstr "Цей файл не можна відкрити звідси. Перемістіть його до папки «Завантаження» та спробуйте ще раз."
+
+#: src/debfile.cpp
+msgid "Raye couldn't read this file. Try opening it again."
+msgstr "Raye не вдалося прочитати цей файл. Спробуйте відкрити його знову."
