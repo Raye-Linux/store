@@ -145,6 +145,19 @@ private Q_SLOTS:
         QCOMPARE(calls.size(), 2);
     }
 
+    void protectedPackageRemovedCatchesCascadingSystemUninstalls()
+    {
+        const QString kaboom = QStringLiteral(
+            "Reading package lists...\n"
+            "Remv konsole [4:25.12.3]\n"
+            "Remv raye-desktop [1.0.13]\n");
+        QCOMPARE(Installer::protectedPackageRemoved(kaboom), QStringLiteral("raye-desktop"));
+        const QString safe = QStringLiteral(
+            "Reading package lists...\n"
+            "Remv htop [3.3.0]\n");
+        QVERIFY(Installer::protectedPackageRemoved(safe).isEmpty());
+    }
+
     void gameLaunchersAreSetUpAfterInstall()
     {
         QStringList calls;

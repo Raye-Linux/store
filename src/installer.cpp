@@ -189,6 +189,34 @@ QString Installer::progressText(qint64 done, qint64 total)
     return i18nc("bytes downloaded of the whole download", "%1 of %2", size(std::min(done, total)), size(total));
 }
 
+QString Installer::protectedPackageRemoved(const QString &aptSimulateOutput)
+{
+    static const QSet<QString> protectedPkgs{
+        QStringLiteral("raye-desktop"),      QStringLiteral("raye-system"),
+        QStringLiteral("raye-release"),      QStringLiteral("raye-archive-keyring"),
+        QStringLiteral("raye-settings"),     QStringLiteral("raye-store"),
+        QStringLiteral("raye-update"),       QStringLiteral("raye-theme"),
+        QStringLiteral("raye-shell"),        QStringLiteral("raye-style"),
+        QStringLiteral("raye-files"),        QStringLiteral("raye-first-run"),
+        QStringLiteral("raye-polkit-agent"), QStringLiteral("raye-account"),
+        QStringLiteral("plasma-desktop"),    QStringLiteral("plasma-workspace"),
+        QStringLiteral("plasma-session-wayland"), QStringLiteral("kwin-wayland"),
+        QStringLiteral("sddm"),              QStringLiteral("xwayland"),
+        QStringLiteral("systemd"),           QStringLiteral("sudo"),
+        QStringLiteral("apt"),               QStringLiteral("dpkg"),
+        QStringLiteral("network-manager"),   QStringLiteral("pipewire"),
+        QStringLiteral("grub-efi-amd64-signed"), QStringLiteral("shim-signed"),
+    };
+    // `apt-get --simulate remove <pkg>` prints lines like: "Remv raye-desktop [1.0.13]"
+    static const QRegularExpression remvRe(QStringLiteral("^Remv\\s+([^\\s:]+)"));
+    for (const QString &line : aptSimulateOutput.split(QLatin1Char('\n'), Qt::SkipEmptyParts)) {
+        const QRegularExpressionMatch m = remvRe.match(line.trimmed());
+        if (m.hasMatch() && protectedPkgs.contains(m.captured(1)))
+            return m.captured(1);
+    }
+    return {};
+}
+
 QStringList Installer::command(const QString &verb, const QString &source, const QString &ref)
 {
     // Raye's own entries: the helper downloads, checks the SHA-256 and
@@ -1604,6 +1632,23 @@ public:
     void start(const JobSpec &job) override
     {
         m_cancelled = false;
+        // Defense-in-depth: never let `pkgcli -y remove` cascade-remove core
+        // Raye or desktop system packages ("kaboom" protection).
+        if (job.action == QLatin1String("remove") && job.source == QLatin1String("apt")) {
+            QProcess sim;
+            sim.start(QStringLiteral("apt-get"), {QStringLiteral("--simulate"), QStringLiteral("remove"), job.ref});
+            if (sim.waitForFinished(15000)) {
+                const QString hit = Installer::protectedPackageRemoved(QString::fromUtf8(sim.readAllStandardOutput()));
+                if (!hit.isEmpty()) {
+                    JobResult r;
+                    r.ok = false;
+                    r.reason = Installer::ReasonNeeded;
+                    r.detail = QStringLiteral("Removing %1 would remove %2, which is needed by Raye Linux.").arg(job.ref, hit);
+                    QMetaObject::invokeMethod(this, [this, r] { Q_EMIT finished(r); }, Qt::QueuedConnection);
+                    return;
+                }
+            }
+        }
         QStringList argv = Installer::command(job.action, job.source, job.ref);
         // one app's update; the runtimes job updates everything left
         if (job.action == QLatin1String("update") && job.ref != runtimesRef)

@@ -256,6 +256,9 @@ public:
     static bool needsForeignArchitecture(const QString &package);
     // a ref the given source can take: never an option, never a path
     static bool validRef(const QString &source, const QString &ref);
+    // returns the first protected Raye/system package that `apt-get --simulate remove`
+    // would remove, or empty if the removal is safe
+    static QString protectedPackageRemoved(const QString &aptSimulateOutput);
     // the reason hidden in a backend's message
     static Reason classify(const QString &detail);
     static QString reasonText(Reason reason);
