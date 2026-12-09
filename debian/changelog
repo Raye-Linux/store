@@ -1,3 +1,16 @@
+raye-store (1.0.10) resolute; urgency=medium
+
+  * Removing a package no longer takes Raye or the desktop with it: the
+    Store refuses a removal that would also remove a protected package.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 09 Dec 2026 13:35:00 +0000
+
+raye-store (1.0.9) resolute; urgency=medium
+
+  * Add Ukrainian localization for Raye Store.
+
+ -- techoraye <190692880+techoraye@users.noreply.github.com>  Sun, 06 Dec 2026 21:40:00 +0000
+
 raye-store (1.0.8) resolute; urgency=medium
 
   * Searching for SPICE or virt-viewer finds Remote Viewer.
