@@ -1185,6 +1185,10 @@ msgid "Close and uninstall"
 msgstr "Fermer et désinstaller"
 
 #: src/installer.cpp
+msgid "Removing %1 would remove %2, which is needed by Raye Linux."
+msgstr "Supprimer %1 supprimerait aussi %2, dont Raye Linux a besoin."
+
+#: src/installer.cpp
 msgid "Other apps or Raye itself need this, so it can't be removed."
 msgstr "D'autres applications ou Raye en ont besoin : impossible de la supprimer."
 

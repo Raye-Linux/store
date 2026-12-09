@@ -1643,7 +1643,7 @@ public:
                     JobResult r;
                     r.ok = false;
                     r.reason = Installer::ReasonNeeded;
-                    r.detail = QStringLiteral("Removing %1 would remove %2, which is needed by Raye Linux.").arg(job.ref, hit);
+                    r.detail = i18n("Removing %1 would remove %2, which is needed by Raye Linux.", job.ref, hit);
                     QMetaObject::invokeMethod(this, [this, r] { Q_EMIT finished(r); }, Qt::QueuedConnection);
                     return;
                 }

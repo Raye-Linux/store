@@ -1708,3 +1708,8 @@ msgstr "Este archivo no se puede abrir desde donde está. Muévelo a tu carpeta 
 #: src/debfile.cpp
 msgid "Raye couldn't read this file. Try opening it again."
 msgstr "Raye no pudo leer este archivo. Intenta abrirlo de nuevo."
+
+#: src/installer.cpp
+msgid "Removing %1 would remove %2, which is needed by Raye Linux."
+msgstr "Quitar %1 también quitaría %2, que Raye Linux necesita."
+
