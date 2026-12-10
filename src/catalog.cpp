@@ -831,7 +831,10 @@ QList<App> parseExtras(const QByteArray &json, bool french)
         const QJsonObject imageJson = o.value(QStringLiteral("appimage")).toObject();
         const bool appImage = imageJson.value(QStringLiteral("url")).toString().startsWith(QLatin1String("https://"))
             && sha256.match(imageJson.value(QStringLiteral("sha256")).toString()).hasMatch();
-        if (!deb && !appImage)
+        // a package of Raye's own APT repo (Raye Community): apt installs it
+        const QString repo = o.value(QStringLiteral("apt")).toString();
+        const bool fromRepo = !deb && isPackageName(repo);
+        if (!deb && !appImage && !fromRepo)
             continue;
         App app;
         app.id = o.value(QStringLiteral("id")).toString();
@@ -867,11 +870,34 @@ QList<App> parseExtras(const QByteArray &json, bool french)
             if (appImage)
                 mergeFormats(app, image);
             apps.append(app);
+        } else if (fromRepo) {
+            app.source = QStringLiteral("apt");
+            app.ref = repo;
+            apps.append(app);
         } else {
             apps.append(image);
         }
     }
     return apps;
+}
+
+QStringList parseFeatured(const QByteArray &json)
+{
+    QStringList ids;
+    const QSet<QString> valid = [&json] {
+        QSet<QString> out;
+        for (const App &app : parseExtras(json))
+            out.insert(app.id);
+        return out;
+    }();
+    const QJsonArray list = QJsonDocument::fromJson(json).object().value(QStringLiteral("apps")).toArray();
+    for (const QJsonValue &v : list) {
+        const QJsonObject o = v.toObject();
+        const QString id = o.value(QStringLiteral("id")).toString();
+        if (o.value(QStringLiteral("featured")).toBool() && valid.contains(id))
+            ids.append(id);
+    }
+    return ids;
 }
 
 bool preferOver(const App &candidate, const App &current)
@@ -1825,6 +1851,11 @@ QVariant Catalog::data(const QModelIndex &index, int role) const
     }
     }
     return {};
+}
+
+QStringList Catalog::featuredIds() const
+{
+    return parseFeatured(readSmall(kShare + QStringLiteral("/extras.json")));
 }
 
 QVariantMap Catalog::find(const QString &appId) const

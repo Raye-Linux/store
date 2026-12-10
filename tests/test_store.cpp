@@ -1265,6 +1265,24 @@ private Q_SLOTS:
     }
 
     // an entry can say things in both languages; plain text is for both
+    // a package of Raye's own repo (Raye Community), installed by apt, and
+    // pinned first in the Home banner when "featured"
+    void extrasFromRayeRepo()
+    {
+        const QByteArray json =
+            "{\"apps\":["
+            "{\"id\":\"com.rayelinux.Community\",\"name\":\"Raye Community\",\"summary\":\"Chat\",\"apt\":\"raye-community\",\"featured\":true},"
+            "{\"id\":\"org.example.Bad\",\"name\":\"Bad\",\"summary\":\"x\",\"apt\":\"Bad Name;rm\",\"featured\":true},"
+            "{\"id\":\"org.example.Plain\",\"name\":\"Plain\",\"summary\":\"x\",\"apt\":\"plain-app\"}"
+            "]}";
+        const QList<App> apps = parseExtras(json);
+        QCOMPARE(apps.size(), 2);
+        QCOMPARE(apps.at(0).source, QStringLiteral("apt"));
+        QCOMPARE(apps.at(0).ref, QStringLiteral("raye-community"));
+        QCOMPARE(parseFeatured(json), QStringList{QStringLiteral("com.rayelinux.Community")});
+        QVERIFY(parseFeatured("not json").isEmpty());
+    }
+
     void extrasInFrench()
     {
         const QByteArray json =

@@ -102,6 +102,8 @@ struct App {
 // URL, a full SHA-256 or a plain package name is left out. Summary and
 // description are plain text or {"en": ..., "fr": ...}.
 QList<App> parseExtras(const QByteArray &json, bool french = false);
+// ids of extras.json entries marked "featured": shown first in the Home banner
+QStringList parseFeatured(const QByteArray &json);
 
 // Picks the entry whose pictures and words the page shows when the same
 // app exists twice: Flathub's are the most complete.
@@ -299,6 +301,8 @@ public:
     Q_INVOKABLE bool inLibrary(const QString &ref) const;
     // the app with this id, as the pages want it, or an empty map
     Q_INVOKABLE QVariantMap find(const QString &appId) const;
+    // the apps Raye recommends first (extras.json "featured")
+    Q_INVOKABLE QStringList featuredIds() const;
     // ids of a feed in its own order: popular, trending, recently-updated,
     // recently-added, picks-of-the-week
     Q_INVOKABLE QStringList feed(const QString &name) const;

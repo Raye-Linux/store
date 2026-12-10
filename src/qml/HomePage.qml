@@ -23,7 +23,11 @@ PageScroll {
     readonly property bool empty: loadedOnce && !catalog.loading && catalog.rowCount() === 0
 
     function fill() {
-        featured = Rows.pick(catalog, Hero.today(new Date()), app => Rows.hasScreenshot(app), 5)
+        // what Raye recommends (Raye Community) comes first, until it is installed
+        const pinned = Rows.pick(catalog, catalog.featuredIds(), app => !app.installed, 0)
+        const ids = pinned.map(app => app.appId)
+        featured = pinned.concat(Rows.pick(catalog, Hero.today(new Date()),
+            app => Rows.hasScreenshot(app) && ids.indexOf(app.appId) < 0, 5 - pinned.length))
     }
     Connections {
         target: catalog

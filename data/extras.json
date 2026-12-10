@@ -1,6 +1,38 @@
 {
     "apps": [
         {
+            "id": "com.rayelinux.Community",
+            "name": "Raye Community",
+            "featured": true,
+            "apt": "raye-community",
+            "summary": {
+                "en": "Chat with other Raye users, with your Raye account",
+                "fr": "Discuter avec les autres utilisateurs de Raye, avec votre compte Raye"
+            },
+            "description": {
+                "en": "<p>Raye Community is where Raye users talk: help, ideas, news from the team and the bugs you find. You sign in with your Raye account, nothing else to create.</p><p>It opens in its own window and notifies you when someone mentions you.</p>",
+                "fr": "<p>Raye Community, c'est là où les utilisateurs de Raye se parlent : aide, idées, nouvelles de l'équipe et bogues trouvés. Vous vous connectez avec votre compte Raye, rien d'autre à créer.</p><p>Elle s'ouvre dans sa propre fenêtre et vous avertit quand quelqu'un vous mentionne.</p>"
+            },
+            "icon": "/usr/share/raye-store/icons/raye-community.png",
+            "developer": "Raye Linux",
+            "license": "GPL-3.0-or-later",
+            "homepage": "https://community.rayelinux.com",
+            "desktop": "raye-community.desktop",
+            "keywords": [
+                "chat",
+                "community",
+                "friends",
+                "help",
+                "forum",
+                "discussion",
+                "communauté"
+            ],
+            "categories": [
+                "Network",
+                "Chat"
+            ]
+        },
+        {
             "id": "ai.storyteller.artcraft-launcher",
             "name": "ArtCraft",
             "summary": "Open-source creative suite: photos, vector art, video, PDF, layout and more",
@@ -176,7 +208,10 @@
                 "url": "https://github.com/QuadraHQ/Quadra/releases/download/v0.51.0/Quadra-v0.51.0-x86_64.AppImage",
                 "sha256": "e0c0e6a6cff7cb2f737f17a35763e9c819637f94104ee2bb7be2142316a41cc8",
                 "windows": [
-                    {"id": "com.roblox.RobloxPlayer", "name": "Roblox"}
+                    {
+                        "id": "com.roblox.RobloxPlayer",
+                        "name": "Roblox"
+                    }
                 ]
             },
             "categories": [
