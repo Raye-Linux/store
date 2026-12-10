@@ -32,8 +32,8 @@ class TestExtras(unittest.TestCase):
 
     def test_downloads_are_pinned(self):
         for app in extras():
-            # an app that comes only as its makers' AppImage
-            if "url" not in app and "appimage" in app:
+            # an app that comes only as its makers' AppImage, or from Raye's repo
+            if "url" not in app and ("appimage" in app or "apt" in app):
                 continue
             with self.subTest(app["id"]):
                 self.assertTrue(app["url"].startswith("https://"))
@@ -43,6 +43,16 @@ class TestExtras(unittest.TestCase):
                 # the file of a version, never a "latest" link that moves
                 self.assertNotIn("latest", app["url"])
                 self.assertIn(app["version"], app["url"])
+
+    def test_repo_apps_are_raye_packages_and_one_is_featured(self):
+        repo = [a for a in extras() if "apt" in a]
+        self.assertIn("raye-community", [a["apt"] for a in repo])
+        for app in repo:
+            with self.subTest(app["id"]):
+                # only Raye's own repo: anything else comes as a pinned download
+                self.assertRegex(app["apt"], r"^raye-[a-z0-9-]+$")
+                self.assertNotIn("url", app)
+        self.assertEqual([a["id"] for a in extras() if a.get("featured")], ["com.rayelinux.Community"])
 
     def test_appimages_are_pinned(self):
         for app in extras():
