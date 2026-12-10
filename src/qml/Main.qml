@@ -135,6 +135,9 @@ Kirigami.ApplicationWindow {
         }
     }
     Component.onCompleted: {
+        // a screen too small for the page: the window opens maximized
+        if (width > Screen.desktopAvailableWidth * 0.9 || height > Screen.desktopAvailableHeight * 0.9)
+            showMaximized()
         quietPageStackKeys()
         // names, icons and notes for the updates list
         installer.setCatalog(catalog)
