@@ -4,6 +4,9 @@
 #include "windowsprograms.h"
 
 #include <QFile>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QTemporaryDir>
 #include <QTest>
 
 namespace {
@@ -249,6 +252,34 @@ private Q_SLOTS:
         QCOMPARE(Installer::command(QStringLiteral("install"), QStringLiteral("windows"), QStringLiteral("windows:winrar")),
                  (QStringList{QStringLiteral("/usr/libexec/raye-store-windows"), QStringLiteral("install"), QStringLiteral("windows:winrar")}));
         QCOMPARE(windowsSpace(QStringLiteral("windows:winrar")), QStringLiteral("winrar"));
+    }
+
+    // FL Studio's space also holds FL Cloud Plugins, listed first by name:
+    // Open starts the program the Store page is about
+    void openPicksTheAppsOwnEntry()
+    {
+        QTemporaryDir tmp;
+        QVERIFY(tmp.isValid());
+        const QString cloud = tmp.filePath(QStringLiteral("raye-win-fl-studio-fl-cloud-plugins.desktop"));
+        const QString fl = tmp.filePath(QStringLiteral("raye-win-fl-studio-fl-studio-2026.desktop"));
+        for (const QString &f : {cloud, fl}) {
+            QFile file(f);
+            QVERIFY(file.open(QIODevice::WriteOnly));
+        }
+        const QByteArray list = QStringLiteral(
+            "[{\"name\": \"FL Cloud Plugins version 2.0.4\", \"desktopFiles\": [\"%1\"]},"
+            " {\"name\": \"FL Studio 2026\", \"desktopFiles\": [\"%2\"]},"
+            " {\"name\": \"FL Studio ASIO\", \"desktopFiles\": []}]").arg(cloud, fl).toUtf8();
+        const QJsonArray programs = QJsonDocument::fromJson(list).array();
+        QCOMPARE(windowsLauncher(programs, QStringLiteral("FL Studio")), fl);
+        QCOMPARE(windowsLauncher(programs, QStringLiteral("fl studio")), fl);
+        // no program named like the page: the first one with an entry, as before
+        QCOMPARE(windowsLauncher(programs, QStringLiteral("Something else")), cloud);
+        // an entry whose file is gone is never offered
+        QVERIFY(QFile::remove(fl));
+        QCOMPARE(windowsLauncher(programs, QStringLiteral("FL Studio")), cloud);
+        QVERIFY(QFile::remove(cloud));
+        QCOMPARE(windowsLauncher(programs, QStringLiteral("FL Studio")), QString());
     }
 };
 
