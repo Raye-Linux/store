@@ -164,3 +164,19 @@ class TestDebFollowsGithub(unittest.TestCase):
     def test_a_release_without_a_digest_is_not_installed_as_root(self):
         rel = {"tag_name": "v0.20.9", "assets": [{"name": "a-0.20.9.deb", "browser_download_url": "https://x/n.deb"}]}
         self.assertEqual(self.extra["github_newest"](self.app(), self.app(), releases=lambda repo: rel)["version"], "0.9.0")
+
+
+class TestDebRevision(unittest.TestCase):
+    extra = runpy.run_path(str(SRC / "raye-store-extra"))
+
+    def check(self, found):
+        class R:
+            returncode, stdout = 0, f"artcraft-launcher\n{found}\n"
+        self.extra["check_deb"]("x.deb", "artcraft-launcher", "0.20.9", run=lambda *a, **k: R)
+
+    def test_a_packaging_revision_after_the_release_number_is_the_same_release(self):
+        self.check("0.20.9-1")
+
+    def test_another_version_is_refused(self):
+        with self.assertRaises(ValueError):
+            self.check("0.20.10-1")

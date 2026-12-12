@@ -124,7 +124,10 @@ def newest(app, updates, compare=None):
 def check_deb(path, package, version, run=subprocess.run):
     result = run(["dpkg-deb", "--showformat=${Package}\n${Version}\n", "--show", path],
                  capture_output=True, text=True, stdin=subprocess.DEVNULL)
-    if result.returncode or result.stdout.splitlines()[:2] != [package, version]:
+    found = result.stdout.splitlines()[:2]
+    # the maker's own packaging revision (0.20.9-1) is still release 0.20.9
+    if result.returncode or len(found) != 2 or found[0] != package \
+            or not (found[1] == version or found[1].startswith(version + "-")):
         raise ValueError(f"the download is not {package} {version}")
 
 
