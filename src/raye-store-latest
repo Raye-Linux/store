@@ -1,0 +1,49 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Newest GitHub release of an app the catalog follows ("updates": {"github", "asset"}).
+
+Loaded by raye-store-appimage and raye-store-extra, never run on its own.
+"""
+
+import json
+import re
+import urllib.request
+
+API = "https://api.github.com/repos/{repo}/releases/latest"
+REPO = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+VERSION = re.compile(r"^[0-9][A-Za-z0-9.+~-]{0,63}$")
+DIGEST = re.compile(r"^sha256:([0-9a-f]{64})$")
+
+
+def fetch_latest(repo, opener=None):
+    if not REPO.match(repo):
+        raise ValueError("bad GitHub repository")
+    opener = opener or urllib.request.build_opener()
+    with opener.open(urllib.request.Request(API.format(repo=repo), headers={"Accept": "application/vnd.github+json"}),
+                     timeout=30) as resp:
+        return json.loads(resp.read(8 * 1024 * 1024))
+
+
+def pick(release, asset):
+    """(version, https url, sha256 or None) of the release's asset, or None."""
+    if not isinstance(release, dict) or release.get("draft") or release.get("prerelease"):
+        return None
+    tag = str(release.get("tag_name", ""))
+    version = tag[1:] if tag[:1] == "v" else tag
+    if not VERSION.match(version):
+        return None
+    wanted = asset.replace("{version}", version)
+    for a in release.get("assets") or []:
+        if isinstance(a, dict) and a.get("name") == wanted:
+            url = str(a.get("browser_download_url", ""))
+            m = DIGEST.match(str(a.get("digest") or ""))
+            return (version, url, m.group(1) if m else None) if url.startswith("https://") else None
+    return None
+
+
+def numbers(version):
+    return [int(n) for n in re.findall(r"\d+", version)]
+
+
+def newer(candidate, current):
+    return numbers(candidate) > numbers(current)

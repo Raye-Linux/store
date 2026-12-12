@@ -1247,6 +1247,9 @@ msgstr "Mettre à jour les applications automatiquement"
 msgid "Once a day, when this PC is plugged in and idle. Raye Update looks after the system."
 msgstr "Une fois par jour, quand ce PC est branché et inactif. Raye Update s'occupe du système."
 
+msgid "Once a day, when this PC is plugged in and idle. Raye Update looks after the system. Last run: %1"
+msgstr "Une fois par jour, quand ce PC est branché et inactif. Raye Update s'occupe du système. Dernier passage : %1"
+
 #: src/qml/SettingsPage.qml
 msgctxt "@title"
 msgid "Search"

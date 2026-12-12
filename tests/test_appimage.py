@@ -69,7 +69,7 @@ class TestAppImage(unittest.TestCase):
             self.assertIn("Categories=Game;\n", text)
             self.assertIn("launcher raye-appimage-com.heroicgameslauncher.hgl.desktop", lines)
             # no partial file left
-            self.assertEqual(sorted(os.listdir(os.path.dirname(image))), ["com.heroicgameslauncher.hgl.AppImage"])
+            self.assertEqual(sorted(os.listdir(os.path.dirname(image))), ["com.heroicgameslauncher.hgl.AppImage", "com.heroicgameslauncher.hgl.AppImage.version"])
             rsa.remove("appimage:com.heroicgameslauncher.hgl", env=env, report=lines.append)
             self.assertFalse(os.path.exists(image))
             self.assertFalse(os.path.exists(desktop))

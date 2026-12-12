@@ -23,7 +23,7 @@ PageScroll {
         SectionHeader { Layout.fillWidth: true; title: i18nc("@title", "App updates") }
         Choice {
             title: i18n("Update apps automatically")
-            description: i18n("Once a day, when this PC is plugged in and idle. Raye Update looks after the system.")
+            description: storeSettings.lastRun.length ? i18n("Once a day, when this PC is plugged in and idle. Raye Update looks after the system. Last run: %1", storeSettings.lastRun) : i18n("Once a day, when this PC is plugged in and idle. Raye Update looks after the system.")
             checked: storeSettings.autoUpdate
             onToggled: on => storeSettings.autoUpdate = on
         }

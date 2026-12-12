@@ -49,7 +49,11 @@
                 "AudioVideo",
                 "Office"
             ],
-            "preview": true
+            "preview": true,
+            "updates": {
+                "github": "storytold/craft-launcher",
+                "asset": "artcraft-launcher-{version}-linux-x86_64.deb"
+            }
         },
         {
             "id": "com.teamviewer.TeamViewer",
@@ -176,11 +180,19 @@
             "sha256": "46aa36778f16d98a86823fc42fcb7ef47efab346ff19380165201aa373ebf70a",
             "appimage": {
                 "url": "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v2.22.4/Heroic-2.22.4-linux-x86_64.AppImage",
-                "sha256": "1664fc3c8e746325f049273272a0eae5a7f653bd3eb4534c2e2a26ef90086e99"
+                "sha256": "1664fc3c8e746325f049273272a0eae5a7f653bd3eb4534c2e2a26ef90086e99",
+                "updates": {
+                    "github": "Heroic-Games-Launcher/HeroicGamesLauncher",
+                    "asset": "Heroic-{version}-linux-x86_64.AppImage"
+                }
             },
             "categories": [
                 "Game"
-            ]
+            ],
+            "updates": {
+                "github": "Heroic-Games-Launcher/HeroicGamesLauncher",
+                "asset": "Heroic-{version}-linux-amd64.deb"
+            }
         },
         {
             "id": "org.quadrahq.Quadra",
@@ -212,7 +224,11 @@
                         "id": "com.roblox.RobloxPlayer",
                         "name": "Roblox"
                     }
-                ]
+                ],
+                "updates": {
+                    "github": "QuadraHQ/Quadra",
+                    "asset": "Quadra-v{version}-x86_64.AppImage"
+                }
             },
             "categories": [
                 "Game"

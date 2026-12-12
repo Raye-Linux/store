@@ -1,3 +1,13 @@
+raye-store (2.0.2) resolute; urgency=medium
+
+  * Apps from the Store now update by themselves: Flatpak apps (system and
+    your own), AppImages and the makers' .deb files, such as ArtCraft,
+    which stayed on 0.9.0. Not during a game, not on a metered connection;
+    a running AppImage waits, the old file is kept, and a failure shows in
+    Settings next to the switch.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Sat, 12 Dec 2026 21:30:00 +0000
+
 raye-store (2.0.1) resolute; urgency=medium
 
   * Open on a Windows program's page starts that program: FL Studio's

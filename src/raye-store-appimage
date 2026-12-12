@@ -25,6 +25,7 @@ import hashlib
 import json
 import os
 import re
+import runpy
 import select
 import sys
 import tempfile
@@ -80,7 +81,8 @@ def entry_for(ref, path=CATALOG):
                 "summary": app.get("summary", ""), "icon": str(app.get("icon", "")),
                 "categories": [c for c in app.get("categories", []) if isinstance(c, str) and CATEGORY.match(c)],
                 "args": [a for a in image.get("args", []) if isinstance(a, str) and re.match(r"^--[a-z][a-z0-9-]*$", a)],
-                "windows": windows_of(image.get("windows", []), key)}
+                "windows": windows_of(image.get("windows", []), key),
+                "version": str(app.get("version", "")), "updates": image.get("updates")}
     raise LookupError("not in the catalog")
 
 
@@ -164,7 +166,7 @@ def download(url, expected, dest_dir, opener=None, report=say, watch=None):
                     report(f"bytes {size} {known}")
                     report(f"progress {percent}")
             report(f"bytes {size} {total if total >= size else 0}")
-        if digest.hexdigest() != expected:
+        if expected is not None and digest.hexdigest() != expected:
             raise ValueError("the download does not match the SHA-256 in the catalog")
         return tmp
     except BaseException:
@@ -208,6 +210,8 @@ def install(ref, catalog=CATALOG, env=os.environ, opener=None, watch=None, repor
     try:
         os.chmod(tmp, 0o755)
         os.replace(tmp, image)
+        with open(image + ".version", "w") as f:
+            f.write(str(entry["version"]) + "\n")
     except BaseException:
         if os.path.exists(tmp):
             os.unlink(tmp)
@@ -260,7 +264,7 @@ def remove(ref, env=os.environ, report=say):
         path = os.path.join(apps, name)
         if name.endswith(".desktop") and path != desktop and ours(path, key):
             os.unlink(path)
-    for path in (desktop, image):
+    for path in (desktop, image, image + ".version", image + ".previous"):
         try:
             if path == desktop and not ours(path):
                 continue  # not one the Store wrote
@@ -269,7 +273,94 @@ def remove(ref, env=os.environ, report=say):
             pass
 
 
+def is_running(image, proc="/proc"):
+    """Whether any process of this person has the file on its command line or in APPIMAGE."""
+    want = image.encode()
+    try:
+        pids = [p for p in os.listdir(proc) if p.isdigit()]
+    except OSError:
+        return False
+    for pid in pids:
+        for name in ("cmdline", "environ"):
+            try:
+                with open(os.path.join(proc, pid, name), "rb") as f:
+                    data = f.read(1 << 20)
+            except OSError:
+                continue
+            if name == "cmdline" and want in data.split(b"\0"):
+                return True
+            if name == "environ" and b"APPIMAGE=" + want in data.split(b"\0"):
+                return True
+    return False
+
+
+def swap_in(tmp, image):
+    """New file in place in one rename; the old one stays as image.previous."""
+    previous = image + ".previous"
+    link = previous + ".new"
+    if os.path.lexists(link):
+        os.unlink(link)
+    os.link(image, link)
+    os.replace(link, previous)
+    os.replace(tmp, image)
+
+
+def update_all(catalog=CATALOG, env=os.environ, opener=None, releases=None, proc="/proc", report=say):
+    """Brings each installed Store AppImage to its newest GitHub release.
+    [(id, "updated"|"busy"|"failed", version or reason)]; nothing when up to date."""
+    latest = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "raye-store-latest"))
+    releases = releases or latest["fetch_latest"]
+    with open(catalog, "rb") as f:
+        apps = json.loads(f.read(4 * 1024 * 1024)).get("apps", [])
+    out = []
+    for app in apps:
+        if not isinstance(app, dict) or not isinstance(app.get("appimage"), dict):
+            continue
+        try:
+            entry = entry_for("appimage:" + app_key(str(app.get("id", ""))), catalog)
+        except LookupError:
+            continue
+        follow = entry["updates"]
+        image, _ = paths(entry["key"], env)
+        if not isinstance(follow, dict) or not os.path.isfile(image):
+            continue
+        try:
+            current = open(image + ".version").read().strip() or entry["version"]
+        except OSError:
+            current = entry["version"]
+        try:
+            found = latest["pick"](releases(str(follow.get("github", ""))), str(follow.get("asset", "")))
+            if not found or not latest["newer"](found[0], current):
+                continue
+            if is_running(image, proc):
+                out.append((entry["key"], "busy", found[0]))
+                continue
+            tmp = download(found[1], found[2], os.path.dirname(image), opener=opener, report=lambda l: None)
+            os.chmod(tmp, 0o755)
+            try:
+                swap_in(tmp, image)
+            except BaseException:
+                if os.path.exists(tmp):
+                    os.unlink(tmp)
+                raise
+            with open(image + ".version", "w") as f:
+                f.write(found[0] + "\n")
+            if found[2] is None:
+                report(f"warning {entry['key']} {found[0]}: GitHub gave no checksum")
+            out.append((entry["key"], "updated", found[0]))
+        except (OSError, ValueError, urllib.error.URLError) as e:
+            out.append((entry["key"], "failed", str(e)))
+    return out
+
+
 def main(argv):
+    if len(argv) == 2 and argv[1] == "update-all":
+        if os.geteuid() == 0:
+            print("raye-store-appimage: runs as the person, never as root", file=sys.stderr)
+            return 2
+        for item in update_all():
+            say(" ".join(item))
+        return 0
     if len(argv) != 3 or argv[1] not in ("install", "remove"):
         print(__doc__.strip(), file=sys.stderr)
         return 2

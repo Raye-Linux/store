@@ -2,6 +2,11 @@
 #include "storesettings.h"
 #include "softwaresources.h"
 
+#include <QDateTime>
+#include <QFile>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QProcess>
 #include <QStandardPaths>
 
@@ -26,6 +31,27 @@ StoreSettings::StoreSettings(const QString &path, QObject *parent)
 // on unless turned off: what the timer assumes too
 bool StoreSettings::autoUpdate() const { return m_file.value(autoUpdateKey, true).toBool(); }
 void StoreSettings::setAutoUpdate(bool on) { set(autoUpdateKey, on); }
+QString StoreSettings::lastRun() const
+{
+    QFile file(QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/raye-store/autoupdate.json"));
+    if (!file.open(QIODevice::ReadOnly))
+        return {};
+    const QJsonObject run = QJsonDocument::fromJson(file.read(1 << 20)).object();
+    if (run.isEmpty())
+        return {};
+    QString text = QDateTime::fromSecsSinceEpoch(run.value(QStringLiteral("time")).toInteger()).toString(Qt::TextDate);
+    const QString state = run.value(QStringLiteral("state")).toString();
+    if (state == QLatin1String("failed")) {
+        for (const QJsonValue &step : run.value(QStringLiteral("steps")).toArray()) {
+            const QJsonObject s = step.toObject();
+            if (s.value(QStringLiteral("result")).toString() == QLatin1String("failed"))
+                text += QLatin1Char('\n') + s.value(QStringLiteral("step")).toString() + QLatin1String(": ") + s.value(QStringLiteral("detail")).toString();
+        }
+    } else if (state.startsWith(QLatin1String("waiting"))) {
+        text += QLatin1String(" (") + state + QLatin1Char(')');
+    }
+    return text;
+}
 bool StoreSettings::showSystemPackages() const { return m_file.value(systemPackagesKey, false).toBool(); }
 void StoreSettings::setShowSystemPackages(bool on) { set(systemPackagesKey, on); }
 
