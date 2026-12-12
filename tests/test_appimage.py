@@ -64,7 +64,7 @@ class TestAppImage(unittest.TestCase):
             self.assertTrue(os.stat(image).st_mode & stat.S_IXUSR)
             text = pathlib.Path(desktop).read_text()
             self.assertIn('Exec="%s" --no-sandbox %%U' % image, text)
-            self.assertNotIn("rm", text.split("Exec=")[1].split("\n")[0])
+            self.assertEqual(text.split("Exec=")[1].split("\n")[0], '"%s" --no-sandbox %%U' % image)
             self.assertIn("Icon=/usr/share/raye-store/icons/heroic.png", text)
             self.assertIn("Categories=Game;\n", text)
             self.assertIn("launcher raye-appimage-com.heroicgameslauncher.hgl.desktop", lines)
