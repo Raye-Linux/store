@@ -1070,12 +1070,11 @@ QStringList Installer::openCommand(const QVariantMap &app) const
         QProcess list;
         list.start(QStringLiteral("raye-windows"), {QStringLiteral("list"), space, QStringLiteral("--json")});
         list.waitForFinished(10000);
-        for (const QJsonValue &v : QJsonDocument::fromJson(list.readAllStandardOutput()).array()) {
-            const QJsonArray files = v.toObject().value(QStringLiteral("desktopFiles")).toArray();
-            if (!files.isEmpty() && QFileInfo(files.first().toString()).isFile())
-                return {QStringLiteral("kioclient"), QStringLiteral("exec"), files.first().toString()};
-        }
-        return {};
+        const QString file = windowsLauncher(QJsonDocument::fromJson(list.readAllStandardOutput()).array(),
+                                             app.value(QStringLiteral("name")).toString());
+        if (file.isEmpty())
+            return {};
+        return {QStringLiteral("kioclient"), QStringLiteral("exec"), file};
     }
     // a system app: its launcher, the way the Start menu starts it
     if (desktop.isEmpty())

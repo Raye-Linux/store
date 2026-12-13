@@ -12,6 +12,7 @@ class StoreSettings : public QObject
 {
     Q_OBJECT
     Q_PROPERTY(bool autoUpdate READ autoUpdate WRITE setAutoUpdate NOTIFY changed)
+    Q_PROPERTY(QString lastRun READ lastRun NOTIFY changed)
     Q_PROPERTY(bool showSystemPackages READ showSystemPackages WRITE setShowSystemPackages NOTIFY changed)
     // where apps come from (SoftwareSources), read when the page asks
     Q_PROPERTY(QVariantList sources READ sources NOTIFY sourcesChanged)
@@ -23,6 +24,8 @@ public:
     explicit StoreSettings(const QString &path, QObject *parent = nullptr);
 
     bool autoUpdate() const;
+    // "when, and what failed" from the last daily run; empty before the first
+    QString lastRun() const;
     void setAutoUpdate(bool on);
     bool showSystemPackages() const;
     void setShowSystemPackages(bool on);

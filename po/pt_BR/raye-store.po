@@ -981,6 +981,9 @@ msgstr "Atualizar aplicativos automaticamente"
 msgid "Once a day, when this PC is plugged in and idle. Raye Update looks after the system."
 msgstr "Uma vez por dia, quando este PC está conectado à energia e ocioso. O Raye Update cuida do sistema."
 
+msgid "Once a day, when this PC is plugged in and idle. Raye Update looks after the system. Last run: %1"
+msgstr "Uma vez por dia, quando este PC está conectado à energia e ocioso. O Raye Update cuida do sistema. Última execução: %1"
+
 msgctxt "@title"
 msgid "Search"
 msgstr "Pesquisa"

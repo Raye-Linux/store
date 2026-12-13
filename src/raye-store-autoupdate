@@ -1,0 +1,116 @@
+#!/usr/bin/python3 -I
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""The daily run of the Store's app updates, as the person.
+
+    raye-store-autoupdate
+
+Flatpak apps (system and the person's own), the Store's AppImages and the
+makers' .deb files. Not while a game runs, not on a metered connection.
+What happened goes to ~/.local/state/raye-store/autoupdate.json and,
+for failures, to the journal; a failure is never silent.
+"""
+
+import glob
+import json
+import os
+import runpy
+import subprocess
+import sys
+import tempfile
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+GAME_FLAG = "/run/raye/game-active"
+GAME_SESSIONS = "/run/user/*/raye-game-mode/active"
+
+
+def status_path(env=os.environ):
+    base = env.get("XDG_STATE_HOME", "")
+    if not base.startswith("/"):
+        base = os.path.join(env.get("HOME") or os.path.expanduser("~"), ".local", "state")
+    return os.path.join(base, "raye-store", "autoupdate.json")
+
+
+def is_gaming():
+    if os.path.exists(GAME_FLAG) or glob.glob(GAME_SESSIONS):
+        return True
+    try:
+        out = subprocess.run(["gamemoded", "-s"], capture_output=True, text=True, timeout=5).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return "is active" in out
+
+
+def is_metered():
+    try:
+        out = subprocess.run(["busctl", "--system", "get-property", "org.freedesktop.NetworkManager",
+                              "/org/freedesktop/NetworkManager", "org.freedesktop.NetworkManager", "Metered"],
+                             capture_output=True, text=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return out in ("u 1", "u 3")
+
+
+def flatpak(scope):
+    def step():
+        r = subprocess.run(["flatpak", "update", scope, "--noninteractive", "-y"],
+                           capture_output=True, text=True, stdin=subprocess.DEVNULL)
+        if r.returncode:
+            raise OSError((r.stderr or r.stdout).strip()[-300:] or f"flatpak exit {r.returncode}")
+        return [(f"flatpak{scope}", "ok", "")]
+    return step
+
+
+def appimages():
+    return runpy.run_path(os.path.join(HERE, "raye-store-appimage"))["update_all"]()
+
+
+def debs():
+    r = subprocess.run(["/usr/bin/pkexec", os.path.join(HERE, "raye-store-extra"), "update-all"],
+                       capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    failed = [l for l in r.stdout.splitlines() if l.startswith("failed ")]
+    if failed or r.returncode:
+        raise OSError("; ".join(failed) or f"exit {r.returncode}")
+    return [(l.split()[1], "updated", l.split()[-1]) for l in r.stdout.splitlines() if l.startswith("updated ")]
+
+
+STEPS = [("flatpak-system", flatpak("--system")), ("flatpak-user", flatpak("--user")),
+         ("appimage", appimages), ("deb", debs)]
+
+
+def run_all(steps=None, gaming=is_gaming, metered=is_metered):
+    if gaming():
+        return {"state": "waiting-game", "steps": []}
+    if metered():
+        return {"state": "waiting-metered", "steps": []}
+    out, failed = [], False
+    for name, step in STEPS if steps is None else steps:
+        try:
+            for item in step():
+                out.append({"step": name, "app": item[0], "result": item[1], "detail": item[2]})
+                failed = failed or item[1] == "failed"
+        except (OSError, ValueError, subprocess.SubprocessError) as e:
+            out.append({"step": name, "result": "failed", "detail": str(e)})
+            failed = True
+    return {"state": "failed" if failed else "ok", "steps": out}
+
+
+def write_status(result, path, now=None):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".part-")
+    with os.fdopen(fd, "w") as f:
+        json.dump(dict(result, time=int(time.time() if now is None else now)), f)
+    os.replace(tmp, path)
+
+
+def main():
+    result = run_all()
+    write_status(result, status_path())
+    for s in result["steps"]:
+        if s["result"] == "failed":
+            print(f"raye-store-autoupdate: {s['step']} {s.get('app', '')}: {s['detail']}", file=sys.stderr)
+    return 1 if result["state"] == "failed" else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

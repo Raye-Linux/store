@@ -706,6 +706,51 @@ private Q_SLOTS:
         QVERIFY(ownLaunchers(QStringLiteral("solo")).isEmpty());
     }
 
+    // FL Studio: its uninstall key has no install folder and its icon lives
+    // in a subfolder (Data\System); its Start entry still belongs to it, and
+    // not to FL Cloud Plugins whose key points at the same icon
+    void programWithItsIconInASubfolder()
+    {
+        const QString root = m_tmp.path() + QStringLiteral("/deep-data/raye/windows");
+        EntryPaths paths = m_paths;
+        paths.applications = m_tmp.path() + QStringLiteral("/deep-applications");
+        paths.desktop = m_tmp.path() + QStringLiteral("/deep-desktop");
+        const QString s = root + QStringLiteral("/deep-icon/");
+        put(s + QStringLiteral("drive_c/Program Files/Raye Test/tool.exe"), fixture(QStringLiteral("tool64.exe")));
+        put(s + QStringLiteral("drive_c/Program Files/Raye Test/unins000.exe"), fixture(QStringLiteral("noicon.exe")));
+        put(s + QStringLiteral("drive_c/Program Files/Raye Test/Data/System/icon.ico"), fixture(QStringLiteral("app.ico")));
+        put(s + QStringLiteral("drive_c/Program Files/Cloud/cloud.exe"), fixture(QStringLiteral("tool32.exe")));
+        put(s + kCommonMenu + QStringLiteral("/Raye Test/Raye Test Tool.lnk"), fixture(QStringLiteral("idlist.lnk")));
+        put(s + QStringLiteral("drive_c/users/raye/x"), "");
+        const QByteArray icon = "\"DisplayIcon\"=\"C:\\\\Program Files\\\\Raye Test\\\\Data\\\\System\\\\icon.ico,0\"\n";
+        put(s + QStringLiteral("system.reg"),
+            "WINE REGISTRY Version 2\n;; All keys relative to \\\\Machine\n\n#arch=win64\n\n"
+            "[Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Uninstall\\\\RayeTestTool] 1793300000\n"
+            "\"DisplayName\"=\"Raye Test Tool\"\n" + icon +
+            "\"UninstallString\"=\"C:\\\\Program Files\\\\Raye Test\\\\unins000.exe\"\n\n"
+            "[Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Uninstall\\\\Cloud_is1] 1793300000\n"
+            "\"DisplayName\"=\"Cloud Plugins\"\n" + icon +
+            "\"InstallLocation\"=\"C:\\\\Program Files\\\\Cloud\\\\\"\n"
+            "\"UninstallString\"=\"\\\"C:\\\\Program Files\\\\Cloud\\\\unins000.exe\\\"\"\n\n"
+            "[Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Uninstall\\\\{99999999-2222-3333-4444-555555555555}] 1793300000\n"
+            "\"DisplayName\"=\"Runtime\"\n"
+            "\"UninstallString\"=\"C:\\\\windows\\\\system32\\\\MsiExec.exe /X{99999999-2222-3333-4444-555555555555}\"\n\n");
+        QDir().mkpath(s + QStringLiteral("dosdevices"));
+        QVERIFY(QFile::link(QStringLiteral("../drive_c"), s + QStringLiteral("dosdevices/c:")));
+        Space space;
+        QVERIFY(findSpace(root, QStringLiteral("deep-icon"), &space));
+        QCOMPARE(scanSpace(space, paths).added.size(), 1);
+        QHash<QString, Program> byKey;
+        for (const Program &p : listPrograms(root, paths))
+            byKey.insert(p.entry.key, p);
+        QCOMPARE(byKey.size(), 3);
+        QCOMPARE(byKey.value(QStringLiteral("RayeTestTool")).desktopFiles,
+                 (QStringList{paths.applications + QStringLiteral("/raye-win-deep-icon-raye-test-tool.desktop")}));
+        QVERIFY(byKey.value(QStringLiteral("Cloud_is1")).desktopFiles.isEmpty());
+        // an MSI's uninstaller is Windows' own: its folder says nothing
+        QVERIFY(byKey.value(QStringLiteral("{99999999-2222-3333-4444-555555555555}")).desktopFiles.isEmpty());
+    }
+
     void programsList()
     {
         const QList<Program> programs = listPrograms(m_root, m_paths);

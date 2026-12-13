@@ -595,8 +595,20 @@ QList<Program> listPrograms(const QString &root, const EntryPaths &paths, const 
             QString folder = folderOf(expandWindowsVars(e.installLocation, user));
             if (folder.isEmpty() && !iconWin.isEmpty())
                 folder = folderOf(iconWin.section(QLatin1Char('\\'), 0, -2));
-            if (folder.isEmpty())
-                folder = folderOf(expandWindowsVars(commandProgram(e.uninstallString), user).section(QLatin1Char('\\'), 0, -2));
+            // the uninstaller's folder when that holds nothing: FL Studio's
+            // icon is in Data\\System, its uninstaller next to FL64.exe. An
+            // MSI's uninstaller is Windows' own and says nothing
+            const QString byUninstaller = folderOf(expandWindowsVars(commandProgram(e.uninstallString), user).section(QLatin1Char('\\'), 0, -2));
+            const bool ownUninstaller = !byUninstaller.isEmpty() && !under(byUninstaller, QStringLiteral("c:\\windows"));
+            if (folder.isEmpty() && ownUninstaller)
+                folder = byUninstaller;
+            if (ownUninstaller && folder != byUninstaller && e.installLocation.isEmpty()) {
+                bool any = false;
+                for (const Entry &en : entries)
+                    any = any || under(en.target, folder);
+                if (!any)
+                    folder = byUninstaller;
+            }
             for (const Entry &en : entries) {
                 if (programs.size() == 1 || under(en.target, folder))
                     p.desktopFiles.append(en.desktopFile);

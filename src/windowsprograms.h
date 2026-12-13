@@ -13,6 +13,7 @@
 #include "catalog.h"
 
 #include <QHash>
+#include <QJsonArray>
 #include <QList>
 #include <QString>
 #include <QStringList>
@@ -58,6 +59,9 @@ WindowsListing readWindowsListing(const QByteArray &json, const QString &iconDir
 
 // optimized, works or blocked, for a program with this profile
 QString windowsStateFor(const WindowsProfile &profile, const QHash<QString, WindowsTitle> &titles);
+
+// the Start entry Open runs, from `raye-windows list <space> --json`
+QString windowsLauncher(const QJsonArray &programs, const QString &name);
 
 // "windows:<space>"; the space is the profile's name
 QString windowsRef(const QString &space);

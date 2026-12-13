@@ -3,6 +3,7 @@
 
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -260,4 +261,22 @@ WindowsListing readWindowsListing(const QByteArray &json, const QString &iconDir
             out.apps.append(app);
     }
     return out;
+}
+
+QString windowsLauncher(const QJsonArray &programs, const QString &name)
+{
+    // the program named like the Store page first (FL Studio 2026 for FL
+    // Studio, not FL Cloud Plugins next to it), else the first with an entry
+    QString first;
+    for (const QJsonValue &v : programs) {
+        const QJsonObject p = v.toObject();
+        const QJsonArray files = p.value(QStringLiteral("desktopFiles")).toArray();
+        if (files.isEmpty() || !QFileInfo(files.first().toString()).isFile())
+            continue;
+        if (!name.isEmpty() && p.value(QStringLiteral("name")).toString().startsWith(name, Qt::CaseInsensitive))
+            return files.first().toString();
+        if (first.isEmpty())
+            first = files.first().toString();
+    }
+    return first;
 }

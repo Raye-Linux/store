@@ -1,0 +1,182 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Store apps update by themselves: newest release lookup, AppImage swap, the daily run."""
+import hashlib
+import io
+import json
+import os
+import pathlib
+import runpy
+import tempfile
+import unittest
+
+SRC = pathlib.Path(__file__).resolve().parent.parent / "src"
+latest = runpy.run_path(str(SRC / "raye-store-latest"))
+appimage = runpy.run_path(str(SRC / "raye-store-appimage"))
+auto = runpy.run_path(str(SRC / "raye-store-autoupdate"))
+
+NEW = b"new AppImage"
+NEW_SHA = hashlib.sha256(NEW).hexdigest()
+APP = "com.example.app"
+
+
+def release(tag="v2.0.0", name="App-v{version}.AppImage", sha=NEW_SHA):
+    version = tag.lstrip("v")
+    asset = {"name": name.format(version=version), "browser_download_url": "https://example.org/a"}
+    if sha:
+        asset["digest"] = "sha256:" + sha
+    return {"tag_name": tag, "assets": [asset]}
+
+
+class Resp(io.BytesIO):
+    def __init__(self, data):
+        super().__init__(data)
+        self.headers = {"Content-Length": str(len(data))}
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        self.close()
+
+
+class Opener:
+    def __init__(self, data):
+        self.data = data
+
+    def open(self, url, timeout=0):
+        return Resp(self.data)
+
+
+class TestLatest(unittest.TestCase):
+    def test_finds_the_asset_named_from_the_version_with_its_digest(self):
+        self.assertEqual(latest["pick"](release(), "App-v{version}.AppImage"),
+                         ("2.0.0", "https://example.org/a", NEW_SHA))
+
+    def test_nothing_when_the_asset_is_missing_or_a_prerelease(self):
+        self.assertIsNone(latest["pick"](release(name="other-{version}"), "App-v{version}.AppImage"))
+        pre = dict(release(), prerelease=True)
+        self.assertIsNone(latest["pick"](pre, "App-v{version}.AppImage"))
+
+    def test_no_digest_gives_none_for_it(self):
+        self.assertIsNone(latest["pick"](release(sha=None), "App-v{version}.AppImage")[2])
+
+    def test_newer_compares_numbers_not_text(self):
+        self.assertTrue(latest["newer"]("0.20.9", "0.9.0"))
+        self.assertFalse(latest["newer"]("0.9.0", "0.9.0"))
+
+
+class TestAppImageUpdate(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.env = {"HOME": self.tmp.name, "XDG_DATA_HOME": os.path.join(self.tmp.name, "data")}
+        self.image, _ = appimage["paths"](APP, self.env)
+        os.makedirs(os.path.dirname(self.image))
+        pathlib.Path(self.image).write_bytes(b"old")
+        os.chmod(self.image, 0o755)
+        self.catalog = os.path.join(self.tmp.name, "extras.json")
+        json.dump({"apps": [{"id": APP, "name": "App", "version": "1.0.0", "appimage": {
+            "url": "https://x/a", "sha256": "0" * 64,
+            "updates": {"github": "o/r", "asset": "App-v{version}.AppImage"}}}]},
+            open(self.catalog, "w"))
+        self.noproc = os.path.join(self.tmp.name, "proc")
+        os.makedirs(self.noproc)
+
+    def run_update(self, rel, data=NEW, proc=None):
+        return appimage["update_all"](catalog=self.catalog, env=self.env, opener=Opener(data),
+                                      releases=lambda repo: rel, proc=proc or self.noproc)
+
+    def test_swaps_to_the_new_file_and_keeps_the_old_as_fallback(self):
+        out = self.run_update(release())
+        self.assertEqual(pathlib.Path(self.image).read_bytes(), NEW)
+        self.assertEqual(pathlib.Path(self.image + ".previous").read_bytes(), b"old")
+        self.assertEqual(out, [(APP, "updated", "2.0.0")])
+
+    def test_second_run_finds_nothing_to_do(self):
+        self.run_update(release())
+        self.assertEqual(self.run_update(release()), [])
+
+    def test_wrong_checksum_keeps_the_old_file_and_says_so(self):
+        out = self.run_update(release(), data=b"tampered")
+        self.assertEqual(pathlib.Path(self.image).read_bytes(), b"old")
+        self.assertEqual(out[0][:2], (APP, "failed"))
+
+    def test_a_running_app_is_left_alone(self):
+        pid = os.path.join(self.noproc, "42")
+        os.makedirs(pid)
+        pathlib.Path(pid, "cmdline").write_bytes(self.image.encode() + b"\0--x\0")
+        out = self.run_update(release(), proc=self.noproc)
+        self.assertEqual(pathlib.Path(self.image).read_bytes(), b"old")
+        self.assertEqual(out, [(APP, "busy", "2.0.0")])
+
+
+class TestRun(unittest.TestCase):
+    def test_game_waits_and_nothing_runs(self):
+        calls = []
+        r = auto["run_all"](steps=[("x", lambda: calls.append(1) or [])], gaming=lambda: True, metered=lambda: False)
+        self.assertEqual((r["state"], calls), ("waiting-game", []))
+
+    def test_metered_waits(self):
+        r = auto["run_all"](steps=[("x", lambda: [])], gaming=lambda: False, metered=lambda: True)
+        self.assertEqual(r["state"], "waiting-metered")
+
+    def test_failures_are_recorded_not_silent(self):
+        def boom():
+            raise OSError("no network")
+        r = auto["run_all"](steps=[("flatpak", boom), ("appimage", lambda: [("a", "updated", "2")])],
+                            gaming=lambda: False, metered=lambda: False)
+        self.assertEqual(r["state"], "failed")
+        self.assertIn("no network", json.dumps(r))
+        self.assertIn("updated", json.dumps(r))
+
+    def test_status_is_written_atomically_with_the_time(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "s", "autoupdate.json")
+            auto["write_status"]({"state": "ok", "steps": []}, path, now=100)
+            self.assertEqual(json.load(open(path))["time"], 100)
+
+
+class TestCatalog(unittest.TestCase):
+    def test_artcraft_follows_its_github_releases(self):
+        apps = json.load(open(SRC.parent / "data" / "extras.json"))["apps"]
+        art = next(a for a in apps if a["id"] == "ai.storyteller.artcraft-launcher")
+        self.assertEqual(art["updates"]["github"], "storytold/craft-launcher")
+        self.assertIn("{version}", art["updates"]["asset"])
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class TestDebFollowsGithub(unittest.TestCase):
+    extra = runpy.run_path(str(SRC / "raye-store-extra"))
+
+    def app(self):
+        return {"package": "artcraft-launcher", "version": "0.9.0", "url": "https://x/old.deb", "sha256": "1" * 64,
+                "updates": {"github": "o/r", "asset": "a-{version}.deb"}}
+
+    def test_newer_release_with_a_digest_becomes_the_target(self):
+        rel = {"tag_name": "v0.20.9", "assets": [{"name": "a-0.20.9.deb", "browser_download_url": "https://x/n.deb",
+                                                   "digest": "sha256:" + "2" * 64}]}
+        t = self.extra["github_newest"](self.app(), self.app(), releases=lambda repo: rel)
+        self.assertEqual((t["version"], t["url"], t["sha256"]), ("0.20.9", "https://x/n.deb", "2" * 64))
+
+    def test_a_release_without_a_digest_is_not_installed_as_root(self):
+        rel = {"tag_name": "v0.20.9", "assets": [{"name": "a-0.20.9.deb", "browser_download_url": "https://x/n.deb"}]}
+        self.assertEqual(self.extra["github_newest"](self.app(), self.app(), releases=lambda repo: rel)["version"], "0.9.0")
+
+
+class TestDebRevision(unittest.TestCase):
+    extra = runpy.run_path(str(SRC / "raye-store-extra"))
+
+    def check(self, found):
+        class R:
+            returncode, stdout = 0, f"artcraft-launcher\n{found}\n"
+        self.extra["check_deb"]("x.deb", "artcraft-launcher", "0.20.9", run=lambda *a, **k: R)
+
+    def test_a_packaging_revision_after_the_release_number_is_the_same_release(self):
+        self.check("0.20.9-1")
+
+    def test_another_version_is_refused(self):
+        with self.assertRaises(ValueError):
+            self.check("0.20.10-1")

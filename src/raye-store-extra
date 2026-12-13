@@ -124,7 +124,10 @@ def newest(app, updates, compare=None):
 def check_deb(path, package, version, run=subprocess.run):
     result = run(["dpkg-deb", "--showformat=${Package}\n${Version}\n", "--show", path],
                  capture_output=True, text=True, stdin=subprocess.DEVNULL)
-    if result.returncode or result.stdout.splitlines()[:2] != [package, version]:
+    found = result.stdout.splitlines()[:2]
+    # the maker's own packaging revision (0.20.9-1) is still release 0.20.9
+    if result.returncode or len(found) != 2 or found[0] != package \
+            or not (found[1] == version or found[1].startswith(version + "-")):
         raise ValueError(f"the download is not {package} {version}")
 
 
@@ -142,7 +145,24 @@ def install_checked(app, env, *, check=True, watch=None, automatic=False):
         os.unlink(deb)
 
 
-def update_all(catalog=CATALOG):
+def github_newest(app, target, releases=None):
+    """The newest release the catalog's "updates" source offers, when it is newer
+    than target. Needs GitHub's SHA-256 for the file; else None."""
+    follow = app.get("updates")
+    if not isinstance(follow, dict):
+        return target
+    latest = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "raye-store-latest"))
+    try:
+        found = latest["pick"]((releases or latest["fetch_latest"])(str(follow.get("github", ""))),
+                               str(follow.get("asset", "")))
+    except (OSError, ValueError):
+        return target
+    if not found or not found[2] or not latest["newer"](found[0], target["version"]):
+        return target
+    return dict(target, version=found[0], url=found[1], sha256=found[2])
+
+
+def update_all(catalog=CATALOG, releases=None):
     with open(catalog) as f:
         apps = json.load(f).get("apps", [])
     updates = signed_updates()
@@ -153,13 +173,13 @@ def update_all(catalog=CATALOG):
         if not isinstance(package, str) or not PACKAGE.fullmatch(package):
             continue
         current = installed_version(package)
-        target = newest(app, updates)
+        target = github_newest(app, newest(app, updates), releases)
         if (not current or not str(target.get("url", "")).startswith("https://")
                 or not SHA256.fullmatch(str(target.get("sha256", "")))
                 or compare_versions(target["version"], current) <= 0):
             continue
         try:
-            if install_checked(target, env, check=target is not app, automatic=True):
+            if install_checked(target, env, check=target["version"] != app["version"], automatic=True):
                 raise ValueError("apt could not install it")
             say(f"updated {package} {target['version']}")
         except (OSError, ValueError) as e:
