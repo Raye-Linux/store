@@ -67,7 +67,9 @@ struct Program {
 // every program of every space (or of one), by name
 QList<Program> listPrograms(const QString &root, const EntryPaths &paths, const QString &onlySpace = {});
 
+QString silentCommand(const Space &space, const UninstallEntry &entry);
 enum class Uninstall {
+    ManualOnly,
     Removed,          // the program is gone, its entries too
     SpaceRemoved,     // and it was the last one: the space is deleted
     NotFound,

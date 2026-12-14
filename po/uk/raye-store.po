@@ -1729,3 +1729,6 @@ msgstr "Raye не вдалося прочитати цей файл. Спроб�
 msgid "Removing %1 would remove %2, which is needed by Raye Linux."
 msgstr "Видалення %1 також видалить %2, потрібний для Raye Linux."
 
+
+msgid "Some apps could not be checked for updates."
+msgstr "Не вдалося перевірити оновлення для деяких програм."

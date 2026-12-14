@@ -74,8 +74,41 @@ def debs():
     return [(l.split()[1], "updated", l.split()[-1]) for l in r.stdout.splitlines() if l.startswith("updated ")]
 
 
+def windows():
+    helper = runpy.run_path(os.path.join(HERE, "raye-store-windows"))
+    for space, old, new in helper["updates"]():
+        try:
+            yield space, helper["update"](space, automatic=True), new
+        except (ValueError, OSError, subprocess.SubprocessError):
+            yield space, "failed", new
+
+
+def available():
+    items = []
+    errors = []
+    for source, helper in (("appimage", "appimage"), ("raye", "extra"), ("windows", "windows")):
+        try:
+            mod = runpy.run_path(os.path.join(HERE, "raye-store-" + helper))
+            if source == "windows":
+                rows = list(mod["updates"]())
+            elif source == "raye":
+                rows = []
+                mod["update_all"](preview=rows)
+            else:
+                rows = mod["update_all"](preview=True)
+            for key, old, new in rows:
+                if old == "failed":
+                    errors.append(source)
+                    continue
+                ref = key if source == "raye" else source + ":" + key
+                items.append(dict(source=source, ref=ref, old=old, new=new))
+        except (LookupError, OSError, ValueError, subprocess.SubprocessError):
+            errors.append(source)
+    return dict(items=items, errors=errors)
+
+
 STEPS = [("flatpak-system", flatpak("--system")), ("flatpak-user", flatpak("--user")),
-         ("appimage", appimages), ("deb", debs)]
+         ("appimage", appimages), ("deb", debs), ("windows", windows)]
 
 
 def run_all(steps=None, gaming=is_gaming, metered=is_metered):
@@ -104,6 +137,11 @@ def write_status(result, path, now=None):
 
 
 def main():
+    if sys.argv[1:] == ["--list"]:
+        print(json.dumps(available()))
+        return 0
+    if len(sys.argv) != 1:
+        return 2
     result = run_all()
     write_status(result, status_path())
     for s in result["steps"]:

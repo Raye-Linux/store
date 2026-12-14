@@ -162,7 +162,7 @@ def github_newest(app, target, releases=None):
     return dict(target, version=found[0], url=found[1], sha256=found[2])
 
 
-def update_all(catalog=CATALOG, releases=None):
+def update_all(catalog=CATALOG, releases=None, preview=None, only=None):
     with open(catalog) as f:
         apps = json.load(f).get("apps", [])
     updates = signed_updates()
@@ -172,11 +172,18 @@ def update_all(catalog=CATALOG, releases=None):
         package = app.get("package") if isinstance(app, dict) else None
         if not isinstance(package, str) or not PACKAGE.fullmatch(package):
             continue
+        if only is not None and only != package:
+            continue
         current = installed_version(package)
+        if not current:
+            continue
         target = github_newest(app, newest(app, updates), releases)
         if (not current or not str(target.get("url", "")).startswith("https://")
                 or not SHA256.fullmatch(str(target.get("sha256", "")))
                 or compare_versions(target["version"], current) <= 0):
+            continue
+        if preview is not None:
+            preview.append((package, current, target["version"]))
             continue
         try:
             if install_checked(target, env, check=target["version"] != app["version"], automatic=True):
@@ -978,6 +985,10 @@ def main(argv):
             print("usage: pkexec raye-store-extra repair|clean", file=sys.stderr)
             return 2
         return repair() if argv[1] == "repair" else clean_downloads()
+    if len(argv) == 3 and argv[1] == "update" and PACKAGE.fullmatch(argv[2]):
+        if os.geteuid() != 0 or "PKEXEC_UID" not in os.environ:
+            return 2
+        return update_all(only=argv[2])
     if len(argv) >= 2 and argv[1] == "update-all":
         if len(argv) != 2 or os.geteuid() != 0:
             print("usage: pkexec raye-store-extra update-all", file=sys.stderr)

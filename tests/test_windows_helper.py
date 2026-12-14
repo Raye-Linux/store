@@ -178,11 +178,22 @@ class TestWindowsHelper(unittest.TestCase):
             rc = rsw.install("winrar", program(), run=run, popen=run.popen, opener=FakeOpener(PAYLOAD))
         self.assertEqual(rc, 1)
 
+    def test_remove_leaves_plugins_and_drivers(self):
+        run = Runner()
+        def shared(argv, **kw):
+            if argv[1] == "list":
+                rows = [{"key": n, "name": n} for n in ("FL Studio ASIO", "FL Studio 2026", "Supermassive")]
+                return subprocess.CompletedProcess(argv, 0, json.dumps(rows), "")
+            return run(argv, **kw)
+        with Quiet():
+            self.assertEqual(rsw.remove("fl-studio", run=shared, catalog=HELPER.parents[1] / "data/windows-programs.json"), 0)
+        self.assertEqual(run.uninstalled, ["FL Studio 2026"])
+
     def test_remove_uninstalls_what_the_space_holds(self):
         run = Runner()
         run.ran = True
         with Quiet():
-            self.assertEqual(rsw.remove("winrar", run=run), 0)
+            self.assertEqual(rsw.remove("winrar", run=run, catalog=HELPER.parents[1] / "data/windows-programs.json"), 0)
         self.assertEqual(run.uninstalled, ["WinRAR archiver"])
 
     def test_catalog_entries(self):

@@ -2161,3 +2161,6 @@ msgstr "Ce fichier ne peut pas être ouvert depuis cet endroit. Déplacez-le dan
 #: src/debfile.cpp
 msgid "Raye couldn't read this file. Try opening it again."
 msgstr "Raye n'a pas pu lire ce fichier. Essayez de l'ouvrir de nouveau."
+
+msgid "Some apps could not be checked for updates."
+msgstr "Impossible de rechercher les mises à jour de certaines applications."

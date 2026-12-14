@@ -57,6 +57,7 @@ struct UpdateInfo {
     QString newVersion;
     QString notes;           // AppStream markup of the new release
     qint64 downloadSize = 0;
+    QString source = QStringLiteral("flatpak");
 };
 
 struct JobResult;
@@ -199,6 +200,7 @@ public:
     // the app is open right now, so removing it should ask first
     Q_INVOKABLE bool isRunning(const QVariantMap &app) const;
     Q_INVOKABLE int closeAndUninstall(const QVariantMap &app);
+    Q_INVOKABLE bool hasUpdate(const QString &source, const QString &ref) const;
     Q_INVOKABLE int update(const QVariantMap &app);
     Q_INVOKABLE int queue(const QString &action, const QVariantMap &app);
     // the first Store's calls, kept for its pages
@@ -291,6 +293,7 @@ private:
     void onProgress(JobBackend *backend, const JobProgress &progress);
     void onCancellable(JobBackend *backend, bool cancellable);
     void onFinished(JobBackend *backend, const JobResult &result);
+    void finishChecks(const QList<UpdateInfo> &apps, const QStringList &runtimes, const QString &error, bool partial = false);
     void onUpdatesChecked(const QList<UpdateInfo> &apps, const QStringList &runtimes, const QString &error);
     void changed();
     void syncQueued();

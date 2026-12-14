@@ -1716,3 +1716,6 @@ msgstr "Raye konnte diese Datei nicht lesen. Versuchen Sie, sie noch einmal zu �
 msgid "Removing %1 would remove %2, which is needed by Raye Linux."
 msgstr "Das Entfernen von %1 würde auch %2 entfernen, das Raye Linux braucht."
 
+
+msgid "Some apps could not be checked for updates."
+msgstr "Für einige Apps konnten keine Updates gesucht werden."

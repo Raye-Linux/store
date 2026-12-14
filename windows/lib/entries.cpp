@@ -650,6 +650,27 @@ QList<Program> listPrograms(const QString &root, const EntryPaths &paths, const 
     return out;
 }
 
+QString silentCommand(const Space &space, const UninstallEntry &e)
+{
+    const QString command = uninstallCommand(e);
+    if (!e.quietUninstallString.isEmpty() || command.isEmpty())
+        return command;
+    if (e.windowsInstaller && command.startsWith(QStringLiteral("MsiExec.exe /X")) && command.endsWith(QStringLiteral(" /qn")))
+        return command + QStringLiteral(" /norestart");
+    const QString program = commandProgram(command);
+    const QString base = QString(program).replace(QLatin1Char('\\'), QLatin1Char('/')).section(QLatin1Char('/'), -1).toLower();
+    static const QRegularExpression inno(QStringLiteral("^unins[0-9]{3}[.]exe$"));
+    if (inno.match(base).hasMatch())
+        return command + QStringLiteral(" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART");
+    if (base == QLatin1String("uninstall.exe") && e.name.startsWith(QStringLiteral("WinRAR")))
+        return command + QStringLiteral(" /S");
+    QFile file(toUnixPath(space, program));
+    if (!file.fileName().isEmpty() && QFileInfo(file).isFile() && file.open(QIODevice::ReadOnly)
+        && file.read(2 * 1024 * 1024).contains("NullsoftInst"))
+        return command + QStringLiteral(" /S");
+    return {};
+}
+
 Uninstall uninstallProgram(const QString &root, const QString &slug, const QString &key,
                            const EntryPaths &paths, QString *name)
 {
@@ -692,9 +713,11 @@ Uninstall uninstallProgram(const QString &root, const QString &slug, const QStri
         *name = e.name;
     if (e.noRemove)
         return Uninstall::NotRemovable;
-    const QString command = uninstallCommand(e);
-    if (command.isEmpty())
+    if (uninstallCommand(e).isEmpty())
         return Uninstall::NoCommand;
+    const QString command = silentCommand(space, e);
+    if (command.isEmpty())
+        return Uninstall::ManualOnly;
 
     QStringList args = {QStringLiteral("--space"), slug, QStringLiteral("--uninstall"), command,
                         QStringLiteral("--name"), e.name};

@@ -1,3 +1,11 @@
+raye-store (2.0.3) resolute; urgency=medium
+
+  * Show updates on app pages and in the Library for managed apps.
+  * Check Windows releases and defer updates while a space is busy.
+  * Use quiet uninstallers and preserve unrelated programs in a space.
+
+ -- Raye Linux <noreply@users.noreply.github.com>  Mon, 14 Dec 2026 22:00:00 +0000
+
 raye-store (2.0.2) resolute; urgency=medium
 
   * Apps from the Store now update by themselves: Flatpak apps (system and

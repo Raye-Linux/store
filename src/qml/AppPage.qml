@@ -623,6 +623,15 @@ Flickable {
                 Button {
                     Layout.fillWidth: true
                     implicitHeight: 40
+                    visible: page.installed && !page.systemCopy && page.target && installer.updateCount > 0
+                             && installer.hasUpdate(page.target.source, page.target.ref)
+                    accent: true
+                    text: i18nc("@action:button", "Update")
+                    onClicked: installer.update(page.target)
+                }
+                Button {
+                    Layout.fillWidth: true
+                    implicitHeight: 40
                     visible: page.installed
                     accent: true
                     text: i18n("Open")

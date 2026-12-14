@@ -86,6 +86,11 @@ class TestAppImageUpdate(unittest.TestCase):
         return appimage["update_all"](catalog=self.catalog, env=self.env, opener=Opener(data),
                                       releases=lambda repo: rel, proc=proc or self.noproc)
 
+    def test_preview_never_downloads(self):
+        result = appimage["update_all"](catalog=self.catalog, env=self.env, releases=lambda repo: release(), preview=True)
+        self.assertEqual(result, [(APP, "1.0.0", "2.0.0")])
+        self.assertEqual(pathlib.Path(self.image).read_bytes(), b"old")
+
     def test_swaps_to_the_new_file_and_keeps_the_old_as_fallback(self):
         out = self.run_update(release())
         self.assertEqual(pathlib.Path(self.image).read_bytes(), NEW)
@@ -180,3 +185,48 @@ class TestDebRevision(unittest.TestCase):
     def test_another_version_is_refused(self):
         with self.assertRaises(ValueError):
             self.check("0.20.10-1")
+
+class WindowsUpdates(unittest.TestCase):
+    def test_only_the_product_not_its_driver_or_plugins(self):
+        win = runpy.run_path(str(SRC / "raye-store-windows"))
+        p = win["entry_for"]("fl-studio", SRC.parent / "data/windows-programs.json")
+        driver = dict(name="FL Studio ASIO", version="1.3")
+        app = dict(name="FL Studio 2026", version="25.0")
+        self.assertEqual(win["product"](p, [driver, app]), app)
+        self.assertIsNone(win["product"](p, [driver]))
+        self.assertTrue(win["outdated"](p, app))
+        for version in ("26.1.7.5654", "27.0", "", None):
+            self.assertFalse(win["outdated"](p, dict(app, version=version)))
+        self.assertIn("windows", dict(auto["STEPS"]))
+
+    def test_app_page_offers_pending_update(self):
+        page = (SRC / "qml/AppPage.qml").read_text()
+        self.assertIn("installer.hasUpdate", page)
+        self.assertIn("installer.update(page.target)", page)
+
+    def test_running_program_and_non_silent_setup_wait(self):
+        from unittest.mock import patch
+        win = runpy.run_path(str(SRC / "raye-store-windows"))
+        update = win["update"]
+        with patch.dict(update.__globals__, entry_for=lambda s: {"installer": {"silent": ["/S"]}},
+                        active=lambda s: True):
+            self.assertEqual(update("fl-studio", automatic=True), "busy")
+        with patch.dict(update.__globals__, entry_for=lambda s: {"installer": {}}, active=lambda s: False):
+            self.assertEqual(update("manual", automatic=True), "manual")
+
+    def test_deb_preview_and_selected_update(self):
+        from unittest.mock import patch
+        helper = runpy.run_path(str(SRC / "raye-store-extra"))["update_all"]
+        seen = []
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp, "catalog")
+            path.write_text(json.dumps({"apps": [dict(package=name, version="2.0", sha256="a"*64,
+                                                     url="https://example.org/a") for name in ("app-one", "app-two")]}))
+            with patch.dict(helper.__globals__, signed_updates=lambda: {}, installed_version=lambda p: "1.0",
+                            install_checked=lambda app, *a, **kw: seen.append(app["package"])):
+                preview = []
+                helper(path, preview=preview)
+                self.assertEqual(preview, [("app-one", "1.0", "2.0"), ("app-two", "1.0", "2.0")])
+                self.assertEqual(seen, [])
+                helper(path, only="app-two")
+                self.assertEqual(seen, ["app-two"])

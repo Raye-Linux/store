@@ -305,7 +305,7 @@ def swap_in(tmp, image):
     os.replace(tmp, image)
 
 
-def update_all(catalog=CATALOG, env=os.environ, opener=None, releases=None, proc="/proc", report=say):
+def update_all(catalog=CATALOG, env=os.environ, opener=None, releases=None, proc="/proc", report=say, preview=False, only=None):
     """Brings each installed Store AppImage to its newest GitHub release.
     [(id, "updated"|"busy"|"failed", version or reason)]; nothing when up to date."""
     latest = runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "raye-store-latest"))
@@ -320,6 +320,8 @@ def update_all(catalog=CATALOG, env=os.environ, opener=None, releases=None, proc
             entry = entry_for("appimage:" + app_key(str(app.get("id", ""))), catalog)
         except LookupError:
             continue
+        if only is not None and only != "appimage:" + entry["key"]:
+            continue
         follow = entry["updates"]
         image, _ = paths(entry["key"], env)
         if not isinstance(follow, dict) or not os.path.isfile(image):
@@ -331,6 +333,9 @@ def update_all(catalog=CATALOG, env=os.environ, opener=None, releases=None, proc
         try:
             found = latest["pick"](releases(str(follow.get("github", ""))), str(follow.get("asset", "")))
             if not found or not latest["newer"](found[0], current):
+                continue
+            if preview:
+                out.append((entry["key"], current, found[0]))
                 continue
             if is_running(image, proc):
                 out.append((entry["key"], "busy", found[0]))
@@ -354,6 +359,9 @@ def update_all(catalog=CATALOG, env=os.environ, opener=None, releases=None, proc
 
 
 def main(argv):
+    if len(argv) == 3 and argv[1] == "update" and os.geteuid() != 0:
+        result = update_all(only=argv[2])
+        return 0 if result and result[0][1] == "updated" else 1
     if len(argv) == 2 and argv[1] == "update-all":
         if os.geteuid() == 0:
             print("raye-store-appimage: runs as the person, never as root", file=sys.stderr)

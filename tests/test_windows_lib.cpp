@@ -776,6 +776,18 @@ private Q_SLOTS:
         QCOMPARE(programs.first().entry.name, QStringLiteral("Chatty")); // by name
     }
 
+    void silentUninstall()
+    {
+        UninstallEntry e;
+        e.uninstallString = QStringLiteral("C:/Tools/uninstall.exe");
+        const Space space{QStringLiteral("solo"), m_root + QStringLiteral("/solo")};
+        QVERIFY(silentCommand(space, e).isEmpty());
+        put(space.path + QStringLiteral("/drive_c/Tools/uninstall.exe"), "MZ...NullsoftInst");
+        QCOMPARE(silentCommand(space, e), e.uninstallString + QStringLiteral(" /S"));
+        e.quietUninstallString = QStringLiteral("C:/Tools/uninstall.exe --quiet");
+        QCOMPARE(silentCommand(space, e), e.quietUninstallString);
+    }
+
     void uninstallKeepsWhatTheUninstallerKept()
     {
         const QString log = m_tmp.path() + QStringLiteral("/runner.log");
@@ -791,7 +803,7 @@ private Q_SLOTS:
         QVERIFY(f.open(QIODevice::ReadOnly));
         const QStringList args = QString::fromUtf8(f.readAll()).split(QLatin1Char('\n'), Qt::SkipEmptyParts);
         QCOMPARE(args.mid(0, 6), (QStringList{QStringLiteral("--space"), QStringLiteral("solo"), QStringLiteral("--uninstall"),
-                                              QStringLiteral("\"C:\\Program Files\\Raye Test\\unins000.exe\""),
+                                              QStringLiteral("\"C:\\Program Files\\Raye Test\\unins000.exe\" /VERYSILENT /SUPPRESSMSGBOXES /NORESTART"),
                                               QStringLiteral("--name"), QStringLiteral("Raye Test Tool")}));
         QCOMPARE(args.value(6), QStringLiteral("--icon"));
         QVERIFY(QFileInfo::exists(m_root + QStringLiteral("/solo/system.reg")));

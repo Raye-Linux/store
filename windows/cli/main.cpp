@@ -181,6 +181,7 @@ int uninstall(const QString &root, const EntryPaths &paths, const QString &slug,
     QString name;
     const Uninstall r = uninstallProgram(root, slug, key, paths, &name);
     struct { Uninstall r; const char *word; int code; const char *message; } const table[] = {
+        {Uninstall::ManualOnly, "manual-only", CannotRemove, "%1 requires manual confirmation to uninstall"},
         {Uninstall::Removed, "removed", Ok, "%1 was uninstalled"},
         {Uninstall::SpaceRemoved, "removed", Ok, "%1 was uninstalled"},
         {Uninstall::NotFound, "not-found", NotFound, "no such program"},

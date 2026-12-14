@@ -50,9 +50,9 @@ PageScroll {
             onClicked: installer.getUpdates()
         }
         Button {
-            accent: installer.flatpakUpdates > 0
+            accent: installer.updateCount > 0
             text: installer.busy && installer.working === "*" ? i18n("Updating…") : i18n("Update all")
-            enabled: !installer.busy && installer.flatpakUpdates > 0
+            enabled: !installer.busy && installer.updateCount > 0
             onClicked: installer.updateAll()
         }
     }
@@ -165,6 +165,13 @@ PageScroll {
                 subtitle: [model.kind === "game" ? i18nc("@info kind of app", "Game") : i18nc("@info kind of app", "App"),
                            model.systemCopy !== "" ? i18nc("@info where the app comes from", "System") : Format.source(model)].join("  ·  ")
                 onClicked: lib.open(lib.asApp(model))
+                Button {
+                    visible: installedRow.model.systemCopy === "" && installer.updateCount > 0
+                             && installer.hasUpdate(installedRow.model.source, installedRow.model.ref)
+                    text: i18nc("@action:button", "Update")
+                    enabled: !installer.busy
+                    onClicked: installer.update(lib.asApp(installedRow.model))
+                }
                 Button {
                     text: i18n("Open")
                     onClicked: installer.open(lib.asApp(installedRow.model))
