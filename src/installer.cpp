@@ -13,6 +13,7 @@
 
 #include "installer.h"
 #include "stdioguard.h"
+#include "uninstallcommand.h"
 #include "windowsprograms.h"
 
 #include "applink.h"
@@ -33,6 +34,7 @@
 #include <QPointer>
 #include <QProcess>
 #include <QRegularExpression>
+#include <QSettings>
 #include <QStandardPaths>
 #include <QFutureWatcher>
 #include <QThread>
@@ -671,6 +673,22 @@ int Installer::get(const QVariantMap &app)
 int Installer::uninstall(const QVariantMap &app)
 {
     return queue(QStringLiteral("remove"), app);
+}
+
+QVariantMap Installer::installedLauncher(const QString &launcherId) const
+{
+    const UninstallTarget target = resolveUninstallTarget(launcherId);
+    if (target.source.isEmpty())
+        return {};
+    QString name = target.appId;
+    const QString file = QStandardPaths::locate(QStandardPaths::ApplicationsLocation, target.appId + QStringLiteral(".desktop"));
+    if (!file.isEmpty()) {
+        QSettings entry(file, QSettings::IniFormat);
+        entry.beginGroup(QStringLiteral("Desktop Entry"));
+        name = entry.value(QStringLiteral("Name"), name).toString();
+    }
+    return {{QStringLiteral("source"), target.source}, {QStringLiteral("ref"), target.ref},
+            {QStringLiteral("appId"), target.appId}, {QStringLiteral("name"), name}};
 }
 
 bool Installer::isRunning(const QVariantMap &app) const

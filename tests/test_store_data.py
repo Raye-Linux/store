@@ -160,6 +160,11 @@ class TestExtras(unittest.TestCase):
 
 
 class TestAlternatives(unittest.TestCase):
+    def test_no_wallpaper_app_that_covers_the_desktop(self):
+        # Hidamari opens a normal window over the whole desktop on KDE Wayland
+        every = [app for alt in alternatives() for app in alt["apps"]]
+        self.assertNotIn("io.github.jeffshee.Hidamari", every)
+
     def test_enough(self):
         self.assertGreaterEqual(len(alternatives()), 50)
 

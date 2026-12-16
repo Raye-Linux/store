@@ -97,8 +97,15 @@ Kirigami.ApplicationWindow {
             // the fresh list is in and it is not there: say so once (the
             // one kept from last time may just be older)
             if (catalog.rowCount() > 0 && catalog.settled) {
+                const id = pendingApp
                 pendingApp = ""
-                notice = i18n("This app isn't available right now.")
+                // installed some other way (the Start menu's Uninstall): the
+                // package or Flatpak that owns the launcher can still be removed
+                const local = installer.installedLauncher(id)
+                if (local.ref !== undefined)
+                    confirmLocal.ask(local)
+                else
+                    notice = i18n("This app isn't available right now.")
             }
             return
         }
@@ -184,6 +191,7 @@ Kirigami.ApplicationWindow {
     Shortcut { sequences: ["F1", "Ctrl+/"]; onActivated: shortcutsDialog.open() }
     Shortcut { sequences: ["Ctrl+W", "Ctrl+Q"]; onActivated: window.close() }
     ShortcutsDialog { id: shortcutsDialog }
+    UninstallDialog { id: confirmLocal }
     // the mouse's back and forward buttons, anywhere in the window
     MouseArea {
         anchors.fill: parent

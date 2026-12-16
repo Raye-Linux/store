@@ -1106,6 +1106,23 @@ private Q_SLOTS:
         QCOMPARE(catalog.systemCopy(firefox.ref), QString());
     }
 
+    // the Start menu's Uninstall asks for the launcher's name, not the catalog id
+    void findsAnAppByItsLauncher()
+    {
+        App vlc = listed(QStringLiteral("org.videolan.VLC"), QStringLiteral("VLC"));
+        vlc.desktopId = QStringLiteral("vlc.desktop");
+        App firefox = listed(QStringLiteral("org.mozilla.firefox"), QStringLiteral("Firefox"));
+        firefox.ref = QStringLiteral("app/org.mozilla.firefox/x86_64/stable");
+        firefox.desktopId = QStringLiteral("org.mozilla.firefox.desktop");
+        Catalog catalog;
+        catalog.setApps({vlc, firefox});
+        catalog.setSystemLaunchers({{QStringLiteral("firefox"), QStringLiteral("Firefox")}});
+        QCOMPARE(catalog.find(QStringLiteral("vlc")).value(QStringLiteral("appId")).toString(), QStringLiteral("org.videolan.VLC"));
+        QCOMPARE(catalog.find(QStringLiteral("VLC")).value(QStringLiteral("appId")).toString(), QStringLiteral("org.videolan.VLC"));
+        QCOMPARE(catalog.find(QStringLiteral("firefox")).value(QStringLiteral("appId")).toString(), QStringLiteral("org.mozilla.firefox"));
+        QVERIFY(catalog.find(QStringLiteral("nothing-like-it")).isEmpty());
+    }
+
     void readsSystemLaunchers()
     {
         QTemporaryDir first, second;
