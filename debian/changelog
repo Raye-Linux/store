@@ -1,4 +1,4 @@
-raye-store (2.1.0) resolute; urgency=medium
+raye-store (2.0.3) resolute; urgency=medium
 
   * Uninstall from the Start menu's search now works for apps such as VLC,
     Spotify and Firefox: the Store finds the app by its launcher, or asks to

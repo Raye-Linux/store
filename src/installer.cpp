@@ -34,7 +34,6 @@
 #include <QPointer>
 #include <QProcess>
 #include <QRegularExpression>
-#include <QSettings>
 #include <QStandardPaths>
 #include <QFutureWatcher>
 #include <QThread>
@@ -683,9 +682,16 @@ QVariantMap Installer::installedLauncher(const QString &launcherId) const
     QString name = target.appId;
     const QString file = QStandardPaths::locate(QStandardPaths::ApplicationsLocation, target.appId + QStringLiteral(".desktop"));
     if (!file.isEmpty()) {
-        QSettings entry(file, QSettings::IniFormat);
-        entry.beginGroup(QStringLiteral("Desktop Entry"));
-        name = entry.value(QStringLiteral("Name"), name).toString();
+        QFile entry(file);
+        if (entry.open(QIODevice::ReadOnly)) {
+            // the plain "Name=" of the launcher, before any translated one
+            for (const QByteArray &line : entry.readAll().split('\n')) {
+                if (line.startsWith("Name=")) {
+                    name = QString::fromUtf8(line.mid(5)).trimmed();
+                    break;
+                }
+            }
+        }
     }
     return {{QStringLiteral("source"), target.source}, {QStringLiteral("ref"), target.ref},
             {QStringLiteral("appId"), target.appId}, {QStringLiteral("name"), name}};
