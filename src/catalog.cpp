@@ -1872,6 +1872,15 @@ QVariantMap Catalog::find(const QString &appId) const
         if (appKey(m_apps.at(row).id).compare(key, Qt::CaseInsensitive) == 0)
             found = row;
     }
+    // the Start menu names an app by its launcher ("vlc", "firefox"):
+    // the app that owns that launcher, or that the system's copy stands for
+    for (int row = 0; row < m_apps.size() && found < 0 && !key.isEmpty(); ++row) {
+        const App &app = m_apps.at(row);
+        const QString launcher = m_systemCopies.value(app.ref);
+        if ((!app.desktopId.isEmpty() && appKey(app.desktopId).compare(key, Qt::CaseInsensitive) == 0)
+            || (!launcher.isEmpty() && appKey(launcher).compare(key, Qt::CaseInsensitive) == 0))
+            found = row;
+    }
     if (found < 0)
         return {};
     QVariantMap m;

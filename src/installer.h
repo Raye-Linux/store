@@ -197,6 +197,10 @@ public:
     // returns the job id, 0 when it was refused
     Q_INVOKABLE int get(const QVariantMap &app);
     Q_INVOKABLE int uninstall(const QVariantMap &app);
+    // An app on this PC that the catalog does not list, as the Start menu
+    // names it ("spotify"): what the uninstall question and job need, or
+    // nothing when no package or Flatpak owns that launcher.
+    Q_INVOKABLE QVariantMap installedLauncher(const QString &launcherId) const;
     // the app is open right now, so removing it should ask first
     Q_INVOKABLE bool isRunning(const QVariantMap &app) const;
     Q_INVOKABLE int closeAndUninstall(const QVariantMap &app);

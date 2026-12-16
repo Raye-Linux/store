@@ -1,3 +1,14 @@
+raye-store (2.0.4) resolute; urgency=medium
+
+  * Uninstall from the Start menu's search now works for apps such as VLC,
+    Spotify and Firefox: the Store finds the app by its launcher, or asks to
+    remove the package or Flatpak that owns it, instead of saying "This app
+    isn't available".
+  * Hidamari is no longer suggested in place of Wallpaper Engine: on KDE it
+    covers the whole desktop.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Wed, 16 Dec 2026 13:00:00 +0000
+
 raye-store (2.0.3) resolute; urgency=medium
 
   * Show updates on app pages and in the Library for managed apps.

@@ -40,7 +40,6 @@
         {"windows": "ShareX", "words": ["Lightshot", "Greenshot"], "apps": ["org.flameshot.Flameshot"]},
         {"windows": "NVIDIA ShadowPlay", "words": ["ShadowPlay", "NVIDIA app", "GeForce Experience", "Xbox Game Bar"], "apps": ["com.dec05eba.gpu_screen_recorder", "com.obsproject.Studio"]},
         {"windows": "Everything Search", "words": ["Everything", "voidtools"], "apps": ["io.github.cboxdoerfer.FSearch"]},
-        {"windows": "Wallpaper Engine", "apps": ["io.github.jeffshee.Hidamari"]},
         {"windows": "WhatsApp", "apps": ["com.rtosta.zapzap"]},
         {"windows": "Messenger", "words": ["Facebook Messenger"], "apps": ["com.sindresorhus.Caprine"]},
         {"windows": "Visual Studio", "apps": ["com.visualstudio.code", "com.jetbrains.Rider"]},
