@@ -151,5 +151,67 @@ class TestSteamPlay(unittest.TestCase):
         self.assertEqual(rsg.main(["explode", STEAM], env), 2)
 
 
+class TestSteamDrives(unittest.TestCase):
+    """The Flatpak Steam sees the home folder only: other drives are granted."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.home = pathlib.Path(self.tmp.name)
+        self.override = self.home / ".local/share/flatpak/overrides" / STEAM
+        self.state = self.home / "state" / "games-setup"
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def drives(self):
+        return rsg.steam_drives(self.home, self.state)
+
+    def test_new_install_can_see_the_drives(self):
+        self.assertEqual(self.drives(), "done")
+        self.assertEqual(self.override.read_text(), "[Context]\nfilesystems=/media;/run/media;/mnt;\n")
+        self.assertIn(STEAM, pathlib.Path(str(self.state) + "-drives").read_text().split())
+
+    def test_keeps_what_the_person_granted(self):
+        self.override.parent.mkdir(parents=True)
+        self.override.write_text("[Context]\nshared=network;\nfilesystems=/data;/mnt;\n[Environment]\nA=b\n")
+        self.assertEqual(self.drives(), "done")
+        self.assertEqual(self.override.read_text(),
+                         "[Context]\nshared=network;\nfilesystems=/data;/mnt;/media;/run/media;\n[Environment]\nA=b\n")
+
+    def test_a_denied_folder_stays_denied(self):
+        self.override.parent.mkdir(parents=True)
+        text = "[Context]\nfilesystems=!/media;\n"
+        self.override.write_text(text)
+        self.assertEqual(self.drives(), "done")
+        self.assertEqual(self.override.read_text(), "[Context]\nfilesystems=!/media;/run/media;/mnt;\n")
+
+    def test_once_only(self):
+        self.assertEqual(self.drives(), "done")
+        # the person took it away again; a second run leaves that
+        self.override.write_text("[Context]\n")
+        self.assertEqual(self.drives(), "kept")
+        self.assertEqual(self.override.read_text(), "[Context]\n")
+
+    def test_setup_grants_it_with_the_first_start(self):
+        self.assertEqual(rsg.setup(STEAM, home=self.home, state=self.state), "done")
+        self.assertTrue(self.override.is_file())
+
+    def test_the_command_only_acts_on_an_installed_flatpak(self):
+        env = {"HOME": str(self.home), "XDG_STATE_HOME": str(self.home / "st")}
+        self.assertEqual(rsg.main(["drives"], env), 0)
+        self.assertFalse(self.override.exists())
+        (self.home / ".var/app" / STEAM).mkdir(parents=True)
+        self.assertEqual(rsg.main(["drives"], env), 0)
+        self.assertTrue(self.override.is_file())
+
+    def test_a_link_is_not_followed(self):
+        target = self.home / "elsewhere"
+        target.write_text("x")
+        self.override.parent.mkdir(parents=True)
+        os.symlink(target, self.override)
+        self.assertEqual(self.drives(), "kept")
+        self.assertEqual(target.read_text(), "x")
+
+
 if __name__ == "__main__":
     unittest.main()

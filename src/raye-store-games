@@ -3,9 +3,15 @@
 """Sets up a game launcher the Store has just installed.
 
     raye-store-games setup <flathub id>
+    raye-store-games drives     at sign-in: the same drive access, for a Steam installed before
 
 Runs as the person, once per app: what is set here is a starting point,
 and a second install never undoes what they changed since.
+
+Steam (Flatpak): the folders where drives are mounted (/media, /run/media,
+/mnt) are opened to it, so a game library can live on another disk; folders
+the person already granted or took away stay as they are, and it is done
+once per person.
 
 Steam: Steam Play (Proton) for every game, the box "Enable Steam Play
 for all other titles" ticked, written in Steam's own config.vdf before
@@ -131,6 +137,41 @@ def note_done(state, app_id):
         f.write(app_id + "\n")
 
 
+DRIVE_FOLDERS = ["/media", "/run/media", "/mnt"]
+
+
+def steam_drives(home, state):
+    """"done", or "kept" (nothing changed): the Flatpak's per-person override
+    gets the drive folders it lacks, once."""
+    marker = str(state) + "-drives"
+    if STEAM in done_before(marker):
+        return "kept"
+    path = os.path.join(str(home), ".local", "share", "flatpak", "overrides", STEAM)
+    lines = []
+    if os.path.lexists(path):
+        if os.path.islink(path) or not os.path.isfile(path):
+            return "kept"
+        with open(path, encoding="utf-8", errors="strict") as f:
+            lines = f.read().splitlines()
+    context = next((i for i, line in enumerate(lines) if line.strip() == "[Context]"), None)
+    if context is None:
+        lines = ["[Context]"] + lines
+        context = 0
+    end = next((i for i in range(context + 1, len(lines)) if lines[i].startswith("[")), len(lines))
+    entry = next((i for i in range(context + 1, end) if lines[i].startswith("filesystems=")), None)
+    have = [x for x in lines[entry].split("=", 1)[1].split(";") if x] if entry is not None else []
+    named = {x.lstrip("!").split(":")[0].rstrip("/") for x in have}
+    have += [folder for folder in DRIVE_FOLDERS if folder not in named]
+    line = "filesystems=" + ";".join(have) + ";"
+    if entry is None:
+        lines.insert(end, line)
+    else:
+        lines[entry] = line
+    write_atomic(path, "\n".join(lines) + "\n")
+    note_done(marker, STEAM)
+    return "done"
+
+
 def steam_play_for_all(path):
     """"done", "chosen" when the file already names a tool for all games,
     or "unsafe" when it cannot be read or written safely."""
@@ -159,6 +200,10 @@ def setup(app_id, home, state):
     """"done", "kept" (nothing changed) or "unknown" (not a launcher of ours)."""
     if app_id != STEAM:
         return "unknown"
+    try:
+        steam_drives(home, state)
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"raye-store-games: {e}", file=sys.stderr)
     if app_id in done_before(state):
         return "kept"
     try:
@@ -173,6 +218,15 @@ def setup(app_id, home, state):
 
 
 def main(argv, env=os.environ):
+    if argv == ["drives"]:
+        home = env.get("HOME") or os.path.expanduser("~")
+        state_home = env.get("XDG_STATE_HOME") or os.path.join(home, ".local", "state")
+        if os.path.isdir(os.path.join(home, ".var", "app", STEAM)):
+            try:
+                steam_drives(home, os.path.join(state_home, "raye-store", "games-setup"))
+            except (OSError, UnicodeDecodeError) as e:
+                print(f"raye-store-games: {e}", file=sys.stderr)
+        return 0
     if len(argv) != 2 or argv[0] != "setup":
         print(__doc__.strip().splitlines()[2].strip(), file=sys.stderr)
         return 2

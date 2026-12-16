@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Raye Store: drives for Steam
+Name[fr]=Raye Store : disques pour Steam
+Comment=Lets the Flatpak Steam see the drives mounted under /media, /run/media and /mnt, once
+Exec=/usr/libexec/raye-store-games drives
+Icon=org.raye.store
+NoDisplay=true
+X-KDE-autostart-phase=2
