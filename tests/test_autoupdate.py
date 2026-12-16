@@ -195,8 +195,13 @@ class WindowsUpdates(unittest.TestCase):
         self.assertEqual(win["product"](p, [driver, app]), app)
         self.assertIsNone(win["product"](p, [driver]))
         self.assertTrue(win["outdated"](p, app))
-        for version in ("26.1.7.5654", "27.0", "", None):
+        for version in ("26.2.2.5885", "27.0", "", None):
             self.assertFalse(win["outdated"](p, dict(app, version=version)))
+        # Image-Line took 26.1.7 off its server (404 on 2026-12-16): the
+        # Store fetches 26.2.2, and a space still on 26.1.7 gets the update
+        self.assertTrue(win["outdated"](p, dict(app, version="26.1.7.5654")))
+        self.assertEqual(p["installer"]["sha256"],
+                         "b10d147436825f7d8d4142dfb95e1b9b7f5c497153854d5377ad13f951d80328")
         self.assertIn("windows", dict(auto["STEPS"]))
 
     def test_app_page_offers_pending_update(self):

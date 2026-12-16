@@ -110,11 +110,11 @@
                 "fr": "<p>FL Studio est un studio de musique complet : séquenceur pas à pas, piano roll, table de mixage et les extensions fournies.</p><p>FL Studio est payant. L'essai a toutes les fonctions, mais on ne peut rouvrir ses projets qu'après avoir acheté une licence.</p>"
             },
             "installer": {
-                "url": "https://install.image-line.com/flstudio/flstudio_win64_26.1.7.5654.exe",
-                "file": "flstudio_win64_26.1.7.5654.exe",
-                "version": "26.1.7",
-                "size": 1106029776,
-                "sha256": "6ddf9f23a8a0d2f9b8b11b77b831fed09231586899faa185e1026cc0eea4edca",
+                "url": "https://install.image-line.com/flstudio/flstudio_win64_26.2.2.5885.exe",
+                "file": "flstudio_win64_26.2.2.5885.exe",
+                "version": "26.2.2",
+                "size": 1121917752,
+                "sha256": "b10d147436825f7d8d4142dfb95e1b9b7f5c497153854d5377ad13f951d80328",
                 "silent": ["/S"],
                 "folder": ["Program Files/Image-Line", "Program Files (x86)/Microsoft"],
                 "installed_size": 3057177366
@@ -193,6 +193,7 @@
             "categories": ["AudioVideo", "Video"],
             "keywords": ["live", "stream", "streaming", "tiktok"],
             "icon": "windows/tiktok-live-studio.png",
+            "main": "TikTok LIVE Studio Launcher.exe",
             "summary": {
                 "en": "Go live on TikTok from your PC",
                 "fr": "Passez en direct sur TikTok depuis votre PC"
@@ -201,9 +202,15 @@
                 "en": "<p>TikTok's own app for going live from a computer: scenes with your camera, your screen and games, alerts and chat.</p><p>You need a TikTok account that is allowed to go live.</p>",
                 "fr": "<p>L'app de TikTok pour passer en direct depuis un ordinateur : des scènes avec votre caméra, votre écran et vos jeux, les alertes et le chat.</p><p>Il faut un compte TikTok autorisé à passer en direct.</p>"
             },
-            "download": {
-                "page": "https://www.tiktok.com/studio/download",
-                "file": "tiktok_live_studio_downloader.exe"
+            "installer": {
+                "url": "https://www.tiktok.com/tos-live-studio/releases/882541617/0.0.1/win32-x64/tiktok_live_studio_downloader-v0.0.1.exe",
+                "file": "tiktok_live_studio_downloader-v0.0.1.exe",
+                "version": "0.0.1",
+                "size": 4101888,
+                "sha256": "f993ac107328a20ea010871fd0c4d1eee22842799b7bd88b2bec533bfe4248c6",
+                "silent": [],
+                "folder": "Program Files/TikTok LIVE Studio",
+                "installed_size": 1816841036
             }
         },
         {

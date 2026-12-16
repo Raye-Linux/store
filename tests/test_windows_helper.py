@@ -196,6 +196,17 @@ class TestWindowsHelper(unittest.TestCase):
             self.assertEqual(rsw.remove("winrar", run=run, catalog=HELPER.parents[1] / "data/windows-programs.json"), 0)
         self.assertEqual(run.uninstalled, ["WinRAR archiver"])
 
+    def test_tiktok_live_studio_installs_in_one_click(self):
+        # TikTok's page hands its downloader out without an account
+        # (checked 2026-12-16): the Store fetches that exact file
+        p = rsw.entry_for("tiktok-live-studio", HELPER.parents[1] / "data/windows-programs.json")
+        inst = p["installer"]
+        self.assertEqual(inst["url"], "https://www.tiktok.com/tos-live-studio/releases/882541617/"
+                         "0.0.1/win32-x64/tiktok_live_studio_downloader-v0.0.1.exe")
+        self.assertEqual(inst["sha256"], "f993ac107328a20ea010871fd0c4d1eee22842799b7bd88b2bec533bfe4248c6")
+        self.assertEqual(inst["size"], 4101888)
+        self.assertNotIn("download", p)
+
     def test_catalog_entries(self):
         path = os.path.join(self.tmp.name, "w.json")
         with open(path, "w") as f:
@@ -276,6 +287,22 @@ class TestWindowsHelper(unittest.TestCase):
         self.assertEqual(run.calls[0][2:], ["--args", "/S"])
         self.assertIn("phase installing", lines)
         self.assertNotIn("phase setup", lines)
+
+    # TikTok's downloader is NSIS, but /S makes it end at once with nothing
+    # installed (measured 2026-12-16): "silent": [] says "open its window"
+    def test_an_empty_list_of_switches_means_none(self):
+        run = Runner()
+        lines = []
+        prog = program()
+        prog["installer"]["silent"] = []
+        old, oldi, rsw.say = rsw.say, rsw.INSPECT, lines.append
+        rsw.INSPECT = self.inspector('{"kind": "installer", "installer": "nsis", "quiet": ["/S"]}')
+        try:
+            rsw.install("winrar", prog, run=run, popen=run.popen, opener=FakeOpener(PAYLOAD))
+        finally:
+            rsw.say, rsw.INSPECT = old, oldi
+        self.assertEqual(len(run.calls[0]), 2)
+        self.assertIn("phase setup", lines)
 
     def test_inspected_switches_that_look_wrong_are_not_used(self):
         run, lines = self.install_with_inspector('{"installer": "nsis", "quiet": ["/S; rm -rf ~"]}')

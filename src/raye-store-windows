@@ -522,7 +522,10 @@ def install(space, program, run=subprocess.run, opener=None, watch=None, popen=s
             os.unlink(archive)
             bar.at(100)
         # the list's switches, else the ones the setup's headers name
-        silent = inst.get("silent") or inspected_switches(setup)
+        # no "silent" key: the switches inspect reads; an empty list: none,
+        # the setup opens its own window (TikTok's downloader ends at once
+        # with nothing installed when given /S)
+        silent = inst["silent"] if "silent" in inst else inspected_switches(setup)
         argv = [RUNNER, setup]
         env = dict(os.environ)
         if silent:

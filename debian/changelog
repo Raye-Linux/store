@@ -1,3 +1,17 @@
+raye-store (2.0.5) resolute; urgency=medium
+
+  * Raye 2.5: FL Studio installs from the Store again. Image-Line removed
+    26.1.7 from its server, so Install failed at once; the Store now
+    fetches FL Studio 26.2.2 and offers it as an update where 26.1.7 is
+    installed.
+  * TikTok LIVE Studio installs from the Store in one click, with no
+    account: the Store fetches TikTok's own downloader (checked against
+    its SHA-256) and opens it, then "Install now" in its window.
+  * A setup the list marks as having no quiet switches opens its own
+    window instead of being given switches it does not take.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Wed, 16 Dec 2026 18:40:00 +0000
+
 raye-store (2.0.4) resolute; urgency=medium
 
   * Uninstall from the Start menu's search now works for apps such as VLC,
