@@ -2164,3 +2164,8 @@ msgstr "Raye n'a pas pu lire ce fichier. Essayez de l'ouvrir de nouveau."
 
 msgid "Some apps could not be checked for updates."
 msgstr "Impossible de rechercher les mises à jour de certaines applications."
+
+#: src/qml/ui/RecommendedPill.qml
+msgctxt "@info badge under an app Raye recommends"
+msgid "Recommended"
+msgstr "Recommandé"

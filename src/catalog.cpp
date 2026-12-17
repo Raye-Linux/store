@@ -142,6 +142,36 @@ bool nearMiss(const QString &query, const QString &candidate)
     return false;
 }
 
+// the first letters of the words: "rc" for Raye Community
+QString initialsOf(const QStringList &nameWords)
+{
+    QString out;
+    for (const QString &w : nameWords)
+        out += w.at(0);
+    return out;
+}
+
+// every typed word starts a different word of the name, in any order; with
+// typos, a word of 5 letters or more may be one letter off
+bool wordsMatch(const QStringList &typed, const QStringList &nameWords, bool typos)
+{
+    QList<bool> used(nameWords.size(), false);
+    for (const QString &t : typed) {
+        bool found = false;
+        for (qsizetype i = 0; i < nameWords.size() && !found; ++i) {
+            if (used.at(i))
+                continue;
+            if (nameWords.at(i).startsWith(t) || (typos && t.size() >= 5 && nearMiss(t, nameWords.at(i)))) {
+                used[i] = true;
+                found = true;
+            }
+        }
+        if (!found)
+            return false;
+    }
+    return true;
+}
+
 QList<IconCandidate> iconCandidates(const AppStream::Component &c)
 {
     QList<IconCandidate> out;
@@ -331,7 +361,7 @@ bool canInstallWindowsPrograms()
 }
 
 // bump when App, Feeds or what fills them changes
-constexpr int kCacheFormat = 5;
+constexpr int kCacheFormat = 6;
 
 Loaded loadCached()
 {
@@ -713,7 +743,7 @@ static Stream &appFields(Stream &s, A &a)
       % a.brandLight % a.brandDark % a.homepage % a.help % a.donate % a.bugtracker % a.licenseUrl % a.desktopId % a.isFree
       % a.preview % a.noDisplay % a.windowsState % a.windowsNote % a.windowsAntiCheat % a.downloadSize % a.downloadPage
       % a.verified % a.popularity % a.trending % a.updatedAt % a.addedAt % a.ratingAvg % a.ratingCount
-      % a.ratingHistogram % a.listed % a.replaces % a.formats;
+      % a.ratingHistogram % a.listed % a.replaces % a.formats % a.recommended;
     return s;
 }
 
@@ -857,6 +887,7 @@ QList<App> parseExtras(const QByteArray &json, bool french)
         for (const QJsonValue &c : o.value(QStringLiteral("categories")).toArray())
             app.categories.append(c.toString());
         app.preview = o.value(QStringLiteral("preview")).toBool();
+        app.recommended = o.value(QStringLiteral("featured")).toBool();
         if (app.id.isEmpty() || app.name.isEmpty())
             continue;
         App image = app;
@@ -1410,8 +1441,15 @@ int searchScore(const QString &query, const App &app)
         if (nameWords.mid(i).join(QLatin1Char(' ')).startsWith(q))
             return 60;
     }
+    const QStringList queryWords = words(q);
+    if (queryWords.size() >= 2 && nameWords.size() >= 2 && wordsMatch(queryWords, nameWords, false))
+        return 58;
+    if (nameWords.size() >= 2 && queryWords.size() == 1 && q.size() >= 2 && initialsOf(nameWords).startsWith(q))
+        return 55;
     const bool fuzzy = q.size() >= 5;
     if (fuzzy) {
+        if (queryWords.size() >= 2 && nameWords.size() >= 2 && wordsMatch(queryWords, nameWords, true))
+            return 50;
         if (nearMiss(q, name))
             return 50;
         for (const QString &w : nameWords) {
@@ -1440,7 +1478,6 @@ int searchScore(const QString &query, const App &app)
     if (best)
         return best;
     const QStringList summaryWords = words(foldText(app.summary));
-    const QStringList queryWords = words(q);
     if (queryWords.isEmpty())
         return 0;
     for (const QString &qw : queryWords) {
@@ -1823,6 +1860,7 @@ QVariant Catalog::data(const QModelIndex &index, int role) const
     case DesktopIdRole: return a.desktopId;
     case IsFreeRole: return a.isFree;
     case VerifiedRole: return a.verified;
+    case RecommendedRole: return a.recommended;
     case PopularityRole: return a.popularity;
     case TrendingRole: return a.trending;
     case UpdatedAtRole: return dateOrNothing(a.updatedAt);
@@ -1900,7 +1938,7 @@ QHash<int, QByteArray> Catalog::roleNames() const
             {InstalledRole, "installed"}, {SystemCopyRole, "systemCopy"}, {LibraryRole, "inLibrary"}, {PreviewRole, "preview"}, {ReleasesRole, "releases"},
             {MinimumAgeRole, "minimumAge"}, {BrandLightRole, "brandLight"}, {BrandDarkRole, "brandDark"},
             {UrlsRole, "urls"}, {DesktopIdRole, "desktopId"}, {IsFreeRole, "isFree"},
-            {VerifiedRole, "verified"}, {PopularityRole, "popularity"}, {TrendingRole, "trending"},
+            {VerifiedRole, "verified"}, {RecommendedRole, "recommended"}, {PopularityRole, "popularity"}, {TrendingRole, "trending"},
             {UpdatedAtRole, "updatedAt"}, {AddedAtRole, "addedAt"}, {RatingAvgRole, "ratingAvg"},
             {RatingCountRole, "ratingCount"}, {RatingHistogramRole, "ratingHistogram"},
             {KindRole, "kind"}, {ListedRole, "listed"}, {WindowsStateRole, "windowsState"},

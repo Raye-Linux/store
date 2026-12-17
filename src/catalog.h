@@ -83,6 +83,8 @@ struct App {
     // Windows programs with no version here that this app stands in for
     // (alternatives.h)
     QStringList replaces;
+    // extras.json "featured": the apps Raye recommends
+    bool recommended = false;
     // from the feeds
     bool verified = false;
     qint64 popularity = 0;   // installs last month (archive apps: scaled)
@@ -282,7 +284,8 @@ public:
         MinimumAgeRole, BrandLightRole, BrandDarkRole, UrlsRole, DesktopIdRole, IsFreeRole,
         VerifiedRole, PopularityRole, TrendingRole, UpdatedAtRole, AddedAtRole, RatingAvgRole,
         RatingCountRole, RatingHistogramRole, KindRole, ListedRole, SystemCopyRole, WindowsStateRole,
-        WindowsNoteRole, DownloadSizeRole, WindowsAntiCheatRole, ReplacesRole, LibraryRole, FormatsRole
+        WindowsNoteRole, DownloadSizeRole, WindowsAntiCheatRole, ReplacesRole, LibraryRole, FormatsRole,
+        RecommendedRole
     };
 
     explicit Catalog(QObject *parent = nullptr);

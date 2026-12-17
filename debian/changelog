@@ -1,3 +1,15 @@
+raye-store (2.0.6) resolute; urgency=medium
+
+  * Raye 2.5: search finds an app from a few letters. "comm", "raye c" and
+    "rc" all find Raye Community; the order of the words does not matter,
+    capitals and accents do not matter, and one wrong letter is forgiven
+    from five letters up. The best matches (exact name, then start of the
+    name, then a word of it) come first.
+  * Apps Raye recommends, starting with Raye Community, show a
+    "Recommended" badge in the search suggestions and on their cards.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 17 Dec 2026 03:00:00 +0000
+
 raye-store (2.0.5) resolute; urgency=medium
 
   * Raye 2.5: FL Studio installs from the Store again. Image-Line removed

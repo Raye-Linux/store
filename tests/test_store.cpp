@@ -984,6 +984,55 @@ private Q_SLOTS:
         QCOMPARE(searchScore(QString(), fire), 0);
     }
 
+    void searchFindsFromAFewLetters()
+    {
+        App community = listed(QStringLiteral("com.rayelinux.Community"), QStringLiteral("Raye Community"), 0, QStringLiteral("Chat with other Raye users"));
+        community.keywords = {QStringLiteral("chat"), QStringLiteral("forum"), QStringLiteral("communauté")};
+        const auto score = [&community](const char *q) { return searchScore(QString::fromUtf8(q), community); };
+        QVERIFY(score("raye c") > 0);
+        QVERIFY(score("comm") > 0);
+        QVERIFY(score("rc") > 0); // first letters of the words
+        QVERIFY(score("r c") > 0);
+        QVERIFY(score("community raye") > 0); // any order
+        QVERIFY(score("comm ray") > 0);
+        QVERIFY(score("raye comunity") > 0); // one letter missing
+        QVERIFY(score("raye communty") > 0);
+        QVERIFY(score("RAYE COMMUNITÉ") > 0);
+        QVERIFY(score("communaute") > 0); // keyword, no accent
+        QVERIFY(score("forum") > 0);
+        QVERIFY(score("raye comunty") == 0); // two letters off
+        QVERIFY(score("rx") == 0);
+        QVERIFY(score("raye") > score("comm")); // prefix beats a later word
+        QVERIFY(score("comm") > score("rc"));
+        QVERIFY(score("rc") > score("chat with")); // the summary comes last
+        QVERIFY(searchScore(QStringLiteral("rc"), listed(QStringLiteral("x.a"), QStringLiteral("Raye Calendar"))) > 0);
+        QCOMPARE(searchScore(QStringLiteral("rc"), listed(QStringLiteral("x.b"), QStringLiteral("Firefox"))), 0);
+    }
+
+    void recommendedFlag()
+    {
+        const QByteArray json =
+            "{\"apps\":["
+            "{\"id\":\"com.rayelinux.Community\",\"name\":\"Raye Community\",\"summary\":\"Chat\",\"apt\":\"raye-community\",\"featured\":true},"
+            "{\"id\":\"org.example.Plain\",\"name\":\"Plain\",\"summary\":\"x\",\"apt\":\"plain-app\"}"
+            "]}";
+        const QList<App> apps = parseExtras(json);
+        QCOMPARE(apps.size(), 2);
+        QVERIFY(apps.at(0).recommended);
+        QVERIFY(!apps.at(1).recommended);
+        Catalog catalog;
+        catalog.setApps(apps);
+        QCOMPARE(catalog.index(0, 0).data(Catalog::RecommendedRole).toBool(), true);
+        QCOMPARE(catalog.index(1, 0).data(Catalog::RecommendedRole).toBool(), false);
+        QCOMPARE(catalog.roleNames().value(Catalog::RecommendedRole), QByteArray("recommended"));
+        const QByteArray cache = encodeCatalog(apps, Feeds{}, {}, QStringLiteral("s"));
+        QList<App> back;
+        Feeds feeds;
+        QStringList order;
+        QVERIFY(decodeCatalog(cache, QStringLiteral("s"), back, feeds, order));
+        QVERIFY(back.value(0).recommended);
+    }
+
     void searchRanking()
     {
         Catalog catalog;

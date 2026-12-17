@@ -119,6 +119,10 @@ T.AbstractButton {
                 maximumLineCount: 2
                 elide: Text.ElideRight
             }
+            RecommendedPill {
+                visible: !!card.app && card.app.recommended === true
+                Layout.topMargin: 2
+            }
             Item { Layout.fillHeight: true }
             RowLayout {
                 Layout.fillWidth: true

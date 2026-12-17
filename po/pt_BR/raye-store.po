@@ -1719,3 +1719,8 @@ msgstr "Remover %1 também removeria %2, que o Raye Linux precisa."
 
 msgid "Some apps could not be checked for updates."
 msgstr "Não foi possível verificar as atualizações de alguns aplicativos."
+
+#: src/qml/ui/RecommendedPill.qml
+msgctxt "@info badge under an app Raye recommends"
+msgid "Recommended"
+msgstr "Recomendado"
