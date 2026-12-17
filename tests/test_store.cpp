@@ -549,6 +549,12 @@ private Q_SLOTS:
         remote.icon = QStringLiteral("https://dl.flathub.org/media/x/icon.png");
         remote.iconSize = 0;
         QVERIFY(isListed(remote, allow));
+        App rayePick = ok; // an app Raye recommends is curated by hand: no screenshot needed
+        rayePick.source = QStringLiteral("apt");
+        rayePick.iconSize = 0;
+        QVERIFY(!isListed(rayePick, allow));
+        rayePick.recommended = true;
+        QVERIFY(isListed(rayePick, allow));
         App noRef = ok;
         noRef.ref.clear();
         QVERIFY(!isListed(noRef, allow));

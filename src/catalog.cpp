@@ -422,8 +422,10 @@ Loaded loadEverything(const QByteArray &sources)
         auto it = byId.find(appKey(extra.id));
         if (it == byId.end())
             byId.insert(appKey(extra.id), extra);
-        else
+        else {
             mergeFormats(*it, extra);
+            it->recommended = it->recommended || extra.recommended;
+        }
     }
     const QString windowsData = windowsDataFile();
     const WindowsListing windows = readWindowsListing(readSmall(windowsData), QFileInfo(windowsData).absolutePath() + QStringLiteral("/icons"),
@@ -1374,7 +1376,7 @@ bool isListed(const App &app, const QSet<QString> &allow)
         return !app.name.isEmpty() && !app.summary.isEmpty();
     if (app.name.isEmpty() || app.summary.isEmpty() || app.ref.isEmpty() || app.noDisplay || app.icon.isEmpty())
         return false;
-    if (app.source == QLatin1String("raye") || app.source == QLatin1String("windows"))
+    if (app.source == QLatin1String("raye") || app.source == QLatin1String("windows") || app.recommended)
         return true; // curated by hand
     const bool remote = app.icon.startsWith(QLatin1String("https://")) || app.icon.startsWith(QLatin1String("http://"));
     // remote icons come at 128 px when AppStream does not say
