@@ -219,6 +219,79 @@ class WindowsUpdates(unittest.TestCase):
         with patch.dict(update.__globals__, entry_for=lambda s: {"installer": {}}, active=lambda s: False):
             self.assertEqual(update("manual", automatic=True), "manual")
 
+    def test_store_apps_from_raye_update_are_listed_and_installed(self):
+        from unittest.mock import patch
+        helper = runpy.run_path(str(SRC / "raye-store-extra"))["update_all"]
+        calls = []
+
+        class Done:
+            returncode = 0
+            stdout = "Inst chatgpt [1.0] (1.1 x)\n"
+            stderr = ""
+
+        def fake_run(cmd, env=None, **kw):
+            calls.append(cmd)
+            return Done()
+
+        versions = {"chatgpt": "1.0", "heroic": "2.0", "raye-base": "1", "gone": ""}
+        state = [{"name": "chatgpt", "from": "1.0", "to": "1.1", "origin": "x"},
+                 {"name": "heroic", "from": "2.0", "to": "2.0", "origin": "x"},
+                 {"name": "raye-base", "from": "1", "to": "2", "origin": "x"},
+                 {"name": "gone", "from": "1", "to": "2", "origin": "x"},
+                 {"name": "Bad Name; rm", "from": "1", "to": "2", "origin": "x"}]
+        with tempfile.TemporaryDirectory() as tmp:
+            cat = pathlib.Path(tmp, "catalog")
+            cat.write_text(json.dumps({"apps": []}))
+            st = pathlib.Path(tmp, "state.json")
+            st.write_text(json.dumps({"storeApps": state}))
+            with patch.dict(helper.__globals__, signed_updates=lambda: {},
+                            installed_version=lambda p: versions.get(p, ""),
+                            compare_versions=lambda a, b: (a > b) - (a < b),
+                            protected_package=lambda p: p.startswith("raye-"),
+                            STORE_STATE=str(st), store_run=fake_run):
+                preview = []
+                helper(cat, preview=preview)
+                self.assertEqual(preview, [("chatgpt", "1.0", "1.1")])
+                self.assertEqual(calls, [])
+                self.assertEqual(helper(cat, only="heroic"), 0)
+                self.assertEqual(calls, [])
+                self.assertEqual(helper(cat, only="chatgpt"), 0)
+                self.assertTrue(any("-y" in c and c[-1] == "chatgpt" for c in calls))
+                st.write_text("not json")
+                preview = []
+                helper(cat, preview=preview)
+                self.assertEqual(preview, [])
+                st.unlink()
+                helper(cat, preview=preview)
+                self.assertEqual(preview, [])
+
+    def test_store_app_install_refused_when_it_would_remove_something(self):
+        from unittest.mock import patch
+        helper = runpy.run_path(str(SRC / "raye-store-extra"))["update_all"]
+        calls = []
+
+        class Plan:
+            returncode = 0
+            stdout = "Remv libfoo [1]\nInst chatgpt [1.0] (1.1 x)\n"
+            stderr = ""
+
+        def fake_run(cmd, env=None, **kw):
+            calls.append(cmd)
+            return Plan()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cat = pathlib.Path(tmp, "catalog")
+            cat.write_text(json.dumps({"apps": []}))
+            st = pathlib.Path(tmp, "state.json")
+            st.write_text(json.dumps({"storeApps": [{"name": "chatgpt", "from": "1.0", "to": "1.1"}]}))
+            with patch.dict(helper.__globals__, signed_updates=lambda: {},
+                            installed_version=lambda p: "1.0",
+                            compare_versions=lambda a, b: (a > b) - (a < b),
+                            protected_package=lambda p: False,
+                            STORE_STATE=str(st), store_run=fake_run):
+                self.assertEqual(helper(cat), 1)
+                self.assertFalse(any("-y" in c for c in calls))
+
     def test_deb_preview_and_selected_update(self):
         from unittest.mock import patch
         helper = runpy.run_path(str(SRC / "raye-store-extra"))["update_all"]

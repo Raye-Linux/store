@@ -1,3 +1,12 @@
+raye-store (2.0.7) resolute; urgency=medium
+
+  * Apps that come from their makers' own repository (ChatGPT, Heroic,
+    TeamViewer and the like) are now updated by the Store: they are listed in
+    the Updates tab with an Update button and updated with the other
+    updates. Raye Update leaves them to the Store.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 17 Dec 2026 14:00:00 +0000
+
 raye-store (2.0.6) resolute; urgency=medium
 
   * Raye 2.5: search finds an app from a few letters. "comm", "raye c" and
