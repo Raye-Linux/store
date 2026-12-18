@@ -61,7 +61,7 @@ class TestExtras(unittest.TestCase):
                 continue
             with self.subTest(app["id"]):
                 self.assertTrue(image["url"].startswith("https://"))
-                self.assertTrue(image["url"].endswith(".AppImage"))
+                self.assertTrue(image["url"].endswith((".AppImage", ".tar.gz")))
                 self.assertRegex(image["sha256"], r"^[0-9a-f]{64}$")
                 self.assertNotIn("latest", image["url"])
                 self.assertIn(app["version"], image["url"])
@@ -87,6 +87,33 @@ class TestExtras(unittest.TestCase):
         self.assertEqual(found["Roblox"], ["org.quadrahq.Quadra", "org.vinegarhq.Sober"])
         collections = (ROOT / "src" / "qml" / "ui" / "Collections.qml").read_text(encoding="utf-8")
         self.assertIn('"org.quadrahq.Quadra", "org.vinegarhq.Sober"', collections)
+
+    def test_rustudio_replaces_vinegar_and_is_found_by_every_name(self):
+        found = [a for a in extras() if a["id"] == "org.rustudio.RuStudio"]
+        self.assertEqual(len(found), 1)
+        app = found[0]
+        self.assertEqual(app["categories"], ["Development"])
+        self.assertEqual(app["license"], "GPL-3.0-only")
+        # Vinegar stays for whoever installed it but is not offered any more
+        self.assertEqual(json.loads((DATA / "extras.json").read_text(encoding="utf-8"))["retired"],
+                         ["org.vinegarhq.Vinegar"])
+        words = {w.lower() for w in app["keywords"]}
+        alt = [a for a in alternatives() if "org.rustudio.RuStudio" in a["apps"]]
+        self.assertEqual([a["windows"] for a in alt], ["Roblox Studio"])
+        words |= {w.lower() for w in alt[0]["words"] + [alt[0]["windows"]]}
+        for wanted in ("roblox", "roblox studio", "studio", "vinegar"):
+            self.assertIn(wanted, words)
+        # always the newest release: the Store follows the maker's GitHub releases
+        image = app["appimage"]
+        self.assertEqual(image["updates"], {"github": "rustudio-org/rustudio", "asset": "rustudio-linux-x86_64.tar.gz"})
+        self.assertTrue(image["url"].startswith("https://github.com/rustudio-org/rustudio/releases/download/v"))
+        self.assertRegex(image["sha256"], r"^[0-9a-f]{64}$")
+        self.assertEqual(image["archive"], "rustudio")
+        self.assertEqual(set(image["env"]), {"RUSTUDIO_API_DUMP", "RUSTUDIO_SUITE_PLUGINS_DIR"})
+        self.assertEqual(image["windows"], [{"id": "rustudio", "name": "RuStudio"}])
+        self.assertGreaterEqual(png_size(DATA / "icons" / "rustudio.png")[0], 128)
+        collections = (ROOT / "src" / "qml" / "ui" / "Collections.qml").read_text(encoding="utf-8")
+        self.assertIn('"org.rustudio.RuStudio"', collections)
 
     def test_opencode_as_its_makers_deb(self):
         # one OpenCode in the Store: the Flathub id, so the .deb (ranked

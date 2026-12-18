@@ -7,6 +7,7 @@
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFile>
+#include <QImage>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QProcess>
@@ -855,6 +856,10 @@ private Q_SLOTS:
                  (QSet<QString>{QStringLiteral("org.kde.kcalc"), QStringLiteral("org.kde.kate")}));
         QVERIFY(parseCurationAllow("nope").isEmpty());
 
+        QCOMPARE(parseRetired("{\"retired\":[\"org.vinegarhq.Vinegar\",3,\"\"],\"apps\":[]}"),
+                 (QSet<QString>{QStringLiteral("org.vinegarhq.vinegar")}));
+        QVERIFY(parseRetired("nope").isEmpty());
+
         QList<App> apps{listed(QStringLiteral("org.gimp.GIMP"), QStringLiteral("GIMP")),
                         make(QStringLiteral("org.kde.kcalc.desktop"), QStringLiteral("KCalc"), QStringLiteral("apt"), QStringLiteral("kcalc")),
                         make(QStringLiteral("org.videolan.vlc"), QStringLiteral("VLC"), QStringLiteral("apt"), QStringLiteral("vlc"))};
@@ -1334,6 +1339,27 @@ private Q_SLOTS:
         QVERIFY(apps.first().preview);
         QCOMPARE(apps.first().categories, QStringList{QStringLiteral("Graphics")});
         QVERIFY(parseExtras("not json").isEmpty());
+    }
+
+    // an app only Raye lists, as the makers' AppImage or archive, has no
+    // Flathub twin to be listed through: its own icon must be measured
+    void extrasOnlyRayeListsAreListed()
+    {
+        QTemporaryDir tmp;
+        QVERIFY(tmp.isValid());
+        const QString icon = tmp.filePath(QStringLiteral("a.png"));
+        QImage image(128, 128, QImage::Format_ARGB32);
+        image.fill(Qt::blue);
+        QVERIFY(image.save(icon));
+        const QByteArray json = "{\"apps\":[{\"id\":\"org.example.Studio\",\"name\":\"Studio\",\"summary\":\"x\",\"icon\":\"" + icon.toUtf8()
+            + "\",\"appimage\":{\"url\":\"https://example.org/s.tar.gz\",\"sha256\":\"94e7e8c30ec9d50e7c2cf6df32f47dbb9f2863edde923d4ae9e8bbc54da47eb0\"}},"
+              "{\"id\":\"org.example.Noicon\",\"name\":\"Noicon\",\"summary\":\"x\",\"icon\":\"/nowhere/a.png\",\"appimage\":{\"url\":\"https://example.org/n.tar.gz\",\"sha256\":\"94e7e8c30ec9d50e7c2cf6df32f47dbb9f2863edde923d4ae9e8bbc54da47eb0\"}}]}";
+        const QList<App> apps = parseExtras(json);
+        QCOMPARE(apps.size(), 2);
+        QCOMPARE(apps.at(0).source, QStringLiteral("appimage"));
+        QCOMPARE(apps.at(0).iconSize, 128);
+        QVERIFY(isListed(apps.at(0), {}));
+        QVERIFY(!isListed(apps.at(1), {}));
     }
 
     // an entry can say things in both languages; plain text is for both

@@ -8,6 +8,10 @@ asks: no root, nothing outside their own folders.
 
 Only the AppImages listed in the root-owned extras.json can be installed:
 the download must come over https and match the SHA-256 written there.
+An app its makers ship as a .tar.gz holding one folder ("archive": the name
+of the program inside) is unpacked into ~/.local/share/raye-store/archives/
+<app id>, the old folder kept as <app id>.previous, and the .AppImage is a
+small launcher (it sets the variables the entry lists, "env") that starts the program there.
 The file goes to ~/.local/share/raye-store/appimages/<app id>.AppImage
 and its Start menu entry to ~/.local/share/applications/
 raye-appimage-<app id>.desktop. Nothing is run from the file to install
@@ -27,7 +31,10 @@ import os
 import re
 import runpy
 import select
+import shlex
+import shutil
 import sys
+import tarfile
 import tempfile
 import urllib.error
 import urllib.request
@@ -38,6 +45,7 @@ APP_ID = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]{0,254}$")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 ICON = re.compile(r"^/usr/share/[A-Za-z0-9_./+-]+\.(png|svg)$")
 CATEGORY = re.compile(r"^[A-Za-z0-9-]{1,64}$")
+PROGRAM = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$")
 
 
 class Cancelled(Exception):
@@ -77,13 +85,26 @@ def entry_for(ref, path=CATALOG):
         sha = str(image.get("sha256", ""))
         if not url.startswith("https://") or not SHA256.match(sha):
             break
-        return {"key": key, "url": url, "sha256": sha, "name": str(app.get("name", key)),
+        archive = str(image.get("archive", ""))
+        if archive and not PROGRAM.match(archive):
+            break
+        return {"key": key, "url": url, "sha256": sha, "archive": archive, "env": env_of(image.get("env")), "name": str(app.get("name", key)),
                 "summary": app.get("summary", ""), "icon": str(app.get("icon", "")),
                 "categories": [c for c in app.get("categories", []) if isinstance(c, str) and CATEGORY.match(c)],
                 "args": [a for a in image.get("args", []) if isinstance(a, str) and re.match(r"^--[a-z][a-z0-9-]*$", a)],
                 "windows": windows_of(image.get("windows", []), key),
                 "version": str(app.get("version", "")), "updates": image.get("updates")}
     raise LookupError("not in the catalog")
+
+
+def env_of(listed):
+    """Variables an archive app's launcher sets: NAME -> a path under its folder ({dir})."""
+    out = {}
+    for name, value in (listed.items() if isinstance(listed, dict) else []):
+        if re.match(r"^[A-Z][A-Z0-9_]{0,63}$", str(name)) and re.match(r"^\{dir\}/[A-Za-z0-9_./-]{1,128}$", str(value)) \
+                and ".." not in str(value):
+            out[name] = value
+    return out
 
 
 def windows_of(listed, key):
@@ -110,6 +131,71 @@ def paths(key, env=os.environ):
     base = data_home(env)
     return (os.path.join(base, "raye-store", "appimages", key + ".AppImage"),
             os.path.join(base, "applications", "raye-appimage-" + key + ".desktop"))
+
+
+def archive_dir(key, env=os.environ):
+    return os.path.join(data_home(env), "raye-store", "archives", key)
+
+
+def extract(archive, dest, program):
+    """Unpacks the maker's .tar.gz (one folder, whose name is dropped) into
+    dest. Only files and folders, nothing outside dest; the program must be
+    in it. ValueError otherwise, and the caller removes dest."""
+    os.makedirs(dest, mode=0o755)
+    total = 0
+    with tarfile.open(archive, "r:gz") as tar:
+        for member in tar:
+            parts = [p for p in member.name.split("/") if p not in ("", ".")]
+            if ".." in parts or member.name.startswith("/"):
+                raise ValueError("a file of the archive is outside its folder")
+            if not (member.isfile() or member.isdir()):
+                raise ValueError("the archive holds more than files and folders")
+            if len(parts) < 2:
+                if member.isdir():
+                    continue
+                raise ValueError("a file of the archive is outside its folder")
+            target = os.path.join(dest, *parts[1:])
+            if member.isdir():
+                os.makedirs(target, mode=0o755, exist_ok=True)
+                continue
+            total += member.size
+            if total > MAX_SIZE:
+                raise ValueError("the archive is too large")
+            os.makedirs(os.path.dirname(target), mode=0o755, exist_ok=True)
+            with tar.extractfile(member) as src, open(target, "wb") as out:
+                shutil.copyfileobj(src, out)
+            os.chmod(target, 0o755 if member.mode & 0o100 else 0o644)
+    binary = os.path.join(dest, program)
+    if not os.path.isfile(binary):
+        raise ValueError("the archive does not hold " + program)
+    os.chmod(binary, 0o755)
+
+
+def place_archive(tmp, entry, env=os.environ):
+    """The downloaded .tar.gz becomes the app's folder (the old one is kept
+    as .previous) and the launcher the Start menu entry runs."""
+    folder = archive_dir(entry["key"], env)
+    fresh = folder + ".new"
+    try:
+        shutil.rmtree(fresh, ignore_errors=True)
+        os.makedirs(os.path.dirname(folder), mode=0o755, exist_ok=True)
+        extract(tmp, fresh, entry["archive"])
+        if os.path.isdir(folder):
+            shutil.rmtree(folder + ".previous", ignore_errors=True)
+            os.rename(folder, folder + ".previous")
+        os.rename(fresh, folder)
+    except BaseException:
+        shutil.rmtree(fresh, ignore_errors=True)
+        raise
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+    image, _ = paths(entry["key"], env)
+    lines = ["#!/bin/sh"]
+    for name, value in sorted(entry["env"].items()):
+        lines.append("export %s=%s" % (name, shlex.quote(value.replace("{dir}", folder))))
+    lines.append("exec " + shlex.quote(os.path.join(folder, entry["archive"])) + ' "$@"')
+    write_entry(image, "\n".join(lines) + "\n", 0o755)
 
 
 class Watch:
@@ -208,8 +294,11 @@ def install(ref, catalog=CATALOG, env=os.environ, opener=None, watch=None, repor
     tmp = download(entry["url"], entry["sha256"], os.path.dirname(image), opener=opener, report=report, watch=watch)
     report("phase installing")
     try:
-        os.chmod(tmp, 0o755)
-        os.replace(tmp, image)
+        if entry["archive"]:
+            place_archive(tmp, entry, env)
+        else:
+            os.chmod(tmp, 0o755)
+            os.replace(tmp, image)
         with open(image + ".version", "w") as f:
             f.write(str(entry["version"]) + "\n")
     except BaseException:
@@ -228,11 +317,11 @@ def install(ref, catalog=CATALOG, env=os.environ, opener=None, watch=None, repor
     report("launcher " + os.path.basename(desktop))
 
 
-def write_entry(path, text):
+def write_entry(path, text, mode=0o644):
     fd, part = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".raye-appimage-")
     with os.fdopen(fd, "w") as f:
         f.write(text)
-    os.chmod(part, 0o644)
+    os.chmod(part, mode)
     os.replace(part, path)
 
 
@@ -264,6 +353,9 @@ def remove(ref, env=os.environ, report=say):
         path = os.path.join(apps, name)
         if name.endswith(".desktop") and path != desktop and ours(path, key):
             os.unlink(path)
+    folder = archive_dir(key, env)
+    for path in (folder, folder + ".previous", folder + ".new"):
+        shutil.rmtree(path, ignore_errors=True)
     for path in (desktop, image, image + ".version", image + ".previous"):
         try:
             if path == desktop and not ours(path):
@@ -337,17 +429,20 @@ def update_all(catalog=CATALOG, env=os.environ, opener=None, releases=None, proc
             if preview:
                 out.append((entry["key"], current, found[0]))
                 continue
-            if is_running(image, proc):
+            if is_running(os.path.join(archive_dir(entry["key"], env), entry["archive"]) if entry["archive"] else image, proc):
                 out.append((entry["key"], "busy", found[0]))
                 continue
             tmp = download(found[1], found[2], os.path.dirname(image), opener=opener, report=lambda l: None)
-            os.chmod(tmp, 0o755)
-            try:
-                swap_in(tmp, image)
-            except BaseException:
-                if os.path.exists(tmp):
-                    os.unlink(tmp)
-                raise
+            if entry["archive"]:
+                place_archive(tmp, entry, env)
+            else:
+                os.chmod(tmp, 0o755)
+                try:
+                    swap_in(tmp, image)
+                except BaseException:
+                    if os.path.exists(tmp):
+                        os.unlink(tmp)
+                    raise
             with open(image + ".version", "w") as f:
                 f.write(found[0] + "\n")
             if found[2] is None:

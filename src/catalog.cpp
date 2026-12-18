@@ -28,6 +28,7 @@
 #include <QFileInfo>
 #include <QFileSystemWatcher>
 #include <QFutureWatcher>
+#include <QImageReader>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -454,8 +455,9 @@ Loaded loadEverything(const QByteArray &sources)
     out.apps = byId.values();
     applyFeeds(out.apps, out.feeds, parseAptRank(readSmall(kShare + QStringLiteral("/apt-rank.tsv"))));
     const QSet<QString> allow = parseCurationAllow(readSmall(kShare + QStringLiteral("/curation.json")));
+    const QSet<QString> retired = parseRetired(readSmall(kShare + QStringLiteral("/extras.json")));
     for (App &app : out.apps)
-        app.listed = isListed(app, allow);
+        app.listed = isListed(app, allow) && !retired.contains(appKey(app.id).toLower());
     hideArchiveTwins(out.apps);
     // listed with the words of the most complete entry, installed the best way
     for (App &app : out.apps)
@@ -874,6 +876,9 @@ QList<App> parseExtras(const QByteArray &json, bool french)
         app.summary = pick(o.value(QStringLiteral("summary")));
         app.description = pick(o.value(QStringLiteral("description")));
         app.icon = o.value(QStringLiteral("icon")).toString();
+        // an app only Raye lists (no Flathub twin) is judged on its icon too
+        if (app.icon.startsWith(QLatin1Char('/')))
+            app.iconSize = qMax(0, QImageReader(app.icon).size().width());
         const QString homepage = o.value(QStringLiteral("homepage")).toString();
         if (homepage.startsWith(QLatin1String("https://")))
             app.homepage = homepage;
@@ -1333,6 +1338,16 @@ QSet<QString> parseCurationAllow(const QByteArray &json)
             allow.insert(appKey(v.toString()));
     }
     return allow;
+}
+
+QSet<QString> parseRetired(const QByteArray &json)
+{
+    QSet<QString> retired;
+    for (const QJsonValue &v : QJsonDocument::fromJson(json).object().value(QStringLiteral("retired")).toArray()) {
+        if (v.isString() && !v.toString().isEmpty())
+            retired.insert(appKey(v.toString()).toLower());
+    }
+    return retired;
 }
 
 void applyFeeds(QList<App> &apps, const Feeds &feeds, const QHash<QString, qint64> &aptRank)
