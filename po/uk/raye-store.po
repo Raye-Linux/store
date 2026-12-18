@@ -1737,3 +1737,8 @@ msgstr "Не вдалося перевірити оновлення для де�
 msgctxt "@info badge under an app Raye recommends"
 msgid "Recommended"
 msgstr "Рекомендуємо"
+
+#: src/qml/AppPage.qml:689
+#, kde-format
+msgid "Installing means you accept its <a href=\"%1\">license terms</a>."
+msgstr ""

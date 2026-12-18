@@ -1731,3 +1731,8 @@ msgstr "Не удалось проверить обновления для не�
 msgctxt "@info badge under an app Raye recommends"
 msgid "Recommended"
 msgstr "Рекомендуем"
+
+#: src/installer.cpp:1735
+#, kde-format
+msgid "Removing %1 would remove %2, which is needed by Raye Linux."
+msgstr ""
