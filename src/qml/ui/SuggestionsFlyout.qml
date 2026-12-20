@@ -56,6 +56,9 @@ Item {
                         color: Theme.text
                         elide: Text.ElideRight
                     }
+                    RecommendedPill {
+                        visible: suggestion.model.recommended === true
+                    }
                     Text {
                         Layout.rightMargin: Theme.s3
                         text: Format.categoryName(suggestion.model.categories)

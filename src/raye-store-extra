@@ -71,6 +71,7 @@ import urllib.error
 import urllib.request
 
 CATALOG = "/usr/share/raye-store/extras.json"
+STORE_STATE = "/var/lib/raye-update/state.json"
 FOREIGN = "/usr/share/raye-store/apt-foreign.json"
 ARCHITECTURES = ("i386",)
 CACHE = "/var/cache/raye-store"
@@ -162,21 +163,30 @@ def github_newest(app, target, releases=None):
     return dict(target, version=found[0], url=found[1], sha256=found[2])
 
 
-def update_all(catalog=CATALOG, releases=None):
+def update_all(catalog=CATALOG, releases=None, preview=None, only=None):
     with open(catalog) as f:
         apps = json.load(f).get("apps", [])
     updates = signed_updates()
     env = dict(os.environ, DEBIAN_FRONTEND="noninteractive")
     failed = False
+    handled = set()
     for app in apps:
         package = app.get("package") if isinstance(app, dict) else None
         if not isinstance(package, str) or not PACKAGE.fullmatch(package):
             continue
+        if only is not None and only != package:
+            continue
+        handled.add(package)
         current = installed_version(package)
+        if not current:
+            continue
         target = github_newest(app, newest(app, updates), releases)
         if (not current or not str(target.get("url", "")).startswith("https://")
                 or not SHA256.fullmatch(str(target.get("sha256", "")))
                 or compare_versions(target["version"], current) <= 0):
+            continue
+        if preview is not None:
+            preview.append((package, current, target["version"]))
             continue
         try:
             if install_checked(target, env, check=target["version"] != app["version"], automatic=True):
@@ -185,7 +195,59 @@ def update_all(catalog=CATALOG, releases=None):
         except (OSError, ValueError) as e:
             say(f"failed {package} {e}")
             failed = True
+    if update_store_apps(handled, env, preview, only):
+        failed = True
     return int(failed)
+
+
+def store_run(cmd, env):
+    return subprocess.run(cmd, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=3600)
+
+
+def store_apps():
+    """The apps Raye Update leaves to the Store: (name, version) pairs."""
+    try:
+        with open(STORE_STATE) as f:
+            rows = json.load(f).get("storeApps", [])
+    except (OSError, ValueError, AttributeError):
+        return []
+    found = []
+    for row in rows if isinstance(rows, list) else []:
+        name = row.get("name") if isinstance(row, dict) else None
+        to = row.get("to") if isinstance(row, dict) else None
+        if (isinstance(name, str) and PACKAGE.fullmatch(name) and isinstance(to, str) and to.strip()
+                and not any(name == n for n, _ in found)):
+            found.append((name, to.strip()))
+    return found
+
+
+def update_store_apps(handled, env, preview=None, only=None):
+    """Upgrades, through apt, the apps from their makers' own repositories.
+    Never removes anything, never touches Raye's own packages."""
+    failed = False
+    for name, target in store_apps():
+        if name in handled or (only is not None and only != name) or protected_package(name):
+            continue
+        current = installed_version(name)
+        if not current or compare_versions(target, current) <= 0:
+            continue
+        if preview is not None:
+            preview.append((name, current, target))
+            continue
+        base = ["apt-get", "install", "--only-upgrade", "-q", name]
+        try:
+            plan = store_run(base[:2] + ["-s"] + base[2:], env)
+            if plan.returncode != 0 or removals_in(plan.stdout + plan.stderr):
+                raise ValueError("apt would remove something")
+            done = store_run(base[:2] + ["-y", "-o", "Dpkg::Options::=--force-confdef",
+                                         "-o", "Dpkg::Options::=--force-confold"] + base[2:], env)
+            if done.returncode != 0:
+                raise ValueError("apt could not install it")
+            say(f"updated {name} {target}")
+        except (OSError, ValueError, subprocess.TimeoutExpired) as e:
+            say(f"failed {name} {e}")
+            failed = True
+    return failed
 
 
 class Cancelled(Exception):
@@ -978,6 +1040,10 @@ def main(argv):
             print("usage: pkexec raye-store-extra repair|clean", file=sys.stderr)
             return 2
         return repair() if argv[1] == "repair" else clean_downloads()
+    if len(argv) == 3 and argv[1] == "update" and PACKAGE.fullmatch(argv[2]):
+        if os.geteuid() != 0 or "PKEXEC_UID" not in os.environ:
+            return 2
+        return update_all(only=argv[2])
     if len(argv) >= 2 and argv[1] == "update-all":
         if len(argv) != 2 or os.geteuid() != 0:
             print("usage: pkexec raye-store-extra update-all", file=sys.stderr)

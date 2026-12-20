@@ -14,6 +14,8 @@
 UninstallTarget resolveUninstallTarget(const QString &argument, const QStringList &flatpakRefs,
                                        const std::function<QString(const QString &)> &packageOf)
 {
+    if (Installer::validRef(QStringLiteral("windows"), argument))
+        return {QStringLiteral("windows"), argument, argument.mid(8)};
     if (argument.startsWith(QLatin1String("app/"))) {
         if (!Installer::validRef(QStringLiteral("flatpak"), argument))
             return {};

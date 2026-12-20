@@ -1723,3 +1723,16 @@ msgstr "Этот файл нельзя открыть из текущего ра
 #: src/debfile.cpp
 msgid "Raye couldn't read this file. Try opening it again."
 msgstr "Raye не удалось прочитать этот файл. Попробуйте открыть его снова."
+
+msgid "Some apps could not be checked for updates."
+msgstr "Не удалось проверить обновления для некоторых приложений."
+
+#: src/qml/ui/RecommendedPill.qml
+msgctxt "@info badge under an app Raye recommends"
+msgid "Recommended"
+msgstr "Рекомендуем"
+
+#: src/installer.cpp:1735
+#, kde-format
+msgid "Removing %1 would remove %2, which is needed by Raye Linux."
+msgstr ""

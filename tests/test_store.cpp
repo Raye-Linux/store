@@ -7,6 +7,7 @@
 #include <QDir>
 #include <QElapsedTimer>
 #include <QFile>
+#include <QImage>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QProcess>
@@ -549,6 +550,12 @@ private Q_SLOTS:
         remote.icon = QStringLiteral("https://dl.flathub.org/media/x/icon.png");
         remote.iconSize = 0;
         QVERIFY(isListed(remote, allow));
+        App rayePick = ok; // an app Raye recommends is curated by hand: no screenshot needed
+        rayePick.source = QStringLiteral("apt");
+        rayePick.iconSize = 0;
+        QVERIFY(!isListed(rayePick, allow));
+        rayePick.recommended = true;
+        QVERIFY(isListed(rayePick, allow));
         App noRef = ok;
         noRef.ref.clear();
         QVERIFY(!isListed(noRef, allow));
@@ -849,6 +856,10 @@ private Q_SLOTS:
                  (QSet<QString>{QStringLiteral("org.kde.kcalc"), QStringLiteral("org.kde.kate")}));
         QVERIFY(parseCurationAllow("nope").isEmpty());
 
+        QCOMPARE(parseRetired("{\"retired\":[\"org.vinegarhq.Vinegar\",3,\"\"],\"apps\":[]}"),
+                 (QSet<QString>{QStringLiteral("org.vinegarhq.vinegar")}));
+        QVERIFY(parseRetired("nope").isEmpty());
+
         QList<App> apps{listed(QStringLiteral("org.gimp.GIMP"), QStringLiteral("GIMP")),
                         make(QStringLiteral("org.kde.kcalc.desktop"), QStringLiteral("KCalc"), QStringLiteral("apt"), QStringLiteral("kcalc")),
                         make(QStringLiteral("org.videolan.vlc"), QStringLiteral("VLC"), QStringLiteral("apt"), QStringLiteral("vlc"))};
@@ -984,6 +995,55 @@ private Q_SLOTS:
         QCOMPARE(searchScore(QString(), fire), 0);
     }
 
+    void searchFindsFromAFewLetters()
+    {
+        App community = listed(QStringLiteral("com.rayelinux.Community"), QStringLiteral("Raye Community"), 0, QStringLiteral("Chat with other Raye users"));
+        community.keywords = {QStringLiteral("chat"), QStringLiteral("forum"), QStringLiteral("communauté")};
+        const auto score = [&community](const char *q) { return searchScore(QString::fromUtf8(q), community); };
+        QVERIFY(score("raye c") > 0);
+        QVERIFY(score("comm") > 0);
+        QVERIFY(score("rc") > 0); // first letters of the words
+        QVERIFY(score("r c") > 0);
+        QVERIFY(score("community raye") > 0); // any order
+        QVERIFY(score("comm ray") > 0);
+        QVERIFY(score("raye comunity") > 0); // one letter missing
+        QVERIFY(score("raye communty") > 0);
+        QVERIFY(score("RAYE COMMUNITÉ") > 0);
+        QVERIFY(score("communaute") > 0); // keyword, no accent
+        QVERIFY(score("forum") > 0);
+        QVERIFY(score("raye comunty") == 0); // two letters off
+        QVERIFY(score("rx") == 0);
+        QVERIFY(score("raye") > score("comm")); // prefix beats a later word
+        QVERIFY(score("comm") > score("rc"));
+        QVERIFY(score("rc") > score("chat with")); // the summary comes last
+        QVERIFY(searchScore(QStringLiteral("rc"), listed(QStringLiteral("x.a"), QStringLiteral("Raye Calendar"))) > 0);
+        QCOMPARE(searchScore(QStringLiteral("rc"), listed(QStringLiteral("x.b"), QStringLiteral("Firefox"))), 0);
+    }
+
+    void recommendedFlag()
+    {
+        const QByteArray json =
+            "{\"apps\":["
+            "{\"id\":\"com.rayelinux.Community\",\"name\":\"Raye Community\",\"summary\":\"Chat\",\"apt\":\"raye-community\",\"featured\":true},"
+            "{\"id\":\"org.example.Plain\",\"name\":\"Plain\",\"summary\":\"x\",\"apt\":\"plain-app\"}"
+            "]}";
+        const QList<App> apps = parseExtras(json);
+        QCOMPARE(apps.size(), 2);
+        QVERIFY(apps.at(0).recommended);
+        QVERIFY(!apps.at(1).recommended);
+        Catalog catalog;
+        catalog.setApps(apps);
+        QCOMPARE(catalog.index(0, 0).data(Catalog::RecommendedRole).toBool(), true);
+        QCOMPARE(catalog.index(1, 0).data(Catalog::RecommendedRole).toBool(), false);
+        QCOMPARE(catalog.roleNames().value(Catalog::RecommendedRole), QByteArray("recommended"));
+        const QByteArray cache = encodeCatalog(apps, Feeds{}, {}, QStringLiteral("s"));
+        QList<App> back;
+        Feeds feeds;
+        QStringList order;
+        QVERIFY(decodeCatalog(cache, QStringLiteral("s"), back, feeds, order));
+        QVERIFY(back.value(0).recommended);
+    }
+
     void searchRanking()
     {
         Catalog catalog;
@@ -1104,6 +1164,23 @@ private Q_SLOTS:
         catalog.setInstalled({firefox.ref});
         QVERIFY(catalog.ownsInstall(firefox.ref));
         QCOMPARE(catalog.systemCopy(firefox.ref), QString());
+    }
+
+    // the Start menu's Uninstall asks for the launcher's name, not the catalog id
+    void findsAnAppByItsLauncher()
+    {
+        App vlc = listed(QStringLiteral("org.videolan.VLC"), QStringLiteral("VLC"));
+        vlc.desktopId = QStringLiteral("vlc.desktop");
+        App firefox = listed(QStringLiteral("org.mozilla.firefox"), QStringLiteral("Firefox"));
+        firefox.ref = QStringLiteral("app/org.mozilla.firefox/x86_64/stable");
+        firefox.desktopId = QStringLiteral("org.mozilla.firefox.desktop");
+        Catalog catalog;
+        catalog.setApps({vlc, firefox});
+        catalog.setSystemLaunchers({{QStringLiteral("firefox"), QStringLiteral("Firefox")}});
+        QCOMPARE(catalog.find(QStringLiteral("vlc")).value(QStringLiteral("appId")).toString(), QStringLiteral("org.videolan.VLC"));
+        QCOMPARE(catalog.find(QStringLiteral("VLC")).value(QStringLiteral("appId")).toString(), QStringLiteral("org.videolan.VLC"));
+        QCOMPARE(catalog.find(QStringLiteral("firefox")).value(QStringLiteral("appId")).toString(), QStringLiteral("org.mozilla.firefox"));
+        QVERIFY(catalog.find(QStringLiteral("nothing-like-it")).isEmpty());
     }
 
     void readsSystemLaunchers()
@@ -1262,6 +1339,27 @@ private Q_SLOTS:
         QVERIFY(apps.first().preview);
         QCOMPARE(apps.first().categories, QStringList{QStringLiteral("Graphics")});
         QVERIFY(parseExtras("not json").isEmpty());
+    }
+
+    // an app only Raye lists, as the makers' AppImage or archive, has no
+    // Flathub twin to be listed through: its own icon must be measured
+    void extrasOnlyRayeListsAreListed()
+    {
+        QTemporaryDir tmp;
+        QVERIFY(tmp.isValid());
+        const QString icon = tmp.filePath(QStringLiteral("a.png"));
+        QImage image(128, 128, QImage::Format_ARGB32);
+        image.fill(Qt::blue);
+        QVERIFY(image.save(icon));
+        const QByteArray json = "{\"apps\":[{\"id\":\"org.example.Studio\",\"name\":\"Studio\",\"summary\":\"x\",\"icon\":\"" + icon.toUtf8()
+            + "\",\"appimage\":{\"url\":\"https://example.org/s.tar.gz\",\"sha256\":\"94e7e8c30ec9d50e7c2cf6df32f47dbb9f2863edde923d4ae9e8bbc54da47eb0\"}},"
+              "{\"id\":\"org.example.Noicon\",\"name\":\"Noicon\",\"summary\":\"x\",\"icon\":\"/nowhere/a.png\",\"appimage\":{\"url\":\"https://example.org/n.tar.gz\",\"sha256\":\"94e7e8c30ec9d50e7c2cf6df32f47dbb9f2863edde923d4ae9e8bbc54da47eb0\"}}]}";
+        const QList<App> apps = parseExtras(json);
+        QCOMPARE(apps.size(), 2);
+        QCOMPARE(apps.at(0).source, QStringLiteral("appimage"));
+        QCOMPARE(apps.at(0).iconSize, 128);
+        QVERIFY(isListed(apps.at(0), {}));
+        QVERIFY(!isListed(apps.at(1), {}));
     }
 
     // an entry can say things in both languages; plain text is for both

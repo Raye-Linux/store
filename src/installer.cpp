@@ -13,6 +13,7 @@
 
 #include "installer.h"
 #include "stdioguard.h"
+#include "uninstallcommand.h"
 #include "windowsprograms.h"
 
 #include "applink.h"
@@ -221,13 +222,13 @@ QStringList Installer::command(const QString &verb, const QString &source, const
 {
     // Raye's own entries: the helper downloads, checks the SHA-256 and
     // installs; the sudo group may run it without a password
-    if (source == QLatin1String("raye") && (verb == QLatin1String("install") || verb == QLatin1String("remove")))
+    if (source == QLatin1String("raye") && (verb == QLatin1String("install") || verb == QLatin1String("remove") || verb == QLatin1String("update")))
         return {QStringLiteral("pkexec"), QStringLiteral("/usr/libexec/raye-store-extra"), verb, ref};
     // Windows programs go in the user's own spaces: no root needed
-    if (source == QLatin1String("windows") && (verb == QLatin1String("install") || verb == QLatin1String("remove")))
+    if (source == QLatin1String("windows") && (verb == QLatin1String("install") || verb == QLatin1String("remove") || verb == QLatin1String("update")))
         return {QStringLiteral("/usr/libexec/raye-store-windows"), verb, ref};
     // an AppImage goes in the person's own folder: no root needed
-    if (source == QLatin1String("appimage") && (verb == QLatin1String("install") || verb == QLatin1String("remove")))
+    if (source == QLatin1String("appimage") && (verb == QLatin1String("install") || verb == QLatin1String("remove") || verb == QLatin1String("update")))
         return {QStringLiteral("/usr/libexec/raye-store-appimage"), verb, ref};
     const bool flatpak = source == QLatin1String("flatpak");
     if (verb == QLatin1String("install"))
@@ -382,8 +383,7 @@ void UpdatesModel::reindex()
     if (m_catalog) {
         const QList<App> &apps = m_catalog->apps();
         for (int i = 0; i < apps.size(); ++i)
-            if (apps.at(i).source == QLatin1String("flatpak"))
-                m_catalogRow.insert(apps.at(i).ref, i);
+            m_catalogRow.insert(apps.at(i).ref, i);
     }
     if (!m_updates.isEmpty())
         Q_EMIT dataChanged(index(0), index(int(m_updates.size()) - 1));
@@ -405,6 +405,8 @@ UpdateInfo UpdatesModel::resolved(int row) const
     if (!m_catalog || at < 0 || at >= m_catalog->apps().size())
         return u;
     const App &app = m_catalog->apps().at(at);
+    if (u.appId.isEmpty())
+        u.appId = app.id;
     if (u.name.isEmpty() || u.name == u.appId)
         u.name = app.name;
     if (u.icon.isEmpty())
@@ -437,7 +439,7 @@ QVariant UpdatesModel::data(const QModelIndex &index, int role) const
     case AppIdRole: return u.appId;
     case IconRole: return u.icon;
     case RefRole: return u.ref;
-    case SourceRole: return QStringLiteral("flatpak");
+    case SourceRole: return u.source;
     case OldVersionRole: return u.oldVersion;
     case NewVersionRole: return u.newVersion == u.oldVersion ? QString() : u.newVersion;
     case NotesRole: return u.notes;
@@ -589,7 +591,7 @@ Installer::Presence Installer::presence(const JobSpec &job, int timeoutMs)
     QProcess list;
     const bool flatpak = job.source == QLatin1String("flatpak");
     if (job.source == QLatin1String("windows")) {
-        // a space with no program left in it is as good as gone
+        // Drivers and plugins can stay in the same space after removal.
         list.start(QStringLiteral("raye-windows"), {QStringLiteral("list"), windowsSpace(job.ref), QStringLiteral("--json")});
         if (!list.waitForStarted(timeoutMs) || !list.waitForFinished(timeoutMs) || list.exitStatus() != QProcess::NormalExit) {
             list.kill();
@@ -598,7 +600,30 @@ Installer::Presence Installer::presence(const JobSpec &job, int timeoutMs)
         const QJsonDocument doc = QJsonDocument::fromJson(list.readAllStandardOutput());
         if (list.exitCode() != 0 || !doc.isArray())
             return Unknown;
-        return doc.array().isEmpty() ? Absent : Present;
+        if (doc.array().isEmpty())
+            return Absent;
+        const QString space = windowsSpace(job.ref);
+        QString product = job.name;
+        QFile catalog(qEnvironmentVariable("RAYE_STORE_WINDOWS_DATA", QStringLiteral("/usr/share/raye-store/windows-programs.json")));
+        if (catalog.open(QIODevice::ReadOnly)) {
+            const auto rows = QJsonDocument::fromJson(catalog.readAll()).object().value(QStringLiteral("programs")).toArray();
+            for (const auto &row : rows) {
+                if (row.toObject().value(QStringLiteral("profile")).toString() == space)
+                    product = row.toObject().value(QStringLiteral("name")).toString();
+            }
+        }
+        if (product.isEmpty() || product == space)
+            return Unknown;
+        for (const auto &row : doc.array()) {
+            const auto name = row.toObject().value(QStringLiteral("name")).toString();
+            if (name.isEmpty())
+                return Unknown;
+            const auto suffix = name.mid(product.size()).trimmed();
+            if (name.startsWith(product, Qt::CaseInsensitive)
+                && (suffix.isEmpty() || suffix.front().isDigit() || suffix.startsWith(QLatin1Char('('))))
+                return Present;
+        }
+        return Absent;
     }
     if (flatpak)
         list.start(QStringLiteral("flatpak"), {QStringLiteral("list"), QStringLiteral("--app"), QStringLiteral("--columns=ref")});
@@ -673,6 +698,29 @@ int Installer::uninstall(const QVariantMap &app)
     return queue(QStringLiteral("remove"), app);
 }
 
+QVariantMap Installer::installedLauncher(const QString &launcherId) const
+{
+    const UninstallTarget target = resolveUninstallTarget(launcherId);
+    if (target.source.isEmpty())
+        return {};
+    QString name = target.appId;
+    const QString file = QStandardPaths::locate(QStandardPaths::ApplicationsLocation, target.appId + QStringLiteral(".desktop"));
+    if (!file.isEmpty()) {
+        QFile entry(file);
+        if (entry.open(QIODevice::ReadOnly)) {
+            // the plain "Name=" of the launcher, before any translated one
+            for (const QByteArray &line : entry.readAll().split('\n')) {
+                if (line.startsWith("Name=")) {
+                    name = QString::fromUtf8(line.mid(5)).trimmed();
+                    break;
+                }
+            }
+        }
+    }
+    return {{QStringLiteral("source"), target.source}, {QStringLiteral("ref"), target.ref},
+            {QStringLiteral("appId"), target.appId}, {QStringLiteral("name"), name}};
+}
+
 bool Installer::isRunning(const QVariantMap &app) const
 {
     if (app.value(QStringLiteral("source")).toString() != QLatin1String("flatpak") || !m_runningApps)
@@ -721,7 +769,8 @@ int Installer::queue(const QString &action, const QVariantMap &app)
     if (m_catalog && !m_catalog->systemCopy(spec.ref).isEmpty())
         return 0;
     // system packages are updated by Raye Update
-    if (action == QLatin1String("update") && spec.source != QLatin1String("flatpak"))
+    if (action == QLatin1String("update") && spec.source != QLatin1String("flatpak")
+        && (spec.source == QLatin1String("apt") || !hasUpdate(spec.source, spec.ref)))
         return 0;
     spec.appId = app.value(QStringLiteral("appId")).toString();
     spec.name = app.value(QStringLiteral("name")).toString();
@@ -745,11 +794,19 @@ int Installer::queue(const QString &action, const QVariantMap &app)
     return spec.id;
 }
 
+bool Installer::hasUpdate(const QString &source, const QString &ref) const
+{
+    for (const auto &item : m_updates->updates())
+        if (item.source == source && item.ref == ref)
+            return true;
+    return false;
+}
+
 void Installer::updateAll()
 {
     for (int i = 0; i < m_updates->count(); ++i) {
         const UpdateInfo u = m_updates->resolved(i);
-        queue(QStringLiteral("update"), {{QStringLiteral("source"), QStringLiteral("flatpak")}, {QStringLiteral("ref"), u.ref},
+        queue(QStringLiteral("update"), {{QStringLiteral("source"), u.source}, {QStringLiteral("ref"), u.ref},
                                          {QStringLiteral("appId"), u.appId}, {QStringLiteral("name"), u.name},
                                          {QStringLiteral("iconSource"), u.icon}});
     }
@@ -992,13 +1049,46 @@ void Installer::onUpdatesChecked(const QList<UpdateInfo> &apps, const QStringLis
 {
     if (!m_checking)
         return;
+    if (!m_launcher) {
+        finishChecks(apps, runtimes, error);
+        return;
+    }
+    auto *watcher = new QFutureWatcher<QJsonObject>(this);
+    connect(watcher, &QFutureWatcher<QJsonObject>::finished, this, [this, watcher, apps, runtimes, error] {
+        const auto data = watcher->result();
+        watcher->deleteLater();
+        QList<UpdateInfo> combined = apps;
+        for (const auto &value : data.value(QStringLiteral("items")).toArray()) {
+            const auto obj = value.toObject();
+            UpdateInfo item;
+            item.source = obj.value(QStringLiteral("source")).toString();
+            item.ref = obj.value(QStringLiteral("ref")).toString();
+            item.oldVersion = obj.value(QStringLiteral("old")).toString();
+            item.newVersion = obj.value(QStringLiteral("new")).toString();
+            if (validRef(item.source, item.ref) && item.source != QLatin1String("apt"))
+                combined.append(item);
+        }
+        const bool partial = data.isEmpty() || !data.value(QStringLiteral("errors")).toArray().isEmpty() || !error.isEmpty();
+        finishChecks(combined, runtimes, combined.isEmpty() ? error : QString(), partial);
+    });
+    watcher->setFuture(QtConcurrent::run([] {
+        QProcess helper;
+        helper.start(QStringLiteral("/usr/libexec/raye-store-autoupdate"), {QStringLiteral("--list")});
+        if (!helper.waitForFinished(90000) || helper.exitStatus() != QProcess::NormalExit || helper.exitCode())
+            return QJsonObject();
+        return QJsonDocument::fromJson(helper.readAllStandardOutput()).object();
+    }));
+}
+
+void Installer::finishChecks(const QList<UpdateInfo> &apps, const QStringList &runtimes, const QString &error, bool partial)
+{
     m_checking = false;
     const bool install = m_installAfterCheck && error.isEmpty();
     m_installAfterCheck = false;
     if (error.isEmpty()) {
         m_updates->set(apps);
         m_runtimeUpdates = runtimes;
-        m_updatesError.clear();
+        m_updatesError = partial ? i18n("Some apps could not be checked for updates.") : QString();
         m_lastChecked = QDateTime::currentDateTimeUtc();
     } else {
         // keep what we knew; say why it is not fresh

@@ -86,8 +86,8 @@ class TestWindowsData(unittest.TestCase):
     def test_download_pages(self):
         # a maker who gives its setup only to signed-in accounts: the Store
         # opens its page, and the file it hands out must still find its profile
+        # (none today: TikTok's setup has been public since 2026-12)
         pages = [p for p in programs() if "download" in p]
-        self.assertTrue(pages)
         for p in pages:
             with self.subTest(p["profile"]):
                 self.assertNotIn("installer", p)
@@ -144,7 +144,11 @@ class TestWindowsData(unittest.TestCase):
         # Affinity's setup has no quiet switch: it opens its own window
         self.assertEqual(by["affinity"]["installer"].get("silent", []), [])
         self.assertEqual(by["affinity"]["main"], "Affinity.exe")
-        self.assertTrue(by["tiktok-live-studio"]["download"]["page"].startswith("https://www.tiktok.com/"))
+        # TikTok's downloader needs no account and opens its own window
+        tiktok = by["tiktok-live-studio"]
+        self.assertTrue(tiktok["installer"]["url"].startswith("https://www.tiktok.com/"))
+        self.assertEqual(tiktok["installer"]["silent"], [])
+        self.assertEqual(tiktok["main"], "TikTok LIVE Studio Launcher.exe")
 
     def test_rekordbox(self):
         p = {p["profile"]: p for p in programs()}["rekordbox"]

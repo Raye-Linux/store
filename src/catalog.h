@@ -83,6 +83,8 @@ struct App {
     // Windows programs with no version here that this app stands in for
     // (alternatives.h)
     QStringList replaces;
+    // extras.json "featured": the apps Raye recommends
+    bool recommended = false;
     // from the feeds
     bool verified = false;
     qint64 popularity = 0;   // installs last month (archive apps: scaled)
@@ -223,6 +225,10 @@ QSet<QString> parseCurationAllow(const QByteArray &json);
 // their popcon count scaled so the top one ranks with the top Flathub app.
 void applyFeeds(QList<App> &apps, const Feeds &feeds, const QHash<QString, qint64> &aptRank);
 
+// The ids extras.json retires ("retired"): still there for whoever installed
+// them, no longer offered to anyone else.
+QSet<QString> parseRetired(const QByteArray &json);
+
 // The rules of what the Store lists: a name, a summary, an icon of 64 px
 // or more, a way to install it; archive apps also need a screenshot or
 // a place in curation.json's allow list; hidden launchers never show.
@@ -282,7 +288,8 @@ public:
         MinimumAgeRole, BrandLightRole, BrandDarkRole, UrlsRole, DesktopIdRole, IsFreeRole,
         VerifiedRole, PopularityRole, TrendingRole, UpdatedAtRole, AddedAtRole, RatingAvgRole,
         RatingCountRole, RatingHistogramRole, KindRole, ListedRole, SystemCopyRole, WindowsStateRole,
-        WindowsNoteRole, DownloadSizeRole, WindowsAntiCheatRole, ReplacesRole, LibraryRole, FormatsRole
+        WindowsNoteRole, DownloadSizeRole, WindowsAntiCheatRole, ReplacesRole, LibraryRole, FormatsRole,
+        RecommendedRole
     };
 
     explicit Catalog(QObject *parent = nullptr);

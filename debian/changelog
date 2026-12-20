@@ -1,3 +1,67 @@
+raye-store (2.0.8) resolute; urgency=medium
+
+  * Raye 3.0: RuStudio, a Roblox Studio made for Linux, is now in
+    the Store, found by "roblox", "roblox studio", "studio" and
+    "vinegar". It installs without a password, and the Store updates it to
+    each new release the makers publish. Vinegar is no longer offered to new
+    people; whoever has it keeps it and its updates.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 17 Dec 2026 23:30:00 +0000
+
+raye-store (2.0.7) resolute; urgency=medium
+
+  * Apps that come from their makers' own repository (ChatGPT, Heroic,
+    TeamViewer and the like) are now updated by the Store: they are listed in
+    the Updates tab with an Update button and updated with the other
+    updates. Raye Update leaves them to the Store.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 17 Dec 2026 14:00:00 +0000
+
+raye-store (2.0.6) resolute; urgency=medium
+
+  * Raye 2.5: search finds an app from a few letters. "comm", "raye c" and
+    "rc" all find Raye Community; the order of the words does not matter,
+    capitals and accents do not matter, and one wrong letter is forgiven
+    from five letters up. The best matches (exact name, then start of the
+    name, then a word of it) come first.
+  * Apps Raye recommends, starting with Raye Community, show a
+    "Recommended" badge in the search suggestions and on their cards.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 17 Dec 2026 03:00:00 +0000
+
+raye-store (2.0.5) resolute; urgency=medium
+
+  * Raye 2.5: FL Studio installs from the Store again. Image-Line removed
+    26.1.7 from its server, so Install failed at once; the Store now
+    fetches FL Studio 26.2.2 and offers it as an update where 26.1.7 is
+    installed.
+  * TikTok LIVE Studio installs from the Store in one click, with no
+    account: the Store fetches TikTok's own downloader (checked against
+    its SHA-256) and opens it, then "Install now" in its window.
+  * A setup the list marks as having no quiet switches opens its own
+    window instead of being given switches it does not take.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Wed, 16 Dec 2026 18:40:00 +0000
+
+raye-store (2.0.4) resolute; urgency=medium
+
+  * Uninstall from the Start menu's search now works for apps such as VLC,
+    Spotify and Firefox: the Store finds the app by its launcher, or asks to
+    remove the package or Flatpak that owns it, instead of saying "This app
+    isn't available".
+  * Hidamari is no longer suggested in place of Wallpaper Engine: on KDE it
+    covers the whole desktop.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Wed, 16 Dec 2026 13:00:00 +0000
+
+raye-store (2.0.3) resolute; urgency=medium
+
+  * Show updates on app pages and in the Library for managed apps.
+  * Check Windows releases and defer updates while a space is busy.
+  * Use quiet uninstallers and preserve unrelated programs in a space.
+
+ -- Raye Linux <noreply@users.noreply.github.com>  Mon, 14 Dec 2026 22:00:00 +0000
+
 raye-store (2.0.2) resolute; urgency=medium
 
   * Apps from the Store now update by themselves: Flatpak apps (system and

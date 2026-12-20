@@ -293,6 +293,58 @@
             "categories": [
                 "Game"
             ]
+        },
+        {
+            "id": "org.rustudio.RuStudio",
+            "name": "RuStudio",
+            "summary": {
+                "en": "Make Roblox games with a Studio built for Linux",
+                "fr": "Créez des jeux Roblox avec un Studio fait pour Linux"
+            },
+            "description": {
+                "en": "<p>RuStudio is a Roblox Studio that runs natively on Linux, written in Rust. Open, edit and save your Roblox places, press Play and run them with real Luau scripts, physics, characters and menus. It has the Explorer, Properties, Output, a script editor and the Studio plugins you know.</p><p>You can sign in with your Roblox account to open and publish your places. RuStudio is made by its own team, not by Roblox. It checks for new versions when it starts, and the Store keeps it up to date too.</p>",
+                "fr": "<p>RuStudio est un Roblox Studio qui tourne nativement sur Linux, écrit en Rust. Ouvrez, modifiez et enregistrez vos lieux Roblox, appuyez sur Jouer et lancez-les avec de vrais scripts Luau, la physique, les personnages et les menus. Il a l'Explorateur, les Propriétés, la Sortie, un éditeur de scripts et les plugins Studio que vous connaissez.</p><p>Vous pouvez vous connecter avec votre compte Roblox pour ouvrir et publier vos lieux. RuStudio est fait par sa propre équipe, pas par Roblox. Il cherche les nouvelles versions au démarrage, et le Store le garde aussi à jour.</p>"
+            },
+            "icon": "/usr/share/raye-store/icons/rustudio.png",
+            "developer": "RuStudio",
+            "license": "GPL-3.0-only",
+            "homepage": "https://github.com/rustudio-org/rustudio",
+            "keywords": [
+                "roblox",
+                "roblox studio",
+                "studio",
+                "vinegar",
+                "luau",
+                "rbxl",
+                "game development",
+                "games"
+            ],
+            "version": "0.11.2",
+            "appimage": {
+                "url": "https://github.com/rustudio-org/rustudio/releases/download/v0.11.2/rustudio-linux-x86_64.tar.gz",
+                "sha256": "a568ff9c6077f034025005cdb3929cd5b52382bd9da56de866fc0f94b59de89e",
+                "archive": "rustudio",
+                "env": {
+                    "RUSTUDIO_API_DUMP": "{dir}/api-dump.json",
+                    "RUSTUDIO_SUITE_PLUGINS_DIR": "{dir}/plugins"
+                },
+                "windows": [
+                    {
+                        "id": "rustudio",
+                        "name": "RuStudio"
+                    }
+                ],
+                "updates": {
+                    "github": "rustudio-org/rustudio",
+                    "asset": "rustudio-linux-x86_64.tar.gz"
+                }
+            },
+            "categories": [
+                "Development"
+            ]
         }
+    ],
+    "retired": [
+        "org.vinegarhq.Vinegar"
     ]
 }

@@ -28,6 +28,7 @@
 #include <QFileInfo>
 #include <QFileSystemWatcher>
 #include <QFutureWatcher>
+#include <QImageReader>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -140,6 +141,36 @@ bool nearMiss(const QString &query, const QString &candidate)
             return true;
     }
     return false;
+}
+
+// the first letters of the words: "rc" for Raye Community
+QString initialsOf(const QStringList &nameWords)
+{
+    QString out;
+    for (const QString &w : nameWords)
+        out += w.at(0);
+    return out;
+}
+
+// every typed word starts a different word of the name, in any order; with
+// typos, a word of 5 letters or more may be one letter off
+bool wordsMatch(const QStringList &typed, const QStringList &nameWords, bool typos)
+{
+    QList<bool> used(nameWords.size(), false);
+    for (const QString &t : typed) {
+        bool found = false;
+        for (qsizetype i = 0; i < nameWords.size() && !found; ++i) {
+            if (used.at(i))
+                continue;
+            if (nameWords.at(i).startsWith(t) || (typos && t.size() >= 5 && nearMiss(t, nameWords.at(i)))) {
+                used[i] = true;
+                found = true;
+            }
+        }
+        if (!found)
+            return false;
+    }
+    return true;
 }
 
 QList<IconCandidate> iconCandidates(const AppStream::Component &c)
@@ -331,7 +362,7 @@ bool canInstallWindowsPrograms()
 }
 
 // bump when App, Feeds or what fills them changes
-constexpr int kCacheFormat = 5;
+constexpr int kCacheFormat = 6;
 
 Loaded loadCached()
 {
@@ -392,8 +423,10 @@ Loaded loadEverything(const QByteArray &sources)
         auto it = byId.find(appKey(extra.id));
         if (it == byId.end())
             byId.insert(appKey(extra.id), extra);
-        else
+        else {
             mergeFormats(*it, extra);
+            it->recommended = it->recommended || extra.recommended;
+        }
     }
     const QString windowsData = windowsDataFile();
     const WindowsListing windows = readWindowsListing(readSmall(windowsData), QFileInfo(windowsData).absolutePath() + QStringLiteral("/icons"),
@@ -422,8 +455,9 @@ Loaded loadEverything(const QByteArray &sources)
     out.apps = byId.values();
     applyFeeds(out.apps, out.feeds, parseAptRank(readSmall(kShare + QStringLiteral("/apt-rank.tsv"))));
     const QSet<QString> allow = parseCurationAllow(readSmall(kShare + QStringLiteral("/curation.json")));
+    const QSet<QString> retired = parseRetired(readSmall(kShare + QStringLiteral("/extras.json")));
     for (App &app : out.apps)
-        app.listed = isListed(app, allow);
+        app.listed = isListed(app, allow) && !retired.contains(appKey(app.id).toLower());
     hideArchiveTwins(out.apps);
     // listed with the words of the most complete entry, installed the best way
     for (App &app : out.apps)
@@ -713,7 +747,7 @@ static Stream &appFields(Stream &s, A &a)
       % a.brandLight % a.brandDark % a.homepage % a.help % a.donate % a.bugtracker % a.licenseUrl % a.desktopId % a.isFree
       % a.preview % a.noDisplay % a.windowsState % a.windowsNote % a.windowsAntiCheat % a.downloadSize % a.downloadPage
       % a.verified % a.popularity % a.trending % a.updatedAt % a.addedAt % a.ratingAvg % a.ratingCount
-      % a.ratingHistogram % a.listed % a.replaces % a.formats;
+      % a.ratingHistogram % a.listed % a.replaces % a.formats % a.recommended;
     return s;
 }
 
@@ -842,6 +876,9 @@ QList<App> parseExtras(const QByteArray &json, bool french)
         app.summary = pick(o.value(QStringLiteral("summary")));
         app.description = pick(o.value(QStringLiteral("description")));
         app.icon = o.value(QStringLiteral("icon")).toString();
+        // an app only Raye lists (no Flathub twin) is judged on its icon too
+        if (app.icon.startsWith(QLatin1Char('/')))
+            app.iconSize = qMax(0, QImageReader(app.icon).size().width());
         const QString homepage = o.value(QStringLiteral("homepage")).toString();
         if (homepage.startsWith(QLatin1String("https://")))
             app.homepage = homepage;
@@ -857,6 +894,7 @@ QList<App> parseExtras(const QByteArray &json, bool french)
         for (const QJsonValue &c : o.value(QStringLiteral("categories")).toArray())
             app.categories.append(c.toString());
         app.preview = o.value(QStringLiteral("preview")).toBool();
+        app.recommended = o.value(QStringLiteral("featured")).toBool();
         if (app.id.isEmpty() || app.name.isEmpty())
             continue;
         App image = app;
@@ -1302,6 +1340,16 @@ QSet<QString> parseCurationAllow(const QByteArray &json)
     return allow;
 }
 
+QSet<QString> parseRetired(const QByteArray &json)
+{
+    QSet<QString> retired;
+    for (const QJsonValue &v : QJsonDocument::fromJson(json).object().value(QStringLiteral("retired")).toArray()) {
+        if (v.isString() && !v.toString().isEmpty())
+            retired.insert(appKey(v.toString()).toLower());
+    }
+    return retired;
+}
+
 void applyFeeds(QList<App> &apps, const Feeds &feeds, const QHash<QString, qint64> &aptRank)
 {
     qint64 flathubTop = 0, aptTop = 0;
@@ -1343,7 +1391,7 @@ bool isListed(const App &app, const QSet<QString> &allow)
         return !app.name.isEmpty() && !app.summary.isEmpty();
     if (app.name.isEmpty() || app.summary.isEmpty() || app.ref.isEmpty() || app.noDisplay || app.icon.isEmpty())
         return false;
-    if (app.source == QLatin1String("raye") || app.source == QLatin1String("windows"))
+    if (app.source == QLatin1String("raye") || app.source == QLatin1String("windows") || app.recommended)
         return true; // curated by hand
     const bool remote = app.icon.startsWith(QLatin1String("https://")) || app.icon.startsWith(QLatin1String("http://"));
     // remote icons come at 128 px when AppStream does not say
@@ -1410,8 +1458,15 @@ int searchScore(const QString &query, const App &app)
         if (nameWords.mid(i).join(QLatin1Char(' ')).startsWith(q))
             return 60;
     }
+    const QStringList queryWords = words(q);
+    if (queryWords.size() >= 2 && nameWords.size() >= 2 && wordsMatch(queryWords, nameWords, false))
+        return 58;
+    if (nameWords.size() >= 2 && queryWords.size() == 1 && q.size() >= 2 && initialsOf(nameWords).startsWith(q))
+        return 55;
     const bool fuzzy = q.size() >= 5;
     if (fuzzy) {
+        if (queryWords.size() >= 2 && nameWords.size() >= 2 && wordsMatch(queryWords, nameWords, true))
+            return 50;
         if (nearMiss(q, name))
             return 50;
         for (const QString &w : nameWords) {
@@ -1440,7 +1495,6 @@ int searchScore(const QString &query, const App &app)
     if (best)
         return best;
     const QStringList summaryWords = words(foldText(app.summary));
-    const QStringList queryWords = words(q);
     if (queryWords.isEmpty())
         return 0;
     for (const QString &qw : queryWords) {
@@ -1823,6 +1877,7 @@ QVariant Catalog::data(const QModelIndex &index, int role) const
     case DesktopIdRole: return a.desktopId;
     case IsFreeRole: return a.isFree;
     case VerifiedRole: return a.verified;
+    case RecommendedRole: return a.recommended;
     case PopularityRole: return a.popularity;
     case TrendingRole: return a.trending;
     case UpdatedAtRole: return dateOrNothing(a.updatedAt);
@@ -1872,6 +1927,15 @@ QVariantMap Catalog::find(const QString &appId) const
         if (appKey(m_apps.at(row).id).compare(key, Qt::CaseInsensitive) == 0)
             found = row;
     }
+    // the Start menu names an app by its launcher ("vlc", "firefox"):
+    // the app that owns that launcher, or that the system's copy stands for
+    for (int row = 0; row < m_apps.size() && found < 0 && !key.isEmpty(); ++row) {
+        const App &app = m_apps.at(row);
+        const QString launcher = m_systemCopies.value(app.ref);
+        if ((!app.desktopId.isEmpty() && appKey(app.desktopId).compare(key, Qt::CaseInsensitive) == 0)
+            || (!launcher.isEmpty() && appKey(launcher).compare(key, Qt::CaseInsensitive) == 0))
+            found = row;
+    }
     if (found < 0)
         return {};
     QVariantMap m;
@@ -1891,7 +1955,7 @@ QHash<int, QByteArray> Catalog::roleNames() const
             {InstalledRole, "installed"}, {SystemCopyRole, "systemCopy"}, {LibraryRole, "inLibrary"}, {PreviewRole, "preview"}, {ReleasesRole, "releases"},
             {MinimumAgeRole, "minimumAge"}, {BrandLightRole, "brandLight"}, {BrandDarkRole, "brandDark"},
             {UrlsRole, "urls"}, {DesktopIdRole, "desktopId"}, {IsFreeRole, "isFree"},
-            {VerifiedRole, "verified"}, {PopularityRole, "popularity"}, {TrendingRole, "trending"},
+            {VerifiedRole, "verified"}, {RecommendedRole, "recommended"}, {PopularityRole, "popularity"}, {TrendingRole, "trending"},
             {UpdatedAtRole, "updatedAt"}, {AddedAtRole, "addedAt"}, {RatingAvgRole, "ratingAvg"},
             {RatingCountRole, "ratingCount"}, {RatingHistogramRole, "ratingHistogram"},
             {KindRole, "kind"}, {ListedRole, "listed"}, {WindowsStateRole, "windowsState"},

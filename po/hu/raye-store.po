@@ -1,0 +1,2719 @@
+# hu translation of raye-store.
+# This file is distributed under the same license as the Raye packages.
+msgid ""
+msgstr ""
+"Project-Id-Version: raye-store\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/debfile.cpp:30 src/debfile.cpp:73
+#, kde-format
+msgid "We can't open this file"
+msgstr ""
+
+#: src/debfile.cpp:36 src/debfile.cpp:207 src/main.cpp:262
+#, kde-format
+msgid "We couldn't install %1"
+msgstr ""
+
+#: src/debfile.cpp:111 src/debfile.cpp:119
+#, kde-format
+msgid "This app can't be installed"
+msgstr ""
+
+#: src/debfile.cpp:133
+#, kde-format
+msgid "Waiting for your password…"
+msgstr ""
+
+#: src/debfile.cpp:159
+#, kde-format
+msgid "Getting ready…"
+msgstr ""
+
+#: src/debfile.cpp:161
+#, kde-format
+msgid "Downloading what it needs…"
+msgstr ""
+
+#: src/debfile.cpp:163 src/qml/JobStatus.qml:46
+#, kde-format
+msgid "Installing…"
+msgstr ""
+
+#: src/debfile.cpp:215
+#, kde-format
+msgid ""
+"This file isn't there anymore. It may have been moved, renamed or deleted."
+msgstr ""
+
+#: src/debfile.cpp:217 src/debfile.cpp:270
+#, kde-format
+msgid "You don't have permission to open this file."
+msgstr ""
+
+#: src/debfile.cpp:219
+#, kde-format
+msgid ""
+"This file can't be opened from where it is. Move it to your Downloads folder "
+"and try again."
+msgstr ""
+
+#: src/debfile.cpp:221
+#, kde-format
+msgid "Raye couldn't read this file. Try opening it again."
+msgstr ""
+
+#: src/debfile.cpp:252
+#, kde-format
+msgid "Installing it removes %1 from this PC: this app brings its own."
+msgstr ""
+
+#: src/debfile.cpp:268
+#, kde-format
+msgid "We can't find this file. It may have been moved or deleted."
+msgstr ""
+
+#: src/debfile.cpp:272
+#, kde-format
+msgid "This file isn't an app package."
+msgstr ""
+
+#: src/debfile.cpp:274
+#, kde-format
+msgid "This file is damaged and can't be installed. Try downloading it again."
+msgstr ""
+
+#: src/debfile.cpp:276
+#, kde-format
+msgid "This file is too large to be an app package."
+msgstr ""
+
+#: src/debfile.cpp:278
+#, kde-format
+msgid ""
+"This app is made for a different kind of processor and can't run on this PC."
+msgstr ""
+
+#: src/debfile.cpp:279
+#, kde-format
+msgid ""
+"This app is made for a different kind of processor (%1) and can't run on "
+"this PC."
+msgstr ""
+
+#: src/debfile.cpp:281
+#, kde-format
+msgid ""
+"This app needs other parts that Raye can't find. It may be made for a "
+"different system."
+msgstr ""
+
+#: src/debfile.cpp:282
+#, kde-format
+msgid ""
+"This app needs %1, which Raye can't find. It may be made for a different "
+"system."
+msgstr ""
+
+#: src/debfile.cpp:284
+#, kde-format
+msgid "This app can't be installed alongside an app that's already on this PC."
+msgstr ""
+
+#: src/debfile.cpp:285
+#, kde-format
+msgid "This app can't be installed alongside %1, which is already on this PC."
+msgstr ""
+
+#: src/debfile.cpp:287
+#, kde-format
+msgid ""
+"Installing this app would remove a part of Raye, so it can't be installed "
+"this way."
+msgstr ""
+
+#: src/debfile.cpp:288
+#, kde-format
+msgid ""
+"Installing this app would remove %1, a part of Raye, so it can't be "
+"installed this way."
+msgstr ""
+
+#: src/debfile.cpp:290
+#, kde-format
+msgid "This file changed after it was opened. Open it again to install it."
+msgstr ""
+
+#: src/debfile.cpp:292
+#, kde-format
+msgid ""
+"This file would replace a part of Raye itself, so it can't be installed this "
+"way."
+msgstr ""
+
+#: src/debfile.cpp:294
+#, kde-format
+msgid "A newer version of this app is already installed."
+msgstr ""
+
+#: src/debfile.cpp:296 src/installer.cpp:150
+#, kde-format
+msgid "Another install or update is running. Try again when it's done."
+msgstr ""
+
+#: src/debfile.cpp:298
+#, kde-format
+msgid "There isn't enough free space on this PC."
+msgstr ""
+
+#: src/debfile.cpp:300
+#, kde-format
+msgid ""
+"We couldn't download what this app needs. Check your internet connection and "
+"try again."
+msgstr ""
+
+#: src/debfile.cpp:302
+#, kde-format
+msgid "The app's own setup didn't finish. Try again, or ask whoever made it."
+msgstr ""
+
+#: src/debfile.cpp:303
+#, kde-format
+msgid "Something went wrong while installing this app."
+msgstr ""
+
+#: src/installer.cpp:146
+#, kde-format
+msgid "You're offline. Check your internet connection and try again."
+msgstr ""
+
+#: src/installer.cpp:147
+#, kde-format
+msgid "There isn't enough space on this PC. Free up some space and try again."
+msgstr ""
+
+#: src/installer.cpp:148
+#, kde-format
+msgid "Canceled."
+msgstr ""
+
+#: src/installer.cpp:149
+#, kde-format
+msgid "You need root access to do this."
+msgstr ""
+
+#: src/installer.cpp:151 src/qml/Main.qml:108
+#, kde-format
+msgid "This app isn't available right now."
+msgstr ""
+
+#: src/installer.cpp:152
+#, kde-format
+msgid "Other apps or Raye itself need this, so it can't be removed."
+msgstr ""
+
+#: src/installer.cpp:153
+#, kde-format
+msgid ""
+"The download was damaged or isn't the expected file, so nothing was "
+"installed. Try again."
+msgstr ""
+
+#: src/installer.cpp:154
+#, kde-format
+msgid "The program's setup stopped before the end. Try again."
+msgstr ""
+
+#: src/installer.cpp:155
+#, kde-format
+msgid "The program's setup closed before the program was installed. Try again."
+msgstr ""
+
+#: src/installer.cpp:158
+#, kde-format
+msgid "Something went wrong. Try again later."
+msgstr ""
+
+#: src/installer.cpp:167
+#, kde-format
+msgid "That didn't work. The system says: %1"
+msgstr ""
+
+#: src/installer.cpp:181 src/qml/ui/Format.qml:84
+#, kde-format
+msgctxt "a size in gigabytes"
+msgid "%1 GB"
+msgstr ""
+
+#: src/installer.cpp:183 src/qml/ui/Format.qml:86
+#, kde-format
+msgctxt "a size in megabytes"
+msgid "%1 MB"
+msgstr ""
+
+#: src/installer.cpp:185 src/qml/ui/Format.qml:87
+#, kde-format
+msgctxt "a size in kilobytes"
+msgid "%1 KB"
+msgstr ""
+
+#: src/installer.cpp:186
+#, kde-format
+msgctxt "a size in bytes"
+msgid "%1 bytes"
+msgstr ""
+
+#: src/installer.cpp:190
+#, kde-format
+msgctxt "bytes downloaded of the whole download"
+msgid "%1 of %2"
+msgstr ""
+
+#: src/installer.cpp:818
+#, kde-format
+msgid "App components"
+msgstr ""
+
+#: src/installer.cpp:910
+#, kde-format
+msgid "%1 is still on this PC."
+msgstr ""
+
+#: src/installer.cpp:1091
+#, kde-format
+msgid "Some apps could not be checked for updates."
+msgstr ""
+
+#: src/installer.cpp:1735
+#, kde-format
+msgid "Removing %1 would remove %2, which is needed by Raye Linux."
+msgstr ""
+
+#: src/main.cpp:85
+#, kde-format
+msgid "Open Store"
+msgstr ""
+
+#: src/main.cpp:128 src/main.cpp:246 src/qml/Main.qml:12
+#: src/qml/SettingsPage.qml:113
+#, kde-format
+msgid "Store"
+msgstr ""
+
+#: src/main.cpp:130
+#, kde-format
+msgid "Apps for Raye Linux"
+msgstr ""
+
+#: src/main.cpp:137
+#, kde-format
+msgid "App to show: its id, or an appstream:// link"
+msgstr ""
+
+#: src/main.cpp:138
+#, kde-format
+msgid "Open the page of this app"
+msgstr ""
+
+#: src/main.cpp:140
+#, kde-format
+msgid "Remove this app, with no window, and print how it goes as JSON lines"
+msgstr ""
+
+#: src/main.cpp:142
+#, kde-format
+msgid "Open the small window that installs this .deb file"
+msgstr ""
+
+#: src/main.cpp:243
+#, kde-format
+msgid "%1 is still installing. We'll let you know when it's ready."
+msgstr ""
+
+#: src/main.cpp:244
+#, kde-format
+msgid "One app is still installing. We'll let you know when it's ready."
+msgid_plural ""
+"%1 apps are still installing. We'll let you know when they're ready."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/main.cpp:257 src/qml/DebInstall.qml:38
+#, kde-format
+msgid "%1 is ready"
+msgstr ""
+
+#: src/main.cpp:257 src/qml/DebInstall.qml:264
+#, kde-format
+msgid "Find it in Start."
+msgstr ""
+
+#: src/main.cpp:260
+#, kde-format
+msgid "We couldn't remove %1"
+msgstr ""
+
+#: src/main.cpp:261
+#, kde-format
+msgid "We couldn't update %1"
+msgstr ""
+
+#: src/qml/AppPage.qml:189
+#, kde-format
+msgctxt "@title"
+msgid "Screenshots"
+msgstr ""
+
+#: src/qml/AppPage.qml:218 src/qml/ui/ScreenshotViewer.qml:77
+#, kde-format
+msgctxt "@action:button screenshots"
+msgid "Previous"
+msgstr ""
+
+#: src/qml/AppPage.qml:227 src/qml/ui/ScreenshotViewer.qml:86
+#, kde-format
+msgctxt "@action:button screenshots"
+msgid "Next"
+msgstr ""
+
+#: src/qml/AppPage.qml:237
+#, kde-format
+msgctxt "@title"
+msgid "Description"
+msgstr ""
+
+#: src/qml/AppPage.qml:279 src/qml/ui/ReviewCard.qml:94
+#, kde-format
+msgctxt "@action:button"
+msgid "Show less"
+msgstr ""
+
+#: src/qml/AppPage.qml:279
+#, kde-format
+msgctxt "@action:button"
+msgid "Show more"
+msgstr ""
+
+#: src/qml/AppPage.qml:291
+#, kde-format
+msgctxt "@title"
+msgid "Ratings and reviews"
+msgstr ""
+
+#: src/qml/AppPage.qml:306 src/qml/ui/AppCard.qml:147
+#, kde-format
+msgctxt "@info"
+msgid "One rating"
+msgid_plural "%1 ratings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/qml/AppPage.qml:350
+#, kde-format
+msgid "Not enough people have rated this app yet."
+msgstr ""
+
+#: src/qml/AppPage.qml:364
+#, kde-format
+msgctxt "@action:button"
+msgid "Write a review"
+msgstr ""
+
+#: src/qml/AppPage.qml:370
+#, kde-format
+msgid "Install the app to review it."
+msgstr ""
+
+#: src/qml/AppPage.qml:408
+#, kde-format
+msgctxt "@action:button"
+msgid "Show more reviews"
+msgstr ""
+
+#: src/qml/AppPage.qml:413
+#, kde-format
+msgid "No reviews yet. Be the first to write one."
+msgstr ""
+
+#: src/qml/AppPage.qml:414
+#, kde-format
+msgid "No reviews yet."
+msgstr ""
+
+#: src/qml/AppPage.qml:425
+#, kde-format
+msgctxt "@title"
+msgid "What's new"
+msgstr ""
+
+#: src/qml/AppPage.qml:427 src/qml/LibraryPage.qml:125
+#, kde-format
+msgctxt "@info"
+msgid "Version %1"
+msgstr ""
+
+#: src/qml/AppPage.qml:452
+#, kde-format
+msgctxt "@title"
+msgid "Additional information"
+msgstr ""
+
+#: src/qml/AppPage.qml:489
+#, kde-format
+msgctxt "@title row of apps"
+msgid "People also like"
+msgstr ""
+
+#: src/qml/AppPage.qml:554
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "The maker checked this app's page on Flathub"
+msgstr ""
+
+#: src/qml/AppPage.qml:572
+#, kde-format
+msgctxt "@info 4.5 · 1.2K ratings"
+msgid "%1 · %2 ratings"
+msgstr ""
+
+#: src/qml/AppPage.qml:573
+#, kde-format
+msgid "Not enough ratings yet"
+msgstr ""
+
+#: src/qml/AppPage.qml:584 src/qml/AppPage.qml:843
+#, kde-format
+msgctxt "@info age rating"
+msgid "Ages %1+"
+msgstr ""
+
+#: src/qml/AppPage.qml:585 src/qml/AppPage.qml:844
+#, kde-format
+msgctxt "@info age rating"
+msgid "Everyone"
+msgstr ""
+
+#: src/qml/AppPage.qml:589
+#, kde-format
+msgctxt "@info an early version"
+msgid "Preview"
+msgstr ""
+
+#: src/qml/AppPage.qml:611 src/qml/DebInstall.qml:330
+#, kde-format
+msgid "Install"
+msgstr ""
+
+#: src/qml/AppPage.qml:620 src/qml/ui/GetButton.qml:35
+#, kde-format
+msgctxt "@action:button %1 is the maker, like TikTok"
+msgid "Get it from %1"
+msgstr ""
+
+#: src/qml/AppPage.qml:629 src/qml/LibraryPage.qml:128
+#: src/qml/LibraryPage.qml:171
+#, kde-format
+msgctxt "@action:button"
+msgid "Update"
+msgstr ""
+
+#: src/qml/AppPage.qml:637 src/qml/DebInstall.qml:338
+#: src/qml/LibraryPage.qml:176
+#, kde-format
+msgid "Open"
+msgstr ""
+
+#: src/qml/AppPage.qml:644 src/qml/ui/UninstallDialog.qml:21
+#, kde-format
+msgid "Uninstall"
+msgstr ""
+
+#: src/qml/AppPage.qml:655
+#, kde-format
+msgctxt "@label the app's format: APT package, Flatpak, AppImage"
+msgid "Format"
+msgstr ""
+
+#: src/qml/AppPage.qml:667
+#, kde-format
+msgctxt "@action:button %1 is a format, like APT package"
+msgid "%1 (recommended)"
+msgstr ""
+
+#: src/qml/AppPage.qml:689
+#, kde-format
+msgid "Installing means you accept its <a href=\"%1\">license terms</a>."
+msgstr ""
+
+#: src/qml/AppPage.qml:701
+#, kde-format
+msgid ""
+"%1 gives its installer only to people signed in to their account. Sign in on "
+"the page that opens, download it, then open the file from your Downloads "
+"folder: Raye sets it up from there."
+msgstr ""
+
+#: src/qml/AppPage.qml:804
+#, kde-format
+msgid ""
+"Preview: an early version that is still being written. Expect missing "
+"features."
+msgstr ""
+
+#: src/qml/AppPage.qml:813
+#, kde-format
+msgid "Installed on this PC · system"
+msgstr ""
+
+#: src/qml/AppPage.qml:814
+#, kde-format
+msgid "Its maker's own installer, from its maker's page, not checked by Raye"
+msgstr ""
+
+#: src/qml/AppPage.qml:816
+#, kde-format
+msgid "Its maker's own installer, checked by Raye · %1"
+msgstr ""
+
+#: src/qml/AppPage.qml:817
+#, kde-format
+msgid "Its maker's own installer, checked by Raye"
+msgstr ""
+
+#: src/qml/AppPage.qml:818
+#, kde-format
+msgid "Free · from Flathub"
+msgstr ""
+
+#: src/qml/AppPage.qml:819
+#, kde-format
+msgid "Free · offered by Raye, from its makers"
+msgstr ""
+
+#: src/qml/AppPage.qml:820
+#, kde-format
+msgid "Free · an AppImage from its makers, checked by Raye"
+msgstr ""
+
+#: src/qml/AppPage.qml:821
+#, kde-format
+msgid "Free · a Raye Linux package"
+msgstr ""
+
+#: src/qml/AppPage.qml:834
+#, kde-format
+msgctxt "@label"
+msgid "Made by"
+msgstr ""
+
+#: src/qml/AppPage.qml:836
+#, kde-format
+msgctxt "@label"
+msgid "License"
+msgstr ""
+
+#: src/qml/AppPage.qml:836
+#, kde-format
+msgctxt "@info license"
+msgid "Proprietary"
+msgstr ""
+
+#: src/qml/AppPage.qml:837
+#, kde-format
+msgctxt "@info license: %1 is its name"
+msgid "Free and open source (%1)"
+msgstr ""
+
+#: src/qml/AppPage.qml:838
+#, kde-format
+msgctxt "@label"
+msgid "Version"
+msgstr ""
+
+#: src/qml/AppPage.qml:839
+#, kde-format
+msgctxt "@label"
+msgid "Last update"
+msgstr ""
+
+#: src/qml/AppPage.qml:840
+#, kde-format
+msgctxt "@label"
+msgid "Category"
+msgstr ""
+
+#: src/qml/AppPage.qml:843
+#, kde-format
+msgctxt "@label"
+msgid "Age rating"
+msgstr ""
+
+#: src/qml/AppPage.qml:846
+#, kde-format
+msgctxt "@label"
+msgid "Installs last month"
+msgstr ""
+
+#: src/qml/AppPage.qml:848
+#, kde-format
+msgctxt "@label"
+msgid "Comes from"
+msgstr ""
+
+#: src/qml/AppPage.qml:850
+#, kde-format
+msgctxt "@label"
+msgid "Website"
+msgstr ""
+
+#: src/qml/AppPage.qml:851
+#, kde-format
+msgctxt "@label"
+msgid "Help"
+msgstr ""
+
+#: src/qml/AppPage.qml:851
+#, kde-format
+msgctxt "@info link"
+msgid "Get help"
+msgstr ""
+
+#: src/qml/AppPage.qml:852
+#, kde-format
+msgctxt "@label"
+msgid "Problems"
+msgstr ""
+
+#: src/qml/AppPage.qml:852
+#, kde-format
+msgctxt "@info link"
+msgid "Report a problem"
+msgstr ""
+
+#: src/qml/AppPage.qml:868
+#, kde-format
+msgid "Report this review?"
+msgstr ""
+
+#: src/qml/AppPage.qml:869
+#, kde-format
+msgid ""
+"Report it if it's rude, spam, or not about the app. The review is hidden for "
+"you now, and for everyone once several people report it."
+msgstr ""
+
+#: src/qml/AppPage.qml:870 src/qml/ui/ReviewCard.qml:137
+#, kde-format
+msgctxt "@action:button report a review"
+msgid "Report"
+msgstr ""
+
+#: src/qml/AppPage.qml:875
+#, kde-format
+msgid "Delete your review?"
+msgstr ""
+
+#: src/qml/AppPage.qml:876
+#, kde-format
+msgid ""
+"It will be removed from the Open Desktop Ratings Service. You can write a "
+"new one after."
+msgstr ""
+
+#: src/qml/AppPage.qml:877 src/qml/ui/ReviewCard.qml:154
+#, kde-format
+msgctxt "@action:button the person's own review"
+msgid "Delete"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:40
+#, kde-format
+msgctxt "@title row of games"
+msgid "More game launchers"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:41 src/qml/HomePage.qml:57
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Top free games"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:42
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Trending games"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:43 src/qml/HomePage.qml:75
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Best rated games"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:44
+#, kde-format
+msgctxt "@title row of apps"
+msgid "New games"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:45
+#, kde-format
+msgctxt "@title row of games"
+msgid "Action"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:46
+#, kde-format
+msgctxt "@title row of games"
+msgid "Strategy"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:47
+#, kde-format
+msgctxt "@title row of games"
+msgid "Racing"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:48
+#, kde-format
+msgctxt "@title row of games"
+msgid "Puzzle and casual"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:49
+#, kde-format
+msgctxt "@title row of games"
+msgid "Arcade"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:50
+#, kde-format
+msgctxt "@title row of games"
+msgid "Shooters"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:51
+#, kde-format
+msgctxt "@title row of games"
+msgid "Adventure and role-playing"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:52
+#, kde-format
+msgctxt "@title row of games"
+msgid "Simulation"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:53
+#, kde-format
+msgctxt "@title row of games"
+msgid "Family"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:54
+#, kde-format
+msgctxt "@title row of games"
+msgid "Play online with others"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:55
+#, kde-format
+msgctxt "@title row of games"
+msgid "Emulators"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:56
+#, kde-format
+msgctxt "@title row of games"
+msgid "Launchers and tools"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:57 src/qml/BrowsePage.qml:77 src/qml/HomePage.qml:78
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Recently updated"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:59 src/qml/HomePage.qml:51
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Top free apps"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:60
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Trending apps"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:61 src/qml/HomePage.qml:54
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Coming from Windows?"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:62 src/qml/HomePage.qml:66
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Best rated"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:63 src/qml/HomePage.qml:65
+#, kde-format
+msgctxt "@title row of apps"
+msgid "New and notable"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:64 src/qml/HomePage.qml:67
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Productivity"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:65 src/qml/HomePage.qml:68
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Photo and design"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:66
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Video"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:67 src/qml/HomePage.qml:69
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Music and audio"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:68 src/qml/HomePage.qml:70
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Watch and listen"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:69
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Internet"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:70 src/qml/HomePage.qml:71
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Social"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:71 src/qml/HomePage.qml:72
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Developer tools"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:72 src/qml/HomePage.qml:74
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Education"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:73
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Science"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:74
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Money"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:75
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Security and privacy"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:76 src/qml/HomePage.qml:73
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Utilities and tools"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:84
+#, kde-format
+msgctxt "@title page"
+msgid "Games"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:84
+#, kde-format
+msgctxt "@title page"
+msgid "Apps"
+msgstr ""
+
+#: src/qml/BrowsePage.qml:89
+#, kde-format
+msgid "Free games, and the launchers for the ones you already own."
+msgstr ""
+
+#: src/qml/BrowsePage.qml:90
+#, kde-format
+msgid "Every app here is free."
+msgstr ""
+
+#: src/qml/BrowsePage.qml:140 src/qml/HomePage.qml:134
+#, kde-format
+msgctxt "@title"
+msgid "Collections"
+msgstr ""
+
+#: src/qml/DebInstall.qml:20
+#, kde-format
+msgid "App Installer"
+msgstr ""
+
+#: src/qml/DebInstall.qml:37
+#, kde-format
+msgid "Installing %1"
+msgstr ""
+
+#: src/qml/DebInstall.qml:42
+#, kde-format
+msgid "Update %1?"
+msgstr ""
+
+#: src/qml/DebInstall.qml:43
+#, kde-format
+msgid "%1 is already installed"
+msgstr ""
+
+#: src/qml/DebInstall.qml:44
+#, kde-format
+msgid "A newer version of %1 is installed"
+msgstr ""
+
+#: src/qml/DebInstall.qml:46
+#, kde-format
+msgid "Install %1?"
+msgstr ""
+
+#: src/qml/DebInstall.qml:55
+#, kde-format
+msgid "Version %1"
+msgstr ""
+
+#: src/qml/DebInstall.qml:57
+#, kde-format
+msgid "On this PC: %1"
+msgstr ""
+
+#: src/qml/DebInstall.qml:121
+#, kde-format
+msgid "Publisher: %1"
+msgstr ""
+
+#: src/qml/DebInstall.qml:164
+#, kde-format
+msgid ""
+"%1 is also in the Store, and that's the one we recommend: it updates by "
+"itself and is set up for Raye."
+msgstr ""
+
+#: src/qml/DebInstall.qml:167
+#, kde-format
+msgid "Get it from the Store"
+msgstr ""
+
+#: src/qml/DebInstall.qml:189
+#, kde-format
+msgid ""
+"This app doesn't come from the Store, so Raye can't check it. Install it "
+"only if you trust where you got it."
+msgstr ""
+
+#: src/qml/DebInstall.qml:197
+#, kde-format
+msgid "Reading the app…"
+msgstr ""
+
+#: src/qml/DebInstall.qml:203
+#, kde-format
+msgctxt "how far an install is"
+msgid "%1%"
+msgstr ""
+
+#: src/qml/DebInstall.qml:279
+#, kde-format
+msgid "Hide details"
+msgstr ""
+
+#: src/qml/DebInstall.qml:279
+#, kde-format
+msgid "Show details"
+msgstr ""
+
+#: src/qml/DebInstall.qml:322 src/qml/JobStatus.qml:88
+#: src/qml/ui/ConfirmDialog.qml:105 src/qml/ui/ReviewDialog.qml:324
+#, kde-format
+msgid "Cancel"
+msgstr ""
+
+#: src/qml/DebInstall.qml:322
+#, kde-format
+msgid "Close"
+msgstr ""
+
+#: src/qml/DebInstall.qml:330
+#, kde-format
+msgid "Update"
+msgstr ""
+
+#: src/qml/HomePage.qml:52
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Trending"
+msgstr ""
+
+#: src/qml/HomePage.qml:53
+#, kde-format
+msgctxt "@title row of apps"
+msgid "Essential apps"
+msgstr ""
+
+#: src/qml/HomePage.qml:61
+#, kde-format
+msgctxt "@title row of Windows programs"
+msgid "Optimized for Raye"
+msgstr ""
+
+#: src/qml/HomePage.qml:62
+#, kde-format
+msgctxt "@title row of Windows programs"
+msgid "Your Windows favorites"
+msgstr ""
+
+#: src/qml/HomePage.qml:157
+#, kde-format
+msgctxt "@title"
+msgid "Browse by category"
+msgstr ""
+
+#: src/qml/HomePage.qml:180
+#, kde-format
+msgctxt "@title"
+msgid "The apps can't be shown right now"
+msgstr ""
+
+#: src/qml/HomePage.qml:181
+#, kde-format
+msgid ""
+"Raye couldn't load the list of apps. Check that you're connected to the "
+"internet, then try again."
+msgstr ""
+
+#: src/qml/HomePage.qml:184
+#, kde-format
+msgctxt "@action:button"
+msgid "Try again"
+msgstr ""
+
+#: src/qml/JobStatus.qml:28
+#, kde-format
+msgid "Canceling…"
+msgstr ""
+
+#: src/qml/JobStatus.qml:32 src/qml/LibraryPage.qml:128
+#, kde-format
+msgid "Waiting…"
+msgstr ""
+
+#: src/qml/JobStatus.qml:32
+#, kde-format
+msgid "Starting…"
+msgstr ""
+
+#: src/qml/JobStatus.qml:35
+#, kde-format
+msgid "Updating · %1%"
+msgstr ""
+
+#: src/qml/JobStatus.qml:35
+#, kde-format
+msgid "Downloading · %1%"
+msgstr ""
+
+#: src/qml/JobStatus.qml:36 src/qml/LibraryPage.qml:54
+#, kde-format
+msgid "Updating…"
+msgstr ""
+
+#: src/qml/JobStatus.qml:36
+#, kde-format
+msgid "Downloading…"
+msgstr ""
+
+#: src/qml/JobStatus.qml:39
+#, kde-format
+msgid "Finishing the update…"
+msgstr ""
+
+#: src/qml/JobStatus.qml:42
+#, kde-format
+msgid "Checking the download…"
+msgstr ""
+
+#: src/qml/JobStatus.qml:44
+#, kde-format
+msgid "Getting it ready · %1%"
+msgstr ""
+
+#: src/qml/JobStatus.qml:45
+#, kde-format
+msgid "Getting it ready…"
+msgstr ""
+
+#: src/qml/JobStatus.qml:46
+#, kde-format
+msgid "Installing · %1%"
+msgstr ""
+
+#: src/qml/JobStatus.qml:48
+#, kde-format
+msgid "Removing…"
+msgstr ""
+
+#: src/qml/JobStatus.qml:79
+#, kde-format
+msgid "Finish in the setup window that opened."
+msgstr ""
+
+#: src/qml/JobStatus.qml:94
+#, kde-format
+msgid "Stop and leave nothing installed"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:28
+#, kde-format
+msgctxt "@info time"
+msgid "Just now"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:29
+#, kde-format
+msgctxt "@info time"
+msgid "One minute ago"
+msgid_plural "%1 minutes ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/qml/LibraryPage.qml:30
+#, kde-format
+msgctxt "@info time"
+msgid "One hour ago"
+msgid_plural "%1 hours ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/qml/LibraryPage.qml:31
+#, kde-format
+msgctxt "@info time"
+msgid "Yesterday"
+msgid_plural "%1 days ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/qml/LibraryPage.qml:41 src/qml/Main.qml:326
+#, kde-format
+msgid "Library"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:47
+#, kde-format
+msgctxt "@info:status"
+msgid "Checking…"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:47
+#, kde-format
+msgctxt "@action:button"
+msgid "Get updates"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:54
+#, kde-format
+msgid "Update all"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:65
+#, kde-format
+msgctxt "@title the PCs of the Raye account"
+msgid "Your devices"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:66
+#, kde-format
+msgid "The apps on your other PCs"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:84
+#, kde-format
+msgid "Downloads"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:115
+#, kde-format
+msgid "One update available"
+msgid_plural "%1 updates available"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/qml/LibraryPage.qml:124
+#, kde-format
+msgctxt "@info version 1.2 → 1.3"
+msgid "Version %1 → %2"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:145
+#, kde-format
+msgctxt "@title"
+msgid "Installed"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:147
+#, kde-format
+msgctxt "@option:radio show"
+msgid "All"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:147
+#, kde-format
+msgctxt "@option:radio show"
+msgid "Apps"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:148
+#, kde-format
+msgctxt "@option:radio show"
+msgid "Games"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:165
+#, kde-format
+msgctxt "@info kind of app"
+msgid "Game"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:165
+#, kde-format
+msgctxt "@info kind of app"
+msgid "App"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:166
+#, kde-format
+msgctxt "@info where the app comes from"
+msgid "System"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:184
+#, kde-format
+msgctxt "@action:button more actions for an app"
+msgid "More"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:189
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Show in Store"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:194
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Uninstall…"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:207
+#, kde-format
+msgctxt "@title"
+msgid "No games yet"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:207
+#, kde-format
+msgctxt "@title"
+msgid "No apps yet"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:208
+#, kde-format
+msgid "Apps you install from the Store show up here."
+msgstr ""
+
+#: src/qml/LibraryPage.qml:211
+#, kde-format
+msgctxt "@action:button"
+msgid "Browse apps"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:222
+#, kde-format
+msgctxt "@title"
+msgid "Recent activity"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:235
+#, kde-format
+msgctxt "@info"
+msgid "Uninstalled"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:235
+#, kde-format
+msgctxt "@info"
+msgid "Updated"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:235
+#, kde-format
+msgctxt "@info"
+msgid "Installed"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:236
+#, kde-format
+msgctxt "@info"
+msgid "Canceled"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:237
+#, kde-format
+msgctxt "@info"
+msgid "Couldn't uninstall"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:237
+#, kde-format
+msgctxt "@info"
+msgid "Couldn't update"
+msgstr ""
+
+#: src/qml/LibraryPage.qml:237
+#, kde-format
+msgctxt "@info"
+msgid "Couldn't install"
+msgstr ""
+
+#: src/qml/ListPage.qml:77
+#, kde-format
+msgctxt "@title search results"
+msgid "Results for “%1”"
+msgstr ""
+
+#: src/qml/ListPage.qml:83
+#, kde-format
+msgctxt "@info"
+msgid "One app"
+msgid_plural "%1 apps"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/qml/ListPage.qml:99
+#, kde-format
+msgctxt "@option:radio search in"
+msgid "All"
+msgstr ""
+
+#: src/qml/ListPage.qml:99
+#, kde-format
+msgctxt "@option:radio search in"
+msgid "Apps"
+msgstr ""
+
+#: src/qml/ListPage.qml:100
+#, kde-format
+msgctxt "@option:radio search in"
+msgid "Games"
+msgstr ""
+
+#: src/qml/ListPage.qml:101
+#, kde-format
+msgctxt "@option:radio sort by"
+msgid "Most popular"
+msgstr ""
+
+#: src/qml/ListPage.qml:101
+#, kde-format
+msgctxt "@option:radio sort by"
+msgid "Top rated"
+msgstr ""
+
+#: src/qml/ListPage.qml:102
+#, kde-format
+msgctxt "@option:radio sort by"
+msgid "Newest"
+msgstr ""
+
+#: src/qml/ListPage.qml:102
+#, kde-format
+msgctxt "@option:radio sort by"
+msgid "Name"
+msgstr ""
+
+#: src/qml/ListPage.qml:207
+#, kde-format
+msgctxt "@title"
+msgid "No results for “%1”"
+msgstr ""
+
+#: src/qml/ListPage.qml:208
+#, kde-format
+msgid "Try searching in all apps and games, or check the spelling."
+msgstr ""
+
+#: src/qml/ListPage.qml:209
+#, kde-format
+msgid "Check the spelling, or try a shorter or different word."
+msgstr ""
+
+#: src/qml/ListPage.qml:212
+#, kde-format
+msgctxt "@action:button"
+msgid "Search everything"
+msgstr ""
+
+#: src/qml/Main.qml:141
+#, kde-format
+msgid "That did not work: %1"
+msgstr ""
+
+#: src/qml/Main.qml:298
+#, kde-format
+msgid "Home"
+msgstr ""
+
+#: src/qml/Main.qml:307
+#, kde-format
+msgctxt "@title navigation"
+msgid "Apps"
+msgstr ""
+
+#: src/qml/Main.qml:316
+#, kde-format
+msgctxt "@title navigation"
+msgid "Games"
+msgstr ""
+
+#: src/qml/Main.qml:331
+#, kde-format
+msgid "One update"
+msgid_plural "%1 updates"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/qml/Main.qml:338
+#, kde-format
+msgctxt "@title navigation"
+msgid "Settings"
+msgstr ""
+
+#: src/qml/Main.qml:382
+#, kde-format
+msgid "Back"
+msgstr ""
+
+#: src/qml/Main.qml:385
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Back (Alt+Left)"
+msgstr ""
+
+#: src/qml/Main.qml:396
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Search (Ctrl+F)"
+msgstr ""
+
+#: src/qml/Main.qml:436
+#, kde-format
+msgctxt "@action:button the Raye account"
+msgid "Account"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:15
+#, kde-format
+msgctxt "@title the Store's settings page"
+msgid "Settings"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:23
+#, kde-format
+msgctxt "@title"
+msgid "App updates"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:25
+#, kde-format
+msgid "Update apps automatically"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:26
+#, kde-format
+msgid ""
+"Once a day, when this PC is plugged in and idle. Raye Update looks after the "
+"system. Last run: %1"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:26
+#, kde-format
+msgid ""
+"Once a day, when this PC is plugged in and idle. Raye Update looks after the "
+"system."
+msgstr ""
+
+#: src/qml/SettingsPage.qml:31
+#, kde-format
+msgid "Updates for Raye Linux"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:32
+#, kde-format
+msgid "Raye Update installs them, with the security fixes and the drivers."
+msgstr ""
+
+#: src/qml/SettingsPage.qml:33
+#, kde-format
+msgctxt "@action:button"
+msgid "Open Raye Update"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:41
+#, kde-format
+msgctxt "@title where apps are downloaded from"
+msgid "Where apps come from"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:59
+#, kde-format
+msgctxt "@title"
+msgid "Repair"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:62
+#, kde-format
+msgid "Repair packages"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:63
+#, kde-format
+msgid "Done. The packages are in order."
+msgstr ""
+
+#: src/qml/SettingsPage.qml:64
+#, kde-format
+msgid "Some packages could not be repaired. Try again after a restart."
+msgstr ""
+
+#: src/qml/SettingsPage.qml:65
+#, kde-format
+msgid "Finish installs that stopped halfway and add what is missing."
+msgstr ""
+
+#: src/qml/SettingsPage.qml:66
+#, kde-format
+msgctxt "@info:status"
+msgid "Repairing…"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:66
+#, kde-format
+msgctxt "@action:button"
+msgid "Repair"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:72
+#, kde-format
+msgid "Delete downloaded packages"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:73
+#, kde-format
+msgid "Done. Installed apps are not touched."
+msgstr ""
+
+#: src/qml/SettingsPage.qml:74
+#, kde-format
+msgid "They could not be deleted. Try again in a moment."
+msgstr ""
+
+#: src/qml/SettingsPage.qml:75
+#, kde-format
+msgid "Frees the space taken by packages that are already installed."
+msgstr ""
+
+#: src/qml/SettingsPage.qml:76
+#, kde-format
+msgctxt "@info:status"
+msgid "Deleting…"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:76
+#, kde-format
+msgctxt "@action:button"
+msgid "Delete"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:85
+#, kde-format
+msgctxt "@title"
+msgid "Search"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:87
+#, kde-format
+msgid "Show system packages"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:88
+#, kde-format
+msgid "Also list tools and other parts of the system when you search."
+msgstr ""
+
+#: src/qml/SettingsPage.qml:97
+#, kde-format
+msgctxt "@title"
+msgid "About this app"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:118
+#, kde-format
+msgctxt "@info %1 is a version number"
+msgid "Version %1"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:139 src/qml/SettingsPage.qml:166
+#, kde-format
+msgctxt "@info a source is used"
+msgid "In use"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:139 src/qml/SettingsPage.qml:166
+#, kde-format
+msgctxt "@info a source is not used"
+msgid "Not in use"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:269
+#, kde-format
+msgctxt "@info a switch is on"
+msgid "On"
+msgstr ""
+
+#: src/qml/SettingsPage.qml:269
+#, kde-format
+msgctxt "@info a switch is off"
+msgid "Off"
+msgstr ""
+
+#: src/qml/ui/AppCard.qml:144
+#, kde-format
+msgctxt "@info how many ratings, on an app card: (1.2K)"
+msgid "(%1)"
+msgstr ""
+
+#: src/qml/ui/AppCard.qml:153
+#, kde-format
+msgctxt "@info on an app card"
+msgid "Installed"
+msgstr ""
+
+#: src/qml/ui/AppCard.qml:154
+#, kde-format
+msgctxt "@info on an app card: an early version"
+msgid "Preview"
+msgstr ""
+
+#: src/qml/ui/AppCard.qml:155
+#, kde-format
+msgctxt "@info on an app card: costs nothing"
+msgid "Free"
+msgstr ""
+
+#: src/qml/ui/CardRow.qml:111
+#, kde-format
+msgctxt "@action:button scroll a row of apps"
+msgid "Previous"
+msgstr ""
+
+#: src/qml/ui/CardRow.qml:120
+#, kde-format
+msgctxt "@action:button scroll a row of apps"
+msgid "Next"
+msgstr ""
+
+#: src/qml/ui/Collections.qml:11
+#, kde-format
+msgctxt "@title collection"
+msgid "Work from home"
+msgstr ""
+
+#: src/qml/ui/Collections.qml:12
+#, kde-format
+msgctxt "@info collection"
+msgid "Calls, chat, documents, mail"
+msgstr ""
+
+#: src/qml/ui/Collections.qml:16
+#, kde-format
+msgctxt "@title collection"
+msgid "Start streaming"
+msgstr ""
+
+#: src/qml/ui/Collections.qml:17
+#, kde-format
+msgctxt "@info collection"
+msgid "Go live, record, clean up your sound"
+msgstr ""
+
+#: src/qml/ui/Collections.qml:20
+#, kde-format
+msgctxt "@title collection"
+msgid "Make music"
+msgstr ""
+
+#: src/qml/ui/Collections.qml:21
+#, kde-format
+msgctxt "@info collection"
+msgid "Record, compose, mix"
+msgstr ""
+
+#: src/qml/ui/Collections.qml:24
+#, kde-format
+msgctxt "@title collection"
+msgid "Edit photos and videos"
+msgstr ""
+
+#: src/qml/ui/Collections.qml:25
+#, kde-format
+msgctxt "@info collection"
+msgid "Retouch, draw, cut, export"
+msgstr ""
+
+#: src/qml/ui/Collections.qml:29
+#, kde-format
+msgctxt "@title collection"
+msgid "Play together"
+msgstr ""
+
+#: src/qml/ui/Collections.qml:30
+#, kde-format
+msgctxt "@info collection"
+msgid "Games and the apps to play with friends"
+msgstr ""
+
+#: src/qml/ui/Format.qml:12
+#, kde-format
+msgctxt "@title category"
+msgid "Productivity"
+msgstr ""
+
+#: src/qml/ui/Format.qml:13
+#, kde-format
+msgctxt "@title category"
+msgid "Photo & design"
+msgstr ""
+
+#: src/qml/ui/Format.qml:14
+#, kde-format
+msgctxt "@title category"
+msgid "Music & video"
+msgstr ""
+
+#: src/qml/ui/Format.qml:15
+#, kde-format
+msgctxt "@title category"
+msgid "Internet"
+msgstr ""
+
+#: src/qml/ui/Format.qml:16
+#, kde-format
+msgctxt "@title category"
+msgid "Social"
+msgstr ""
+
+#: src/qml/ui/Format.qml:17
+#, kde-format
+msgctxt "@title category"
+msgid "Education"
+msgstr ""
+
+#: src/qml/ui/Format.qml:18
+#, kde-format
+msgctxt "@title category"
+msgid "Developer tools"
+msgstr ""
+
+#: src/qml/ui/Format.qml:19
+#, kde-format
+msgctxt "@title category"
+msgid "Utilities"
+msgstr ""
+
+#: src/qml/ui/Format.qml:22
+#, kde-format
+msgctxt "@title game genre"
+msgid "Action"
+msgstr ""
+
+#: src/qml/ui/Format.qml:23
+#, kde-format
+msgctxt "@title game genre"
+msgid "Adventure"
+msgstr ""
+
+#: src/qml/ui/Format.qml:24
+#, kde-format
+msgctxt "@title game genre"
+msgid "Strategy"
+msgstr ""
+
+#: src/qml/ui/Format.qml:25
+#, kde-format
+msgctxt "@title game genre"
+msgid "Puzzle"
+msgstr ""
+
+#: src/qml/ui/Format.qml:26
+#, kde-format
+msgctxt "@title game genre"
+msgid "Simulation"
+msgstr ""
+
+#: src/qml/ui/Format.qml:27
+#, kde-format
+msgctxt "@title game genre"
+msgid "Emulators"
+msgstr ""
+
+#: src/qml/ui/Format.qml:28
+#, kde-format
+msgctxt "@title game genre"
+msgid "Launchers"
+msgstr ""
+
+#: src/qml/ui/Format.qml:36
+#, kde-format
+msgctxt "@info category of one app"
+msgid "Game"
+msgstr ""
+
+#: src/qml/ui/Format.qml:72
+#, kde-format
+msgctxt "@info a number in thousands, as in 1.2K ratings"
+msgid "%1K"
+msgstr ""
+
+#: src/qml/ui/Format.qml:74
+#, kde-format
+msgctxt "@info a number in millions, as in 3.4M downloads"
+msgid "%1M"
+msgstr ""
+
+#: src/qml/ui/Format.qml:102
+#, kde-format
+msgctxt "@info where the app comes from"
+msgid "Flathub"
+msgstr ""
+
+#: src/qml/ui/Format.qml:103
+#, kde-format
+msgctxt "@info where the app comes from"
+msgid "Raye, from its makers"
+msgstr ""
+
+#: src/qml/ui/Format.qml:104
+#, kde-format
+msgctxt "@info where the app comes from"
+msgid "An AppImage from its makers, checked by Raye"
+msgstr ""
+
+#: src/qml/ui/Format.qml:105
+#, kde-format
+msgctxt "@info where the app comes from"
+msgid "Its maker's page"
+msgstr ""
+
+#: src/qml/ui/Format.qml:106
+#, kde-format
+msgctxt "@info where the app comes from"
+msgid "Its maker's installer, checked by Raye"
+msgstr ""
+
+#: src/qml/ui/Format.qml:107
+#, kde-format
+msgctxt "@info where the app comes from"
+msgid "Raye Linux packages"
+msgstr ""
+
+#: src/qml/ui/Format.qml:113
+#, kde-format
+msgctxt "@item app format"
+msgid "APT package"
+msgstr ""
+
+#: src/qml/ui/Format.qml:114
+#, kde-format
+msgctxt "@item app format, a package file from the app's makers"
+msgid ".deb package"
+msgstr ""
+
+#: src/qml/ui/Format.qml:115
+#, kde-format
+msgctxt "@item app format"
+msgid "Flatpak"
+msgstr ""
+
+#: src/qml/ui/Format.qml:116
+#, kde-format
+msgctxt "@item app format"
+msgid "AppImage"
+msgstr ""
+
+#: src/qml/ui/Format.qml:122
+#, kde-format
+msgid ""
+"From Raye Linux's packages: it fits the system and Raye Update keeps it up "
+"to date."
+msgstr ""
+
+#: src/qml/ui/Format.qml:123
+#, kde-format
+msgid "Its makers' own package, checked by Raye before it installs."
+msgstr ""
+
+#: src/qml/ui/Format.qml:124
+#, kde-format
+msgid "From Flathub: it runs in a sandbox, and the Store keeps it up to date."
+msgstr ""
+
+#: src/qml/ui/Format.qml:125
+#, kde-format
+msgid "One file in your own folder, for you only: no password needed."
+msgstr ""
+
+#: src/qml/ui/Format.qml:133
+#, kde-format
+msgctxt "@info a Windows program checked one by one"
+msgid "Optimized for Raye"
+msgstr ""
+
+#: src/qml/ui/Format.qml:134
+#, kde-format
+msgctxt "@info a Windows program on the standard settings"
+msgid "Works on Raye"
+msgstr ""
+
+#: src/qml/ui/Format.qml:135
+#, kde-format
+msgctxt "@info a Windows program Raye tried: part of it doesn't work"
+msgid "Partly works on Raye"
+msgstr ""
+
+#: src/qml/ui/Format.qml:136
+#, kde-format
+msgctxt "@info a game whose anti-cheat refuses this system"
+msgid "Doesn't work on Raye"
+msgstr ""
+
+#: src/qml/ui/Format.qml:137
+#, kde-format
+msgctxt "@info the version made for this system, not the Windows one"
+msgid "Native app"
+msgstr ""
+
+#: src/qml/ui/Format.qml:152
+#, kde-format
+msgid ""
+"Raye installed and tried this program itself, and runs it with settings made "
+"for it."
+msgstr ""
+
+#: src/qml/ui/Format.qml:153
+#, kde-format
+msgid ""
+"Runs with Raye's standard settings for Windows programs. It hasn't been "
+"checked one by one yet."
+msgstr ""
+
+#: src/qml/ui/Format.qml:154
+#, kde-format
+msgid ""
+"Raye tried it: it opens and does most of its job, but not everything works "
+"here."
+msgstr ""
+
+#: src/qml/ui/Format.qml:156
+#, kde-format
+msgid ""
+"Its anti-cheat refuses this system. Raye won't try to get around it: that "
+"gets accounts banned."
+msgstr ""
+
+#: src/qml/ui/Format.qml:157
+#, kde-format
+msgid "This one can't run on Raye for now, for the reason given with it."
+msgstr ""
+
+#: src/qml/ui/Format.qml:158
+#, kde-format
+msgid ""
+"This is the native version, not the Windows one. It starts faster and fits "
+"in better on Raye."
+msgstr ""
+
+#: src/qml/ui/Format.qml:169
+#, kde-format
+msgctxt "@info separator between program names"
+msgid ", "
+msgstr ""
+
+#: src/qml/ui/Format.qml:168
+#, kde-format
+msgctxt "@info %1 is one to three Windows program names"
+msgid "Instead of %1"
+msgstr ""
+
+#: src/qml/ui/Format.qml:173
+#, kde-format
+msgid "%1 has no version for Raye. This app does the same kind of work."
+msgstr ""
+
+#: src/qml/ui/Format.qml:174
+#, kde-format
+msgid ""
+"These Windows programs have no version for Raye. This app does the same kind "
+"of work."
+msgstr ""
+
+#: src/qml/ui/Format.qml:182
+#, kde-format
+msgid ""
+"Raye turns on Steam Play for every game when it installs Steam, so Windows "
+"games install and start with one click. Games whose anti-cheat refuses Linux "
+"still won't start."
+msgstr ""
+
+#: src/qml/ui/Format.qml:185
+#, kde-format
+msgid ""
+"Sign in to Epic Games, GOG and Amazon from Heroic to see all your games. The "
+"first time it starts, Heroic downloads what Windows games need to run."
+msgstr ""
+
+#: src/qml/ui/Format.qml:195
+#, kde-format
+msgctxt "@info date format, Qt syntax"
+msgid "MMMM d, yyyy"
+msgstr ""
+
+#: src/qml/ui/GetButton.qml:30
+#, kde-format
+msgctxt "@info:status"
+msgid "Removing…"
+msgstr ""
+
+#: src/qml/ui/GetButton.qml:31
+#, kde-format
+msgctxt "@info:status"
+msgid "Waiting…"
+msgstr ""
+
+#: src/qml/ui/GetButton.qml:32
+#, kde-format
+msgctxt "@info:status percent done"
+msgid "%1%"
+msgstr ""
+
+#: src/qml/ui/GetButton.qml:33
+#, kde-format
+msgctxt "@info:status"
+msgid "Installing…"
+msgstr ""
+
+#: src/qml/ui/GetButton.qml:34
+#, kde-format
+msgctxt "@action:button start the app"
+msgid "Open"
+msgstr ""
+
+#: src/qml/ui/GetButton.qml:36
+#, kde-format
+msgctxt "@action:button"
+msgid "Install"
+msgstr ""
+
+#: src/qml/ui/GetButton.qml:37
+#, kde-format
+msgctxt "@action:button"
+msgid "Open %1"
+msgstr ""
+
+#: src/qml/ui/GetButton.qml:38
+#, kde-format
+msgctxt "@action:button"
+msgid "Install %1"
+msgstr ""
+
+#: src/qml/ui/Hero.qml:38
+#, kde-format
+msgctxt "@title the featured apps at the top"
+msgid "Featured"
+msgstr ""
+
+#: src/qml/ui/Hero.qml:95
+#, kde-format
+msgctxt "@action:button featured apps"
+msgid "Previous"
+msgstr ""
+
+#: src/qml/ui/Hero.qml:105
+#, kde-format
+msgctxt "@action:button featured apps"
+msgid "Next"
+msgstr ""
+
+#: src/qml/ui/InfoBar.qml:63
+#, kde-format
+msgctxt "@action:button close the message"
+msgid "Close"
+msgstr ""
+
+#: src/qml/ui/LauncherSpotlight.qml:24
+#, kde-format
+msgctxt "@info what Steam brings"
+msgid "Your Steam library. Windows games run too: Steam Play is already on."
+msgstr ""
+
+#: src/qml/ui/LauncherSpotlight.qml:26
+#, kde-format
+msgctxt "@info what Heroic brings"
+msgid "Your Epic Games, GOG and Amazon games, in one launcher."
+msgstr ""
+
+#: src/qml/ui/LauncherSpotlight.qml:34
+#, kde-format
+msgctxt "@title"
+msgid "Bring your PC games"
+msgstr ""
+
+#: src/qml/ui/NavItem.qml:24
+#, kde-format
+msgctxt "@info:tooltip a place and its keyboard shortcut"
+msgid "%1 (%2)"
+msgstr ""
+
+#: src/qml/ui/RecommendedPill.qml:18
+#, kde-format
+msgctxt "@info badge under an app Raye recommends"
+msgid "Recommended"
+msgstr ""
+
+#: src/qml/ui/ReviewCard.qml:43
+#, kde-format
+msgctxt "@info a label over the person's own review"
+msgid "Your review"
+msgstr ""
+
+#: src/qml/ui/ReviewCard.qml:50
+#, kde-format
+msgctxt "@info a review written in another language than the reader's"
+msgid "Other language"
+msgstr ""
+
+#: src/qml/ui/ReviewCard.qml:66
+#, kde-format
+msgctxt "@info a review posted without a name"
+msgid "Anonymous"
+msgstr ""
+
+#: src/qml/ui/ReviewCard.qml:94
+#, kde-format
+msgctxt "@action:button"
+msgid "Read more"
+msgstr ""
+
+#: src/qml/ui/ReviewCard.qml:110
+#, kde-format
+msgctxt "@info after voting on a review"
+msgid "Thanks for your feedback"
+msgstr ""
+
+#: src/qml/ui/ReviewCard.qml:111
+#, kde-format
+msgctxt "@info"
+msgid "Was this helpful?"
+msgstr ""
+
+#: src/qml/ui/ReviewCard.qml:119
+#, kde-format
+msgctxt "@action:button"
+msgid "Helpful, one person said so"
+msgid_plural "Helpful, %1 people said so"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/qml/ui/ReviewCard.qml:125
+#, kde-format
+msgctxt "@action:button"
+msgid "Not helpful, one person said so"
+msgid_plural "Not helpful, %1 people said so"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/qml/ui/ReviewDialog.qml:129
+#, kde-format
+msgctxt "@title:window"
+msgid "Rate and review"
+msgstr ""
+
+#: src/qml/ui/ReviewDialog.qml:154
+#, kde-format
+msgctxt "@info a rating of none yet"
+msgid "Pick a rating"
+msgstr ""
+
+#: src/qml/ui/ReviewDialog.qml:155
+#, kde-format
+msgctxt "@info a rating of 1 star out of 5"
+msgid "Hated it"
+msgstr ""
+
+#: src/qml/ui/ReviewDialog.qml:156
+#, kde-format
+msgctxt "@info a rating of 2 stars out of 5"
+msgid "Didn't like it"
+msgstr ""
+
+#: src/qml/ui/ReviewDialog.qml:157
+#, kde-format
+msgctxt "@info a rating of 3 stars out of 5"
+msgid "It's OK"
+msgstr ""
+
+#: src/qml/ui/ReviewDialog.qml:158
+#, kde-format
+msgctxt "@info a rating of 4 stars out of 5"
+msgid "Liked it"
+msgstr ""
+
+#: src/qml/ui/ReviewDialog.qml:159
+#, kde-format
+msgctxt "@info a rating of 5 stars out of 5"
+msgid "Loved it"
+msgstr ""
+
+#: src/qml/ui/ReviewDialog.qml:165 src/qml/ui/ReviewDialog.qml:171
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Title"
+msgstr ""
+
+#: src/qml/ui/ReviewDialog.qml:170
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Sum it up in a few words"
+msgstr ""
+
+#: src/qml/ui/ReviewDialog.qml:175 src/qml/ui/ReviewDialog.qml:209
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Your review"
+msgstr ""
+
+#: src/qml/ui/ReviewDialog.qml:194
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "What did you like? What could be better?"
+msgstr ""
+
+#: src/qml/ui/ReviewDialog.qml:246
+#, kde-format
+msgctxt "@info characters used out of the most allowed"
+msgid "%1/%2"
+msgstr ""
+
+#: src/qml/ui/ReviewDialog.qml:251 src/qml/ui/ReviewDialog.qml:257
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Name shown with your review"
+msgstr ""
+
+#: src/qml/ui/ReviewDialog.qml:256
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Anonymous"
+msgstr ""
+
+#: src/qml/ui/ReviewDialog.qml:263
+#, kde-format
+msgid "Leave it empty to post without a name."
+msgstr ""
+
+#: src/qml/ui/ReviewDialog.qml:283
+#, kde-format
+msgid ""
+"Your review is public. It's sent to the Open Desktop Ratings Service, which "
+"other app stores show too, with the app's version and your language. Apart "
+"from the name above, Raye sends nothing that says who you are."
+msgstr ""
+
+#: src/qml/ui/ReviewDialog.qml:317
+#, kde-format
+msgctxt "@action:button while a review is sent"
+msgid "Posting…"
+msgstr ""
+
+#: src/qml/ui/ReviewDialog.qml:318
+#, kde-format
+msgctxt "@action:button send a review"
+msgid "Post"
+msgstr ""
+
+#: src/qml/ui/ScreenshotThumb.qml:23
+#, kde-format
+msgctxt "@action:button"
+msgid "Show the screenshot"
+msgstr ""
+
+#: src/qml/ui/ScreenshotViewer.qml:67
+#, kde-format
+msgctxt "@info screenshot 2 of 5"
+msgid "%1 of %2"
+msgstr ""
+
+#: src/qml/ui/ScreenshotViewer.qml:94 src/qml/ui/ShortcutsDialog.qml:140
+#, kde-format
+msgctxt "@action:button"
+msgid "Close"
+msgstr ""
+
+#: src/qml/ui/SearchBox.qml:25
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Search apps and games"
+msgstr ""
+
+#: src/qml/ui/SearchBox.qml:86
+#, kde-format
+msgctxt "@action:button empty the search box"
+msgid "Clear"
+msgstr ""
+
+#: src/qml/ui/SearchBox.qml:103
+#, kde-format
+msgctxt "@action:button"
+msgid "Search"
+msgstr ""
+
+#: src/qml/ui/SectionHeader.qml:31
+#, kde-format
+msgctxt "@action:button more apps of this row"
+msgid "See all"
+msgstr ""
+
+#: src/qml/ui/Shimmer.qml:16
+#, kde-format
+msgctxt "@info:status something is loading"
+msgid "Loading"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:16
+#, kde-format
+msgctxt "@info keyboard shortcut"
+msgid "Search"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:17
+#, kde-format
+msgctxt "@info a key on the keyboard"
+msgid "Esc"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:18
+#, kde-format
+msgctxt "@info keyboard shortcut"
+msgid "Clear the search, or close a window"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:19
+#, kde-format
+msgctxt "@info keys on the keyboard"
+msgid "Alt+Left  /  Backspace"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:20
+#, kde-format
+msgctxt "@info keyboard shortcut"
+msgid "Go back"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:21
+#, kde-format
+msgctxt "@info keys on the keyboard"
+msgid "Alt+Right"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:22
+#, kde-format
+msgctxt "@info keyboard shortcut"
+msgid "Go forward"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:23
+#, kde-format
+msgctxt "@info keyboard shortcut"
+msgid "Refresh"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:24
+#, kde-format
+msgctxt "@info keyboard shortcut"
+msgid "Home"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:25
+#, kde-format
+msgctxt "@info keyboard shortcut"
+msgid "Apps"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:26
+#, kde-format
+msgctxt "@info keyboard shortcut"
+msgid "Games"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:27
+#, kde-format
+msgctxt "@info keyboard shortcut"
+msgid "Library"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:28
+#, kde-format
+msgctxt "@info keyboard shortcut"
+msgid "Store settings"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:29
+#, kde-format
+msgctxt "@info a key on the keyboard"
+msgid "Enter"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:30
+#, kde-format
+msgctxt "@info keyboard shortcut"
+msgid "Open the selected app"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:31
+#, kde-format
+msgctxt "@info keys on the keyboard"
+msgid "Arrows"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:32
+#, kde-format
+msgctxt "@info keyboard shortcut"
+msgid "Scroll, or move between apps"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:33
+#, kde-format
+msgctxt "@info keys on the keyboard"
+msgid "Page Up  /  Page Down  /  Space"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:34
+#, kde-format
+msgctxt "@info keyboard shortcut"
+msgid "Scroll by a page"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:35
+#, kde-format
+msgctxt "@info keys on the keyboard"
+msgid "Home  /  End"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:36
+#, kde-format
+msgctxt "@info keyboard shortcut"
+msgid "Go to the top or the bottom"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:37
+#, kde-format
+msgctxt "@info keyboard shortcut"
+msgid "Show these shortcuts"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:38
+#, kde-format
+msgctxt "@info keyboard shortcut"
+msgid "Close the Store"
+msgstr ""
+
+#: src/qml/ui/ShortcutsDialog.qml:85
+#, kde-format
+msgctxt "@title:window"
+msgid "Keyboard shortcuts"
+msgstr ""
+
+#: src/qml/ui/StarPicker.qml:19
+#, kde-format
+msgctxt "@label"
+msgid "Rating"
+msgstr ""
+
+#: src/qml/ui/StarPicker.qml:20
+#, kde-format
+msgctxt "@info"
+msgid "One star"
+msgid_plural "%1 stars"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/qml/ui/StarPicker.qml:20
+#, kde-format
+msgctxt "@info"
+msgid "No stars yet"
+msgstr ""
+
+#: src/qml/ui/Stars.qml:14
+#, kde-format
+msgctxt "@info rating"
+msgid "%1 out of 5 stars"
+msgstr ""
+
+#: src/qml/ui/SuggestionsFlyout.qml:86
+#, kde-format
+msgctxt "@action:button %1 is what was typed"
+msgid "See all results for “%1”"
+msgstr ""
+
+#: src/qml/ui/UninstallDialog.qml:17
+#, kde-format
+msgid "Uninstall %1?"
+msgstr ""
+
+#: src/qml/ui/UninstallDialog.qml:19
+#, kde-format
+msgid ""
+"%1 is open. It will be closed, then removed from this PC with what only it "
+"needed. Your own files are kept."
+msgstr ""
+
+#: src/qml/ui/UninstallDialog.qml:20
+#, kde-format
+msgid ""
+"It will be removed from this PC, with what only it needed. Your own files "
+"are kept."
+msgstr ""
+
+#: src/qml/ui/UninstallDialog.qml:21
+#, kde-format
+msgid "Close and uninstall"
+msgstr ""
+
+#: src/reviews.cpp:535
+#, kde-format
+msgid "Choose how many stars you give it."
+msgstr ""
+
+#: src/reviews.cpp:536
+#, kde-format
+msgid "Give your review a title."
+msgstr ""
+
+#: src/reviews.cpp:537
+#, kde-format
+msgid "The title can be one character at most."
+msgid_plural "The title can be %1 characters at most."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/reviews.cpp:538
+#, kde-format
+msgid "Write a few words about the app."
+msgstr ""
+
+#: src/reviews.cpp:539
+#, kde-format
+msgid "Your review can be one character at most."
+msgid_plural "Your review can be %1 characters at most."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/reviews.cpp:540
+#, kde-format
+msgid "Leave out the < sign. Reviews are plain text."
+msgstr ""
+
+#: src/reviews.cpp:554
+#, kde-format
+msgid "Reviews can't be written on this PC."
+msgstr ""
+
+#: src/reviews.cpp:569
+#, kde-format
+msgid "You've already reviewed this app."
+msgstr ""
+
+#: src/reviews.cpp:570
+#, kde-format
+msgid "Your review has a word that isn't allowed. Change it and try again."
+msgstr ""
+
+#: src/reviews.cpp:571
+#, kde-format
+msgid ""
+"Reviews from this PC have been turned off by the Open Desktop Ratings "
+"Service."
+msgstr ""
+
+#: src/reviews.cpp:573
+#, kde-format
+msgid "The review service didn't accept your review. Try again later."
+msgstr ""
+
+#: src/reviews.cpp:574
+#, kde-format
+msgid ""
+"We couldn't send your review. Check your internet connection and try again."
+msgstr ""
+
+#: src/runnermatch.cpp:83
+#, kde-format
+msgctxt "start menu search, an app the user can install"
+msgid "Get %1…"
+msgstr ""
+
+#: src/uninstallcommand.cpp:87
+#, kde-format
+msgid "This app isn't on this PC."
+msgstr ""
+
+#: src/uninstallcommand.cpp:98
+#, kde-format
+msgid "This app can't be removed here."
+msgstr ""

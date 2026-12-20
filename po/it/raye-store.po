@@ -1716,3 +1716,11 @@ msgstr "Raye non è riuscito a leggere questo file. Prova ad aprirlo di nuovo."
 msgid "Removing %1 would remove %2, which is needed by Raye Linux."
 msgstr "Rimuovere %1 rimuoverebbe anche %2, necessario a Raye Linux."
 
+
+msgid "Some apps could not be checked for updates."
+msgstr "Impossibile verificare gli aggiornamenti per alcune app."
+
+#: src/qml/ui/RecommendedPill.qml
+msgctxt "@info badge under an app Raye recommends"
+msgid "Recommended"
+msgstr "Consigliato"

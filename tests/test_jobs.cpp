@@ -511,6 +511,15 @@ private Q_SLOTS:
         deb.source = QStringLiteral("apt");
         deb.ref = QStringLiteral("vlc");
 
+        JobSpec studio;
+        studio.source = QStringLiteral("windows");
+        studio.ref = QStringLiteral("windows:fl-studio");
+        studio.name = QStringLiteral("FL Studio");
+        tool(QStringLiteral("raye-windows"), R"(echo '[{"name":"FL Studio ASIO"},{"name":"Supermassive"}]')");
+        QCOMPARE(Installer::presence(studio, 2000), Installer::Absent);
+        tool(QStringLiteral("raye-windows"), R"(echo '[{"name":"FL Studio 2026"}]')");
+        QCOMPARE(Installer::presence(studio, 2000), Installer::Present);
+
         // nothing on PATH: neither can run
         QCOMPARE(Installer::presence(app, 2000), Installer::Unknown);
         QCOMPARE(Installer::presence(deb, 2000), Installer::Unknown);
@@ -577,6 +586,8 @@ private Q_SLOTS:
         QCOMPARE(resolveUninstallTarget(QStringLiteral("app/org.gimp.GIMP/x86_64/stable"), refs, owner).source, QStringLiteral("flatpak"));
         QCOMPARE(resolveUninstallTarget(QStringLiteral("dev.vencord.Vesktop"), refs, owner).ref, refs.first());
         QCOMPARE(resolveUninstallTarget(QStringLiteral("dev.vencord.Vesktop.desktop"), refs, owner).ref, refs.first());
+        QCOMPARE(resolveUninstallTarget(QStringLiteral("windows:fl-studio"), refs, owner).source, QStringLiteral("windows"));
+        QVERIFY(resolveUninstallTarget(QStringLiteral("windows:../bad"), refs, owner).source.isEmpty());
         const UninstallTarget vlc = resolveUninstallTarget(QStringLiteral("vlc"), refs, owner);
         QCOMPARE(vlc.source, QStringLiteral("apt"));
         QCOMPARE(vlc.ref, QStringLiteral("vlc"));
@@ -773,6 +784,22 @@ private Q_SLOTS:
         Q_EMIT m_flatpak->updatesChecked({}, {}, QStringLiteral("Unable to load summary from remote flathub: Could not resolve hostname"));
         QCOMPARE(m_installer->updatesError(), Installer::reasonText(Installer::ReasonNoNetwork));
         QCOMPARE(m_installer->updateCount(), 0);
+    }
+
+    void libraryKeepsTheUpdateSource()
+    {
+        UpdateInfo u;
+        u.ref = QStringLiteral("artcraft");
+        u.source = QStringLiteral("raye");
+        m_installer->checkUpdates();
+        Q_EMIT m_flatpak->updatesChecked({u}, {}, {});
+        QVERIFY(m_installer->hasUpdate(u.source, u.ref));
+        QVERIFY(!m_installer->hasUpdate(QStringLiteral("apt"), u.ref));
+        m_installer->updateAll();
+        QCOMPARE(m_raye->started.size(), 1);
+        QCOMPARE(m_raye->started.first().action, QStringLiteral("update"));
+        m_raye->end(true);
+        QVERIFY(!m_installer->hasUpdate(u.source, u.ref));
     }
 
     void updatesFromTheCatalog()

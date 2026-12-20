@@ -522,7 +522,10 @@ def install(space, program, run=subprocess.run, opener=None, watch=None, popen=s
             os.unlink(archive)
             bar.at(100)
         # the list's switches, else the ones the setup's headers name
-        silent = inst.get("silent") or inspected_switches(setup)
+        # no "silent" key: the switches inspect reads; an empty list: none,
+        # the setup opens its own window (TikTok's downloader ends at once
+        # with nothing installed when given /S)
+        silent = inst["silent"] if "silent" in inst else inspected_switches(setup)
         argv = [RUNNER, setup]
         env = dict(os.environ)
         if silent:
@@ -641,22 +644,24 @@ def sharpen_icons(program, found, icons=None):
     return placed
 
 
-def remove(space, run=subprocess.run):
+def remove(space, run=subprocess.run, catalog=CATALOG):
     say("phase removing")
     found = programs_in(space, run)
     if found is None:
         print("raye-store-windows: could not read what is installed in %s" % space, file=sys.stderr)
         return 1
-    rc = 0
-    for p in found:
-        if not p.get("removable", True) or not p.get("key"):
-            continue
-        r = run([TOOL, "uninstall", space, p["key"], "--json"], capture_output=True, text=True,
-                stdin=subprocess.DEVNULL)
-        if r.returncode != 0:
-            print("raye-store-windows: %s was not uninstalled" % (p.get("name") or p["key"]), file=sys.stderr)
-            rc = 1
-    return rc
+    try:
+        target = product(entry_for(space, catalog), found)
+    except (OSError, LookupError, ValueError):
+        return 1
+    if not target or not target.get("removable", True) or not target.get("key"):
+        print("raye-store-windows: select the program in Installed apps", file=sys.stderr)
+        return 1
+    result = run([TOOL, "uninstall", space, target["key"], "--json"], capture_output=True,
+                 text=True, stdin=subprocess.DEVNULL)
+    if result.returncode:
+        print("raye-store-windows: could not uninstall silently, check Installed apps", file=sys.stderr)
+    return int(bool(result.returncode))
 
 
 def stdin_fd():
@@ -666,15 +671,78 @@ def stdin_fd():
         return None
 
 
+def product(program, entries):
+    # A space may also contain plugins, drivers and separate tools.
+    name = re.escape(program["name"])
+    matches = [e for e in entries or [] if re.fullmatch(
+        name + r"(?:\s+[vV]?\d+(?:\.\d+)*)?(?:\s+\(?(?:x64|64-bit|x86)\)?)?",
+        e.get("name") or "", re.I)]
+    return matches[0] if len(matches) == 1 else None
+
+
+def outdated(program, entry):
+    old = (entry or {}).get("version") or ""
+    new = program["installer"].get("version") or ""
+    if not all(re.fullmatch(r"\d+(?:\.\d+)*", v) for v in (old, new)):
+        return False
+    return tuple(map(int, new.split("."))) > tuple(map(int, old.split(".")))
+
+
+def updates():
+    with open(CATALOG) as f:
+        for row in json.load(f)["programs"]:
+            space = row.get("profile", "")
+            if not row.get("installer") or not os.path.isdir(space_dir(space)):
+                continue
+            program = entry_for(space)
+            entry = product(program, programs_in(space))
+            if outdated(program, entry):
+                yield space, entry["version"], program["installer"]["version"]
+
+
+def active(space):
+    prefix = os.fsencode(os.path.realpath(space_dir(space)))
+    for pid in os.listdir("/proc"):
+        if pid.isdecimal():
+            try:
+                with open("/proc/" + pid + "/environ", "rb") as env:
+                    if b"WINEPREFIX=" + prefix in env.read().split(b"\0"):
+                        return True
+            except OSError:
+                pass
+    return False
+
+
+def update(space, automatic=False):
+    program = entry_for(space)
+    if automatic and not program["installer"].get("silent"):
+        return "manual"
+    if active(space):
+        return "busy"
+    if not outdated(program, product(program, programs_in(space))):
+        return "unchanged"
+    if install(space, program):
+        return "failed"
+    found = product(program, programs_in(space))
+    if not found or not found.get("version") or outdated(program, found):
+        return "failed"
+    return "updated"
+
+
 def main(argv):
     m = REF.match(argv[2]) if len(argv) == 3 else None
-    if not m or argv[1] not in ("install", "remove"):
+    if not m or argv[1] not in ("install", "remove", "update"):
         print("usage: raye-store-windows install|remove windows:<space>", file=sys.stderr)
         return 2
     space = m.group(1)
     if argv[1] == "remove":
         return remove(space)
     try:
+        if argv[1] == "update":
+            result = update(space)
+            if result == "busy":
+                say("error busy")
+            return 0 if result in ("updated", "unchanged") else 1
         program = entry_for(space)
         return install(space, program, watch=CancelWatch(stdin_fd()))
     except Cancelled:
