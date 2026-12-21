@@ -263,9 +263,12 @@ def download(url, expected, dest_dir, opener=None, report=say, watch=None):
 def desktop_text(entry, image, window=None):
     def clean(text):
         return " ".join(str(text).split()).replace("\\", "")
-    summary = entry["summary"]
-    if isinstance(summary, dict):
-        summary = summary.get("en", "")
+    words = entry["summary"]
+    if not isinstance(words, dict):
+        words = {"en": words}
+    summary = words.get("en", "")
+    if "pt_BR" in words:
+        words = {**words, "pt": words["pt_BR"]}
     exec_line = '"' + image.replace('"', "") + '"'
     for arg in entry["args"]:
         exec_line += " " + arg
@@ -280,6 +283,7 @@ def desktop_text(entry, image, window=None):
         lines.append("NoDisplay=true")
     elif summary:
         lines.append("Comment=" + clean(summary))
+        lines += [f"Comment[{lang}]={clean(text)}" for lang, text in words.items() if lang != "en" and text]
     if ICON.match(entry["icon"]) and ".." not in entry["icon"]:
         lines.append("Icon=" + entry["icon"])
     if entry["categories"]:

@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "windowsprograms.h"
+#include "language.h"
 
 #include <QDir>
 #include <QFile>
@@ -30,19 +31,10 @@ bool validSpace(const QString &space)
     return slug.match(space).hasMatch();
 }
 
-// {"en": ..., "fr": ...}, or a plain string read as English
-QString pick(const QJsonValue &v, bool french)
+QString noteFor(const WindowsTitle &t, const QString &lang)
 {
-    if (v.isString())
-        return v.toString();
-    const QJsonObject o = v.toObject();
-    const QString fr = o.value(QStringLiteral("fr")).toString();
-    return french && !fr.isEmpty() ? fr : o.value(QStringLiteral("en")).toString();
-}
-
-QString noteFor(const WindowsTitle &t, bool french)
-{
-    return french && !t.whyFr.isEmpty() ? t.whyFr : t.whyEn;
+    const QString own = t.why.value(lang);
+    return own.isEmpty() ? t.why.value(QStringLiteral("en")) : own;
 }
 
 } // namespace
@@ -103,8 +95,13 @@ QHash<QString, WindowsTitle> readWindowsTitles(const QStringList &dirs)
                 t.name = value("name");
                 t.state = value("state");
                 t.anticheat = value("anticheat");
-                t.whyEn = value("why_en");
-                t.whyFr = value("why_fr");
+                // keys were lowercased above: why_pt_br
+                for (auto k = keys.cbegin(); k != keys.cend(); ++k) {
+                    if (!k.key().startsWith(QLatin1String("why_")))
+                        continue;
+                    const QString code = k.key().mid(4);
+                    t.why.insert(code == QLatin1String("pt_br") ? QStringLiteral("pt_BR") : code, k.value().simplified());
+                }
                 titles.insert(t.id, t);
             }
         }
@@ -168,7 +165,7 @@ QString windowsSpace(const QString &ref)
 
 WindowsListing readWindowsListing(const QByteArray &json, const QString &iconDir,
                                   const QHash<QString, WindowsTitle> &titles,
-                                  const QString &profileDir, bool french, bool canInstall)
+                                  const QString &profileDir, const QString &lang, bool canInstall)
 {
     static const QRegularExpression sha256(QStringLiteral("^[0-9a-f]{64}$"));
     static const QRegularExpression fileName(QStringLiteral("^[A-Za-z0-9][A-Za-z0-9._+-]*\\.(exe|msi)$"));
@@ -212,8 +209,8 @@ WindowsListing readWindowsListing(const QByteArray &json, const QString &iconDir
         App app;
         app.id = QStringLiteral("windows.") + space;
         app.name = name;
-        app.summary = pick(o.value(QStringLiteral("summary")), french);
-        app.description = pick(o.value(QStringLiteral("description")), french);
+        app.summary = localized(o.value(QStringLiteral("summary")), lang);
+        app.description = localized(o.value(QStringLiteral("description")), lang);
         app.developer = o.value(QStringLiteral("developer")).toString();
         app.license = o.value(QStringLiteral("license")).toString();
         app.homepage = o.value(QStringLiteral("homepage")).toString();
@@ -238,7 +235,7 @@ WindowsListing readWindowsListing(const QByteArray &json, const QString &iconDir
             app.releases.append(Release{version, {}, {}});
         app.windowsState = windowsStateFor(profile, titles);
         if (!profile.title.isEmpty() && titles.contains(profile.title))
-            app.windowsNote = noteFor(titles.value(profile.title), french);
+            app.windowsNote = noteFor(titles.value(profile.title), lang);
         out.order.append(app.id);
         out.apps.append(app);
     }
@@ -249,7 +246,7 @@ WindowsListing readWindowsListing(const QByteArray &json, const QString &iconDir
         App app;
         app.id = QStringLiteral("windows-title.") + t.id;
         app.name = t.name.isEmpty() ? t.id : t.name;
-        app.windowsNote = noteFor(t, french);
+        app.windowsNote = noteFor(t, lang);
         app.summary = app.windowsNote;
         app.categories = {QStringLiteral("Game")};
         app.icon = iconDir + QStringLiteral("/windows/game.svg");

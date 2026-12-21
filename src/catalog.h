@@ -104,8 +104,8 @@ struct App {
 
 // Apps Raye offers itself, from extras.json. An entry without an https
 // URL, a full SHA-256 or a plain package name is left out. Summary and
-// description are plain text or {"en": ..., "fr": ...}.
-QList<App> parseExtras(const QByteArray &json, bool french = false);
+// description are plain text or {"en": ..., "fr": ..., ...}.
+QList<App> parseExtras(const QByteArray &json, const QString &lang = QStringLiteral("en"));
 // ids of extras.json entries marked "featured": shown first in the Home banner
 QStringList parseFeatured(const QByteArray &json);
 

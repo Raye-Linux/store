@@ -23,8 +23,7 @@ struct WindowsTitle {
     QString name;
     QString state; // works, offline-only, partial, blocked, untested
     QString anticheat;
-    QString whyEn;
-    QString whyFr;
+    QHash<QString, QString> why; // by language: "en", "fr", ... "pt_BR"
 };
 
 // The *.titles files of these folders, read the way raye-windows-titles
@@ -55,7 +54,7 @@ struct WindowsListing {
 // Programs to install only come with an installer runner on the PC.
 WindowsListing readWindowsListing(const QByteArray &json, const QString &iconDir,
                                   const QHash<QString, WindowsTitle> &titles,
-                                  const QString &profileDir, bool french, bool canInstall);
+                                  const QString &profileDir, const QString &lang, bool canInstall);
 
 // optimized, works or blocked, for a program with this profile
 QString windowsStateFor(const WindowsProfile &profile, const QHash<QString, WindowsTitle> &titles);

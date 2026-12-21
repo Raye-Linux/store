@@ -13,11 +13,25 @@
             "main": "WinRAR.exe",
             "summary": {
                 "en": "Opens and makes RAR and ZIP archives",
-                "fr": "Ouvre et crée des archives RAR et ZIP"
+                "fr": "Ouvre et crée des archives RAR et ZIP",
+                "de": "Öffnet und erstellt RAR- und ZIP-Archive",
+                "es": "Abre y crea archivos RAR y ZIP",
+                "hu": "RAR- és ZIP-archívumok megnyitása és készítése",
+                "it": "Apre e crea archivi RAR e ZIP",
+                "pt_BR": "Abre e cria arquivos RAR e ZIP",
+                "ru": "Открывает и создаёт архивы RAR и ZIP",
+                "uk": "Відкриває та створює архіви RAR і ZIP"
             },
             "description": {
                 "en": "<p>The archiver many people keep from Windows. It opens RAR, ZIP, 7z and a dozen other formats, makes RAR and ZIP archives, and can split them or protect them with a password.</p><p>WinRAR is shareware: it works in full during the trial, then asks you to buy a license.</p>",
-                "fr": "<p>L'archiveur que beaucoup gardent de Windows. Il ouvre les archives RAR, ZIP, 7z et une douzaine d'autres formats, crée des archives RAR et ZIP, et peut les découper ou les protéger par un mot de passe.</p><p>WinRAR est un partagiciel : il fonctionne entièrement pendant l'essai, puis vous demande d'acheter une licence.</p>"
+                "fr": "<p>L'archiveur que beaucoup gardent de Windows. Il ouvre les archives RAR, ZIP, 7z et une douzaine d'autres formats, crée des archives RAR et ZIP, et peut les découper ou les protéger par un mot de passe.</p><p>WinRAR est un partagiciel : il fonctionne entièrement pendant l'essai, puis vous demande d'acheter une licence.</p>",
+                "de": "<p>Der Packer, den viele von Windows behalten. Er öffnet RAR, ZIP, 7z und ein Dutzend weitere Formate, erstellt RAR- und ZIP-Archive und kann sie aufteilen oder mit einem Kennwort schützen.</p><p>WinRAR ist Shareware: Während der Testphase funktioniert es vollständig, danach bittet es um den Kauf einer Lizenz.</p>",
+                "es": "<p>El compresor que muchos conservan de Windows. Abre RAR, ZIP, 7z y una docena de formatos más, crea archivos RAR y ZIP, y puede dividirlos o protegerlos con contraseña.</p><p>WinRAR es shareware: funciona al completo durante la prueba y después pide que compres una licencia.</p>",
+                "hu": "<p>A tömörítő, amelyet sokan megtartanak a Windowsból. Megnyitja a RAR, ZIP, 7z és egy tucat más formátumot, RAR- és ZIP-archívumokat készít, és feldarabolhatja vagy jelszóval védheti őket.</p><p>A WinRAR shareware: a próbaidő alatt teljes értékű, utána licencvásárlást kér.</p>",
+                "it": "<p>L'archiviatore che molti si portano da Windows. Apre RAR, ZIP, 7z e una dozzina di altri formati, crea archivi RAR e ZIP, e può dividerli o proteggerli con una password.</p><p>WinRAR è shareware: funziona completamente durante il periodo di prova, poi chiede di acquistare una licenza.</p>",
+                "pt_BR": "<p>O compactador que muita gente traz do Windows. Ele abre RAR, ZIP, 7z e uma dúzia de outros formatos, cria arquivos RAR e ZIP e pode dividi-los ou protegê-los com senha.</p><p>O WinRAR é shareware: funciona completo durante o teste e depois pede que você compre uma licença.</p>",
+                "ru": "<p>Архиватор, который многие берут с собой из Windows. Открывает RAR, ZIP, 7z и ещё дюжину форматов, создаёт архивы RAR и ZIP, умеет разбивать их на части и защищать паролем.</p><p>WinRAR — условно-бесплатная программа: в пробный период работает полностью, затем просит купить лицензию.</p>",
+                "uk": "<p>Архіватор, який багато хто бере з собою з Windows. Відкриває RAR, ZIP, 7z та ще десяток форматів, створює архіви RAR і ZIP, вміє ділити їх на частини та захищати паролем.</p><p>WinRAR — умовно-безкоштовна програма: у пробний період працює повністю, потім просить купити ліцензію.</p>"
             },
             "installer": {
                 "url": "https://www.rarlab.com/rar/winrar-x64-723.exe",
@@ -43,11 +57,25 @@
             "main": "7zFM.exe",
             "summary": {
                 "en": "Small, fast archiver with its own 7z format",
-                "fr": "Archiveur léger et rapide, avec son propre format 7z"
+                "fr": "Archiveur léger et rapide, avec son propre format 7z",
+                "de": "Kleiner, schneller Packer mit eigenem 7z-Format",
+                "es": "Compresor pequeño y rápido con su propio formato 7z",
+                "hu": "Kicsi, gyors tömörítő saját 7z formátummal",
+                "it": "Archiviatore piccolo e veloce con il proprio formato 7z",
+                "pt_BR": "Compactador pequeno e rápido com formato 7z próprio",
+                "ru": "Маленький быстрый архиватор со своим форматом 7z",
+                "uk": "Малий швидкий архіватор із власним форматом 7z"
             },
             "description": {
                 "en": "<p>7-Zip packs files tighter than most archivers with its 7z format, and opens ZIP, RAR, TAR, ISO and many more. This is the Windows version, with the 7-Zip File Manager you know.</p><p>The Files app already opens these archives on Raye; take 7-Zip if you want its own window and settings.</p>",
-                "fr": "<p>7-Zip compresse mieux que la plupart des archiveurs grâce à son format 7z, et ouvre les ZIP, RAR, TAR, ISO et bien d'autres. C'est la version Windows, avec le gestionnaire de fichiers 7-Zip que vous connaissez.</p><p>Fichiers ouvre déjà ces archives sur Raye ; prenez 7-Zip si vous tenez à sa fenêtre et à ses réglages.</p>"
+                "fr": "<p>7-Zip compresse mieux que la plupart des archiveurs grâce à son format 7z, et ouvre les ZIP, RAR, TAR, ISO et bien d'autres. C'est la version Windows, avec le gestionnaire de fichiers 7-Zip que vous connaissez.</p><p>Fichiers ouvre déjà ces archives sur Raye ; prenez 7-Zip si vous tenez à sa fenêtre et à ses réglages.</p>",
+                "de": "<p>7-Zip packt mit seinem 7z-Format kompakter als die meisten Packer und öffnet ZIP, RAR, TAR, ISO und viele weitere. Dies ist die Windows-Version mit dem bekannten 7-Zip File Manager.</p><p>Die App „Dateien“ öffnet diese Archive unter Raye bereits; nehmen Sie 7-Zip, wenn Sie ein eigenes Fenster und eigene Einstellungen möchten.</p>",
+                "es": "<p>7-Zip comprime más que la mayoría con su formato 7z y abre ZIP, RAR, TAR, ISO y muchos más. Esta es la versión para Windows, con el 7-Zip File Manager que conoces.</p><p>La aplicación Archivos ya abre estos archivos en Raye; usa 7-Zip si quieres su propia ventana y ajustes.</p>",
+                "hu": "<p>A 7-Zip a 7z formátumával jobban tömörít a legtöbb programnál, és megnyitja a ZIP, RAR, TAR, ISO és sok más fájlt. Ez a Windows-változat, az ismert 7-Zip File Managerrel.</p><p>A Fájlok alkalmazás a Raye-en már megnyitja ezeket az archívumokat; a 7-Zipet akkor vegye, ha saját ablakot és beállításokat szeretne.</p>",
+                "it": "<p>7-Zip comprime più della maggior parte degli archiviatori con il formato 7z e apre ZIP, RAR, TAR, ISO e molti altri. Questa è la versione per Windows, con il 7-Zip File Manager che conosci.</p><p>L'app File apre già questi archivi su Raye; prendi 7-Zip se vuoi la sua finestra e le sue impostazioni.</p>",
+                "pt_BR": "<p>O 7-Zip compacta mais que a maioria com o formato 7z e abre ZIP, RAR, TAR, ISO e muitos outros. Esta é a versão para Windows, com o 7-Zip File Manager que você conhece.</p><p>O aplicativo Arquivos já abre esses arquivos no Raye; use o 7-Zip se quiser a janela e os ajustes dele.</p>",
+                "ru": "<p>7-Zip сжимает в формате 7z плотнее большинства архиваторов и открывает ZIP, RAR, TAR, ISO и многие другие. Это версия для Windows со знакомым 7-Zip File Manager.</p><p>Приложение «Файлы» в Raye уже открывает такие архивы; берите 7-Zip, если нужны своё окно и настройки.</p>",
+                "uk": "<p>7-Zip стискає у форматі 7z щільніше за більшість архіваторів і відкриває ZIP, RAR, TAR, ISO та багато інших. Це версія для Windows зі знайомим 7-Zip File Manager.</p><p>Програма «Файли» в Raye вже відкриває такі архіви; беріть 7-Zip, якщо потрібні власне вікно та параметри.</p>"
             },
             "installer": {
                 "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-x64.exe",
@@ -73,11 +101,25 @@
             "main": "notepad++.exe",
             "summary": {
                 "en": "Text and code editor with tabs and syntax colors",
-                "fr": "Éditeur de texte et de code, avec onglets et coloration"
+                "fr": "Éditeur de texte et de code, avec onglets et coloration",
+                "de": "Text- und Code-Editor mit Tabs und Syntaxhervorhebung",
+                "es": "Editor de texto y código con pestañas y resaltado de sintaxis",
+                "hu": "Szöveg- és kódszerkesztő lapokkal és szintaxiskiemeléssel",
+                "it": "Editor di testo e codice con schede e colorazione della sintassi",
+                "pt_BR": "Editor de texto e código com abas e realce de sintaxe",
+                "ru": "Редактор текста и кода с вкладками и подсветкой синтаксиса",
+                "uk": "Редактор тексту й коду з вкладками та підсвічуванням синтаксису"
             },
             "description": {
                 "en": "<p>Notepad++ edits plain text and source code in tabs, colors the syntax of some eighty languages, and finds or replaces across whole folders. Its plugins and macros come along.</p>",
-                "fr": "<p>Notepad++ édite le texte brut et le code source dans des onglets, colore la syntaxe d'environ quatre-vingts langages, et cherche ou remplace dans des dossiers entiers. Ses extensions et ses macros suivent.</p>"
+                "fr": "<p>Notepad++ édite le texte brut et le code source dans des onglets, colore la syntaxe d'environ quatre-vingts langages, et cherche ou remplace dans des dossiers entiers. Ses extensions et ses macros suivent.</p>",
+                "de": "<p>Notepad++ bearbeitet reinen Text und Quellcode in Tabs, hebt die Syntax von rund achtzig Sprachen farbig hervor und sucht oder ersetzt in ganzen Ordnern. Plugins und Makros sind dabei.</p>",
+                "es": "<p>Notepad++ edita texto sin formato y código fuente en pestañas, colorea la sintaxis de unos ochenta lenguajes y busca o reemplaza en carpetas enteras. Sus plugins y macros vienen con él.</p>",
+                "hu": "<p>A Notepad++ egyszerű szöveget és forráskódot szerkeszt lapokon, mintegy nyolcvan nyelv szintaxisát színezi, és egész mappákban keres vagy cserél. Bővítményei és makrói is megvannak.</p>",
+                "it": "<p>Notepad++ modifica testo semplice e codice sorgente in schede, colora la sintassi di circa ottanta linguaggi e cerca o sostituisce in intere cartelle. Con i suoi plugin e le sue macro.</p>",
+                "pt_BR": "<p>O Notepad++ edita texto simples e código-fonte em abas, colore a sintaxe de cerca de oitenta linguagens e localiza ou substitui em pastas inteiras. Plugins e macros vêm junto.</p>",
+                "ru": "<p>Notepad++ редактирует простой текст и исходный код во вкладках, подсвечивает синтаксис около восьмидесяти языков и ищет или заменяет по целым папкам. Плагины и макросы тоже на месте.</p>",
+                "uk": "<p>Notepad++ редагує простий текст і вихідний код у вкладках, підсвічує синтаксис близько вісімдесяти мов і шукає чи замінює в цілих теках. Плагіни та макроси теж є.</p>"
             },
             "installer": {
                 "url": "https://github.com/notepad-plus-plus/notepad-plus-plus/releases/download/v8.9.9.1/npp.8.9.9.1.Installer.x64.exe",
@@ -103,11 +145,25 @@
             "main": "FL64.exe",
             "summary": {
                 "en": "Make music, from the first beat to the final mix",
-                "fr": "Faites de la musique, du premier beat au mixage final"
+                "fr": "Faites de la musique, du premier beat au mixage final",
+                "de": "Musik machen, vom ersten Beat bis zum fertigen Mix",
+                "es": "Haz música, del primer ritmo a la mezcla final",
+                "hu": "Zenekészítés az első ütemtől a végső keverésig",
+                "it": "Fai musica, dal primo beat al mix finale",
+                "pt_BR": "Faça música, da primeira batida à mixagem final",
+                "ru": "Создавайте музыку от первого бита до финального сведения",
+                "uk": "Створюйте музику від першого біта до фінального зведення"
             },
             "description": {
                 "en": "<p>FL Studio is a full music studio: step sequencer, piano roll, mixer, and the plugins that come with it.</p><p>FL Studio is paid. The trial has every feature, but projects can only be reopened once you buy a license.</p>",
-                "fr": "<p>FL Studio est un studio de musique complet : séquenceur pas à pas, piano roll, table de mixage et les extensions fournies.</p><p>FL Studio est payant. L'essai a toutes les fonctions, mais on ne peut rouvrir ses projets qu'après avoir acheté une licence.</p>"
+                "fr": "<p>FL Studio est un studio de musique complet : séquenceur pas à pas, piano roll, table de mixage et les extensions fournies.</p><p>FL Studio est payant. L'essai a toutes les fonctions, mais on ne peut rouvrir ses projets qu'après avoir acheté une licence.</p>",
+                "de": "<p>FL Studio ist ein vollständiges Musikstudio: Step-Sequenzer, Piano Roll, Mixer und die mitgelieferten Plugins.</p><p>FL Studio ist kostenpflichtig. Die Testversion hat alle Funktionen, aber Projekte lassen sich erst nach dem Kauf einer Lizenz wieder öffnen.</p>",
+                "es": "<p>FL Studio es un estudio de música completo: secuenciador por pasos, piano roll, mezclador y los plugins que incluye.</p><p>FL Studio es de pago. La prueba tiene todas las funciones, pero los proyectos solo se pueden volver a abrir tras comprar una licencia.</p>",
+                "hu": "<p>Az FL Studio teljes zenei stúdió: lépésszekvenszer, piano roll, keverő és a hozzá tartozó bővítmények.</p><p>Az FL Studio fizetős. A próbaverzió minden funkciót tartalmaz, de a projekteket csak licenc megvásárlása után lehet újra megnyitni.</p>",
+                "it": "<p>FL Studio è uno studio musicale completo: step sequencer, piano roll, mixer e i plugin inclusi.</p><p>FL Studio è a pagamento. La versione di prova ha tutte le funzioni, ma i progetti si possono riaprire solo dopo aver acquistato una licenza.</p>",
+                "pt_BR": "<p>O FL Studio é um estúdio de música completo: sequenciador de passos, piano roll, mixer e os plugins incluídos.</p><p>O FL Studio é pago. A versão de teste tem todos os recursos, mas os projetos só podem ser reabertos depois de comprar uma licença.</p>",
+                "ru": "<p>FL Studio — полноценная музыкальная студия: пошаговый секвенсор, piano roll, микшер и плагины в комплекте.</p><p>FL Studio платная. В пробной версии есть все функции, но повторно открыть проекты можно только после покупки лицензии.</p>",
+                "uk": "<p>FL Studio — повноцінна музична студія: покроковий секвенсор, piano roll, мікшер і плагіни в комплекті.</p><p>FL Studio платна. Пробна версія має всі функції, але повторно відкрити проєкти можна лише після придбання ліцензії.</p>"
             },
             "installer": {
                 "url": "https://install.image-line.com/flstudio/flstudio_win64_26.2.2.5885.exe",
@@ -133,11 +189,25 @@
             "main": "rekordbox.exe",
             "summary": {
                 "en": "Prepare your tracks and DJ sets",
-                "fr": "Préparez vos morceaux et vos sets de DJ"
+                "fr": "Préparez vos morceaux et vos sets de DJ",
+                "de": "Ihre Titel und DJ-Sets vorbereiten",
+                "es": "Prepara tus temas y sesiones de DJ",
+                "hu": "Számai és DJ-szettjei előkészítése",
+                "it": "Prepara i tuoi brani e i tuoi DJ set",
+                "pt_BR": "Prepare suas faixas e sets de DJ",
+                "ru": "Подготовка треков и DJ-сетов",
+                "uk": "Підготовка треків і DJ-сетів"
             },
             "description": {
                 "en": "<p>rekordbox is Pioneer DJ's app for DJs: it sorts and analyzes your music, builds playlists and lets you mix two or more decks.</p><p>You need a free AlphaTheta account to start it; some features need a paid plan. Controllers that need Pioneer's own driver do not work here.</p><p>Mixxx, a free DJ app made for this system, is in the Store too.</p>",
-                "fr": "<p>rekordbox est l'app de Pioneer DJ pour les DJ : elle trie et analyse votre musique, crée des playlists et permet de mixer sur deux platines ou plus.</p><p>Il faut un compte AlphaTheta gratuit pour l'ouvrir ; certaines fonctions demandent un abonnement. Les contrôleurs qui ont besoin du pilote de Pioneer ne marchent pas ici.</p><p>Mixxx, une app de DJ gratuite faite pour ce système, est aussi dans le Store.</p>"
+                "fr": "<p>rekordbox est l'app de Pioneer DJ pour les DJ : elle trie et analyse votre musique, crée des playlists et permet de mixer sur deux platines ou plus.</p><p>Il faut un compte AlphaTheta gratuit pour l'ouvrir ; certaines fonctions demandent un abonnement. Les contrôleurs qui ont besoin du pilote de Pioneer ne marchent pas ici.</p><p>Mixxx, une app de DJ gratuite faite pour ce système, est aussi dans le Store.</p>",
+                "de": "<p>rekordbox ist die App von Pioneer DJ für DJs: Sie sortiert und analysiert Ihre Musik, erstellt Wiedergabelisten und lässt Sie zwei oder mehr Decks mischen.</p><p>Zum Starten brauchen Sie ein kostenloses AlphaTheta-Konto; manche Funktionen erfordern ein kostenpflichtiges Abo. Controller, die den Treiber von Pioneer benötigen, funktionieren hier nicht.</p><p>Mixxx, eine kostenlose, für dieses System gemachte DJ-App, gibt es ebenfalls im Store.</p>",
+                "es": "<p>rekordbox es la aplicación de Pioneer DJ para DJ: ordena y analiza tu música, crea listas de reproducción y te deja mezclar dos o más platos.</p><p>Necesitas una cuenta gratuita de AlphaTheta para iniciarla; algunas funciones requieren un plan de pago. Las controladoras que necesitan el controlador de Pioneer no funcionan aquí.</p><p>Mixxx, una aplicación de DJ gratuita hecha para este sistema, también está en la Store.</p>",
+                "hu": "<p>A rekordbox a Pioneer DJ alkalmazása DJ-knek: rendezi és elemzi a zenéjét, lejátszási listákat készít, és két vagy több deck keverését teszi lehetővé.</p><p>Indításához ingyenes AlphaTheta-fiók kell; egyes funkciókhoz fizetős csomag szükséges. A Pioneer saját illesztőprogramját igénylő kontrollerek itt nem működnek.</p><p>A Mixxx, egy ehhez a rendszerhez készült ingyenes DJ-alkalmazás, szintén megtalálható az Áruházban.</p>",
+                "it": "<p>rekordbox è l'app di Pioneer DJ per i DJ: ordina e analizza la tua musica, crea playlist e ti permette di mixare due o più deck.</p><p>Per avviarla serve un account AlphaTheta gratuito; alcune funzioni richiedono un piano a pagamento. I controller che richiedono il driver di Pioneer qui non funzionano.</p><p>Nello Store c'è anche Mixxx, un'app per DJ gratuita fatta per questo sistema.</p>",
+                "pt_BR": "<p>O rekordbox é o aplicativo da Pioneer DJ para DJs: organiza e analisa sua música, cria playlists e permite mixar dois ou mais decks.</p><p>Você precisa de uma conta AlphaTheta gratuita para iniciá-lo; alguns recursos exigem um plano pago. Controladoras que precisam do driver da Pioneer não funcionam aqui.</p><p>O Mixxx, um aplicativo de DJ gratuito feito para este sistema, também está na Store.</p>",
+                "ru": "<p>rekordbox — приложение Pioneer DJ для диджеев: сортирует и анализирует музыку, составляет плейлисты и позволяет сводить две и более деки.</p><p>Для запуска нужна бесплатная учётная запись AlphaTheta; некоторые функции требуют платного тарифа. Контроллеры, которым нужен драйвер Pioneer, здесь не работают.</p><p>В Магазине есть и Mixxx — бесплатное DJ-приложение, сделанное для этой системы.</p>",
+                "uk": "<p>rekordbox — програма Pioneer DJ для діджеїв: сортує й аналізує музику, складає списки відтворення та дає зводити дві й більше деки.</p><p>Для запуску потрібен безкоштовний обліковий запис AlphaTheta; деякі функції вимагають платного тарифу. Контролери, яким потрібен драйвер Pioneer, тут не працюють.</p><p>У Store є також Mixxx — безкоштовна DJ-програма, зроблена для цієї системи.</p>"
             },
             "installer": {
                 "url": "https://cdn.rekordbox.com/files/20261119142457/Install_rekordbox_x64_7_2_20.zip",
@@ -168,11 +238,25 @@
             "main": "Affinity.exe",
             "summary": {
                 "en": "Photo editing, vector design and page layout in one app",
-                "fr": "Retouche photo, dessin vectoriel et mise en page dans une seule app"
+                "fr": "Retouche photo, dessin vectoriel et mise en page dans une seule app",
+                "de": "Fotobearbeitung, Vektordesign und Seitenlayout in einer App",
+                "es": "Edición de fotos, diseño vectorial y maquetación en una sola aplicación",
+                "hu": "Fotószerkesztés, vektorgrafika és tördelés egy alkalmazásban",
+                "it": "Fotoritocco, grafica vettoriale e impaginazione in un'unica app",
+                "pt_BR": "Edição de fotos, design vetorial e diagramação em um só aplicativo",
+                "ru": "Обработка фото, векторный дизайн и вёрстка в одном приложении",
+                "uk": "Обробка фото, векторний дизайн і верстка в одній програмі"
             },
             "description": {
                 "en": "<p>Affinity brings Photo, Designer and Publisher together: edit pictures, draw vector art and lay out pages in the same document.</p><p>Affinity is free with a Canva account. Its setup opens its own window: follow it to the end. Signing in to Canva does not work here yet, so the Canva features are missing.</p>",
-                "fr": "<p>Affinity réunit Photo, Designer et Publisher : retouchez des images, dessinez en vectoriel et mettez en page dans le même document.</p><p>Affinity est gratuit avec un compte Canva. Son installation ouvre sa propre fenêtre : suivez-la jusqu'au bout. La connexion à Canva ne marche pas encore ici, donc les fonctions Canva manquent.</p>"
+                "fr": "<p>Affinity réunit Photo, Designer et Publisher : retouchez des images, dessinez en vectoriel et mettez en page dans le même document.</p><p>Affinity est gratuit avec un compte Canva. Son installation ouvre sa propre fenêtre : suivez-la jusqu'au bout. La connexion à Canva ne marche pas encore ici, donc les fonctions Canva manquent.</p>",
+                "de": "<p>Affinity vereint Photo, Designer und Publisher: Bilder bearbeiten, Vektorgrafiken zeichnen und Seiten im selben Dokument gestalten.</p><p>Affinity ist mit einem Canva-Konto kostenlos. Die Einrichtung öffnet ein eigenes Fenster: Folgen Sie ihr bis zum Ende. Die Anmeldung bei Canva funktioniert hier noch nicht, daher fehlen die Canva-Funktionen.</p>",
+                "es": "<p>Affinity reúne Photo, Designer y Publisher: edita imágenes, dibuja arte vectorial y maqueta páginas en el mismo documento.</p><p>Affinity es gratis con una cuenta de Canva. Su instalación abre su propia ventana: síguela hasta el final. El inicio de sesión en Canva aún no funciona aquí, así que faltan las funciones de Canva.</p>",
+                "hu": "<p>Az Affinity egyesíti a Photót, a Designert és a Publishert: képek szerkesztése, vektorgrafika rajzolása és oldalak tördelése ugyanabban a dokumentumban.</p><p>Az Affinity Canva-fiókkal ingyenes. A telepítője saját ablakot nyit: kövesse végig. A Canvába való bejelentkezés itt még nem működik, ezért a Canva-funkciók hiányoznak.</p>",
+                "it": "<p>Affinity riunisce Photo, Designer e Publisher: modifica immagini, disegna grafica vettoriale e impagina nello stesso documento.</p><p>Affinity è gratuito con un account Canva. L'installazione apre una finestra propria: seguila fino in fondo. L'accesso a Canva qui non funziona ancora, quindi mancano le funzioni di Canva.</p>",
+                "pt_BR": "<p>O Affinity reúne Photo, Designer e Publisher: edite imagens, desenhe arte vetorial e diagrame páginas no mesmo documento.</p><p>O Affinity é gratuito com uma conta Canva. A instalação abre uma janela própria: siga até o fim. Entrar no Canva ainda não funciona aqui, então os recursos do Canva ficam de fora.</p>",
+                "ru": "<p>Affinity объединяет Photo, Designer и Publisher: редактируйте снимки, рисуйте векторную графику и верстайте страницы в одном документе.</p><p>Affinity бесплатна с учётной записью Canva. Установщик открывает своё окно: пройдите его до конца. Вход в Canva здесь пока не работает, поэтому функций Canva нет.</p>",
+                "uk": "<p>Affinity поєднує Photo, Designer і Publisher: редагуйте знімки, малюйте векторну графіку та верстайте сторінки в одному документі.</p><p>Affinity безкоштовна з обліковим записом Canva. Інсталятор відкриває власне вікно: пройдіть його до кінця. Вхід у Canva тут поки не працює, тому функцій Canva немає.</p>"
             },
             "installer": {
                 "url": "https://downloads.affinity.studio/Affinity%20x64.exe",
@@ -196,11 +280,25 @@
             "main": "TikTok LIVE Studio Launcher.exe",
             "summary": {
                 "en": "Go live on TikTok from your PC",
-                "fr": "Passez en direct sur TikTok depuis votre PC"
+                "fr": "Passez en direct sur TikTok depuis votre PC",
+                "de": "Von Ihrem PC aus auf TikTok live gehen",
+                "es": "Emite en directo en TikTok desde tu PC",
+                "hu": "Élő adás a TikTokon a számítógépéről",
+                "it": "Vai in diretta su TikTok dal tuo PC",
+                "pt_BR": "Faça lives no TikTok pelo seu PC",
+                "ru": "Выходите в прямой эфир TikTok со своего ПК",
+                "uk": "Виходьте в прямий ефір TikTok зі свого ПК"
             },
             "description": {
                 "en": "<p>TikTok's own app for going live from a computer: scenes with your camera, your screen and games, alerts and chat.</p><p>You need a TikTok account that is allowed to go live.</p>",
-                "fr": "<p>L'app de TikTok pour passer en direct depuis un ordinateur : des scènes avec votre caméra, votre écran et vos jeux, les alertes et le chat.</p><p>Il faut un compte TikTok autorisé à passer en direct.</p>"
+                "fr": "<p>L'app de TikTok pour passer en direct depuis un ordinateur : des scènes avec votre caméra, votre écran et vos jeux, les alertes et le chat.</p><p>Il faut un compte TikTok autorisé à passer en direct.</p>",
+                "de": "<p>Die App von TikTok, um vom Computer aus live zu gehen: Szenen mit Kamera, Bildschirm und Spielen, Benachrichtigungen und Chat.</p><p>Sie brauchen ein TikTok-Konto, das live gehen darf.</p>",
+                "es": "<p>La aplicación de TikTok para emitir en directo desde un equipo: escenas con tu cámara, tu pantalla y juegos, alertas y chat.</p><p>Necesitas una cuenta de TikTok con permiso para emitir en directo.</p>",
+                "hu": "<p>A TikTok saját alkalmazása a számítógépről való élő adáshoz: jelenetek kamerával, képernyővel és játékokkal, értesítések és csevegés.</p><p>Olyan TikTok-fiók kell hozzá, amely indíthat élő adást.</p>",
+                "it": "<p>L'app di TikTok per andare in diretta dal computer: scene con la fotocamera, lo schermo e i giochi, avvisi e chat.</p><p>Serve un account TikTok abilitato alle dirette.</p>",
+                "pt_BR": "<p>O aplicativo do próprio TikTok para fazer lives pelo computador: cenas com sua câmera, sua tela e jogos, alertas e chat.</p><p>Você precisa de uma conta TikTok autorizada a fazer lives.</p>",
+                "ru": "<p>Приложение TikTok для прямых эфиров с компьютера: сцены с камерой, экраном и играми, оповещения и чат.</p><p>Нужна учётная запись TikTok с правом вести эфиры.</p>",
+                "uk": "<p>Власна програма TikTok для ефірів з комп’ютера: сцени з камерою, екраном та іграми, сповіщення й чат.</p><p>Потрібен обліковий запис TikTok із правом вести ефіри.</p>"
             },
             "installer": {
                 "url": "https://www.tiktok.com/tos-live-studio/releases/882541617/0.0.1/win32-x64/tiktok_live_studio_downloader-v0.0.1.exe",
@@ -225,11 +323,25 @@
             "main": "RobloxStudioBeta.exe",
             "summary": {
                 "en": "Build and publish your own Roblox experiences",
-                "fr": "Créez et publiez vos propres expériences Roblox"
+                "fr": "Créez et publiez vos propres expériences Roblox",
+                "de": "Eigene Roblox-Erlebnisse bauen und veröffentlichen",
+                "es": "Crea y publica tus propias experiencias de Roblox",
+                "hu": "Saját Roblox-élmények építése és közzététele",
+                "it": "Crea e pubblica le tue esperienze Roblox",
+                "pt_BR": "Crie e publique suas próprias experiências Roblox",
+                "ru": "Создавайте и публикуйте свои миры Roblox",
+                "uk": "Створюйте та публікуйте власні світи Roblox"
             },
             "description": {
                 "en": "<p>Roblox Studio is where Roblox games are made: build the world, script it in Luau, test it, then publish it to Roblox. You need a Roblox account.</p><p>Its setup downloads the latest Studio from Roblox when it runs.</p>",
-                "fr": "<p>Roblox Studio, c'est là que se font les jeux Roblox : on construit le monde, on le programme en Luau, on le teste, puis on le publie sur Roblox. Il faut un compte Roblox.</p><p>Son installation télécharge le dernier Studio chez Roblox au moment où elle s'exécute.</p>"
+                "fr": "<p>Roblox Studio, c'est là que se font les jeux Roblox : on construit le monde, on le programme en Luau, on le teste, puis on le publie sur Roblox. Il faut un compte Roblox.</p><p>Son installation télécharge le dernier Studio chez Roblox au moment où elle s'exécute.</p>",
+                "de": "<p>In Roblox Studio entstehen Roblox-Spiele: die Welt bauen, in Luau skripten, testen und dann auf Roblox veröffentlichen. Sie brauchen ein Roblox-Konto.</p><p>Die Einrichtung lädt beim Ausführen das neueste Studio von Roblox herunter.</p>",
+                "es": "<p>Roblox Studio es donde se hacen los juegos de Roblox: construye el mundo, prográmalo en Luau, pruébalo y publícalo en Roblox. Necesitas una cuenta de Roblox.</p><p>Su instalación descarga el Studio más reciente de Roblox al ejecutarse.</p>",
+                "hu": "<p>A Roblox Studióban készülnek a Roblox-játékok: építse fel a világot, programozza Luau nyelven, tesztelje, majd tegye közzé a Robloxon. Roblox-fiók szükséges.</p><p>A telepítője futás közben letölti a Robloxtól a legújabb Studiót.</p>",
+                "it": "<p>Roblox Studio è dove nascono i giochi Roblox: costruisci il mondo, programmalo in Luau, provalo e pubblicalo su Roblox. Serve un account Roblox.</p><p>L'installazione scarica da Roblox l'ultima versione di Studio quando viene eseguita.</p>",
+                "pt_BR": "<p>É no Roblox Studio que os jogos Roblox são feitos: construa o mundo, programe em Luau, teste e publique no Roblox. Você precisa de uma conta Roblox.</p><p>A instalação baixa do Roblox o Studio mais recente ao ser executada.</p>",
+                "ru": "<p>В Roblox Studio делают игры Roblox: постройте мир, напишите скрипты на Luau, проверьте и опубликуйте в Roblox. Нужна учётная запись Roblox.</p><p>Установщик при запуске скачивает свежую Studio с Roblox.</p>",
+                "uk": "<p>У Roblox Studio роблять ігри Roblox: збудуйте світ, напишіть скрипти на Luau, перевірте та опублікуйте в Roblox. Потрібен обліковий запис Roblox.</p><p>Інсталятор під час запуску завантажує найновішу Studio з Roblox.</p>"
             },
             "installer": {
                 "url": "https://setup.rbxcdn.com/version-63eb6055af4e4688-RobloxStudioInstaller.exe",
@@ -254,11 +366,25 @@
             "main": "FSViewer.exe",
             "summary": {
                 "en": "Browse, view and batch-edit your photos",
-                "fr": "Parcourez, affichez et retouchez vos photos par lots"
+                "fr": "Parcourez, affichez et retouchez vos photos par lots",
+                "de": "Fotos durchsuchen, ansehen und stapelweise bearbeiten",
+                "es": "Explora, mira y edita tus fotos por lotes",
+                "hu": "Fotók böngészése, megtekintése és kötegelt szerkesztése",
+                "it": "Sfoglia, guarda e modifica in blocco le tue foto",
+                "pt_BR": "Navegue, veja e edite suas fotos em lote",
+                "ru": "Просмотр и пакетная обработка фотографий",
+                "uk": "Перегляд і пакетна обробка фотографій"
             },
             "description": {
                 "en": "<p>A photo browser with thumbnails, a full-screen viewer and quick fixes: crop, red-eye, colors. Its batch tools resize, rename and convert hundreds of pictures at once.</p><p>Free for home use.</p>",
-                "fr": "<p>Un navigateur de photos avec miniatures, une visionneuse plein écran et des retouches rapides : recadrage, yeux rouges, couleurs. Ses outils par lots redimensionnent, renomment et convertissent des centaines d'images d'un coup.</p><p>Gratuit pour un usage personnel.</p>"
+                "fr": "<p>Un navigateur de photos avec miniatures, une visionneuse plein écran et des retouches rapides : recadrage, yeux rouges, couleurs. Ses outils par lots redimensionnent, renomment et convertissent des centaines d'images d'un coup.</p><p>Gratuit pour un usage personnel.</p>",
+                "de": "<p>Ein Fotobrowser mit Miniaturansichten, Vollbildanzeige und schnellen Korrekturen: Zuschneiden, rote Augen, Farben. Die Stapelwerkzeuge ändern Größe, Namen und Format von Hunderten Bildern auf einmal.</p><p>Für den privaten Gebrauch kostenlos.</p>",
+                "es": "<p>Un explorador de fotos con miniaturas, visor a pantalla completa y retoques rápidos: recorte, ojos rojos, colores. Sus herramientas por lotes redimensionan, renombran y convierten cientos de imágenes a la vez.</p><p>Gratis para uso doméstico.</p>",
+                "hu": "<p>Fotóböngésző bélyegképekkel, teljes képernyős nézővel és gyors javításokkal: vágás, vörösszem, színek. Kötegelt eszközei egyszerre több száz képet méreteznek át, neveznek át és konvertálnak.</p><p>Otthoni használatra ingyenes.</p>",
+                "it": "<p>Un visualizzatore di foto con miniature, visione a schermo intero e correzioni rapide: ritaglio, occhi rossi, colori. Gli strumenti in blocco ridimensionano, rinominano e convertono centinaia di immagini insieme.</p><p>Gratuito per uso domestico.</p>",
+                "pt_BR": "<p>Um navegador de fotos com miniaturas, visualizador em tela cheia e correções rápidas: corte, olhos vermelhos, cores. As ferramentas em lote redimensionam, renomeiam e convertem centenas de imagens de uma vez.</p><p>Gratuito para uso doméstico.</p>",
+                "ru": "<p>Просмотрщик фото с миниатюрами, полноэкранным режимом и быстрыми исправлениями: кадрирование, красные глаза, цвета. Пакетные инструменты меняют размер, имена и формат сотен снимков сразу.</p><p>Бесплатно для домашнего использования.</p>",
+                "uk": "<p>Переглядач фото з мініатюрами, повноекранним режимом і швидкими виправленнями: кадрування, червоні очі, кольори. Пакетні інструменти змінюють розмір, назви та формат сотень знімків разом.</p><p>Безкоштовно для домашнього використання.</p>"
             },
             "installer": {
                 "url": "https://www.faststone.org/DN/FSViewerSetup85.exe",
@@ -284,11 +410,25 @@
             "main": "Mp3tag.exe",
             "summary": {
                 "en": "Edit the tags and covers of your music files",
-                "fr": "Modifiez les étiquettes et pochettes de vos fichiers audio"
+                "fr": "Modifiez les étiquettes et pochettes de vos fichiers audio",
+                "de": "Tags und Cover Ihrer Musikdateien bearbeiten",
+                "es": "Edita las etiquetas y carátulas de tus archivos de música",
+                "hu": "Zenefájljai címkéinek és borítóinak szerkesztése",
+                "it": "Modifica tag e copertine dei tuoi file musicali",
+                "pt_BR": "Edite as tags e capas dos seus arquivos de música",
+                "ru": "Редактирование тегов и обложек музыкальных файлов",
+                "uk": "Редагування тегів і обкладинок музичних файлів"
             },
             "description": {
                 "en": "<p>Mp3tag fixes titles, artists, albums and covers across a whole music folder, renames files from their tags and fills tags in from online databases. It reads MP3, FLAC, M4A, OGG and more.</p>",
-                "fr": "<p>Mp3tag corrige les titres, artistes, albums et pochettes de tout un dossier de musique, renomme les fichiers d'après leurs étiquettes et les complète depuis des bases en ligne. Il lit les MP3, FLAC, M4A, OGG et d'autres.</p>"
+                "fr": "<p>Mp3tag corrige les titres, artistes, albums et pochettes de tout un dossier de musique, renomme les fichiers d'après leurs étiquettes et les complète depuis des bases en ligne. Il lit les MP3, FLAC, M4A, OGG et d'autres.</p>",
+                "de": "<p>Mp3tag korrigiert Titel, Interpreten, Alben und Cover in einem ganzen Musikordner, benennt Dateien nach ihren Tags um und ergänzt Tags aus Online-Datenbanken. Es liest MP3, FLAC, M4A, OGG und mehr.</p>",
+                "es": "<p>Mp3tag corrige títulos, artistas, álbumes y carátulas en toda una carpeta de música, renombra archivos según sus etiquetas y completa etiquetas desde bases de datos en línea. Lee MP3, FLAC, M4A, OGG y más.</p>",
+                "hu": "<p>Az Mp3tag egy egész zenemappában javítja a címeket, előadókat, albumokat és borítókat, a címkék alapján átnevezi a fájlokat, és online adatbázisokból tölti ki a címkéket. MP3, FLAC, M4A, OGG és más formátumokat olvas.</p>",
+                "it": "<p>Mp3tag corregge titoli, artisti, album e copertine in un'intera cartella di musica, rinomina i file in base ai tag e compila i tag da database online. Legge MP3, FLAC, M4A, OGG e altri.</p>",
+                "pt_BR": "<p>O Mp3tag corrige títulos, artistas, álbuns e capas em uma pasta de música inteira, renomeia arquivos a partir das tags e preenche tags com bancos de dados online. Lê MP3, FLAC, M4A, OGG e outros.</p>",
+                "ru": "<p>Mp3tag исправляет названия, исполнителей, альбомы и обложки во всей папке с музыкой, переименовывает файлы по тегам и заполняет теги из онлайн-баз. Читает MP3, FLAC, M4A, OGG и другие.</p>",
+                "uk": "<p>Mp3tag виправляє назви, виконавців, альбоми та обкладинки в усій теці з музикою, перейменовує файли за тегами й заповнює теги з онлайн-баз. Читає MP3, FLAC, M4A, OGG та інші.</p>"
             },
             "installer": {
                 "url": "https://download.mp3tag.de/mp3tag-v3.37-x64-setup.exe",
@@ -314,11 +454,25 @@
             "main": "WinMergeU.exe",
             "summary": {
                 "en": "Compare and merge files and folders",
-                "fr": "Comparez et fusionnez fichiers et dossiers"
+                "fr": "Comparez et fusionnez fichiers et dossiers",
+                "de": "Dateien und Ordner vergleichen und zusammenführen",
+                "es": "Compara y combina archivos y carpetas",
+                "hu": "Fájlok és mappák összehasonlítása és egyesítése",
+                "it": "Confronta e unisci file e cartelle",
+                "pt_BR": "Compare e mescle arquivos e pastas",
+                "ru": "Сравнение и объединение файлов и папок",
+                "uk": "Порівняння та об’єднання файлів і тек"
             },
             "description": {
                 "en": "<p>WinMerge shows two files or folders side by side, highlights what changed and lets you copy changes from one to the other. It also compares images, tables and binary files.</p>",
-                "fr": "<p>WinMerge affiche deux fichiers ou dossiers côte à côte, surligne ce qui a changé et vous laisse copier les changements de l'un à l'autre. Il compare aussi les images, les tableaux et les fichiers binaires.</p>"
+                "fr": "<p>WinMerge affiche deux fichiers ou dossiers côte à côte, surligne ce qui a changé et vous laisse copier les changements de l'un à l'autre. Il compare aussi les images, les tableaux et les fichiers binaires.</p>",
+                "de": "<p>WinMerge zeigt zwei Dateien oder Ordner nebeneinander, hebt die Änderungen hervor und lässt Sie diese von einer Seite auf die andere übernehmen. Es vergleicht auch Bilder, Tabellen und Binärdateien.</p>",
+                "es": "<p>WinMerge muestra dos archivos o carpetas lado a lado, resalta lo que ha cambiado y te deja copiar cambios de uno a otro. También compara imágenes, tablas y archivos binarios.</p>",
+                "hu": "<p>A WinMerge egymás mellett mutat két fájlt vagy mappát, kiemeli a változásokat, és átmásolhatja azokat egyikből a másikba. Képeket, táblázatokat és bináris fájlokat is összehasonlít.</p>",
+                "it": "<p>WinMerge mostra due file o cartelle affiancati, evidenzia le differenze e permette di copiare le modifiche dall'uno all'altro. Confronta anche immagini, tabelle e file binari.</p>",
+                "pt_BR": "<p>O WinMerge mostra dois arquivos ou pastas lado a lado, destaca o que mudou e permite copiar mudanças de um para o outro. Também compara imagens, tabelas e arquivos binários.</p>",
+                "ru": "<p>WinMerge показывает два файла или папки рядом, выделяет различия и позволяет переносить изменения из одной стороны в другую. Сравнивает также изображения, таблицы и двоичные файлы.</p>",
+                "uk": "<p>WinMerge показує два файли чи теки поруч, виділяє зміни й дає переносити їх з одного боку на інший. Порівнює також зображення, таблиці та двійкові файли.</p>"
             },
             "installer": {
                 "url": "https://github.com/WinMerge/winmerge/releases/download/v2.16.60/WinMerge-2.16.60-x64-Setup.exe",
@@ -344,11 +498,25 @@
             "main": "SumatraPDF.exe",
             "summary": {
                 "en": "Small, fast reader for PDF, ebooks and comics",
-                "fr": "Lecteur léger et rapide pour PDF, livres et BD"
+                "fr": "Lecteur léger et rapide pour PDF, livres et BD",
+                "de": "Kleiner, schneller Reader für PDF, E-Books und Comics",
+                "es": "Lector pequeño y rápido de PDF, libros electrónicos y cómics",
+                "hu": "Kicsi, gyors olvasó PDF-hez, e-könyvekhez és képregényekhez",
+                "it": "Lettore piccolo e veloce per PDF, ebook e fumetti",
+                "pt_BR": "Leitor pequeno e rápido de PDF, e-books e quadrinhos",
+                "ru": "Маленькая быстрая читалка PDF, электронных книг и комиксов",
+                "uk": "Мала швидка читалка PDF, електронних книжок і коміксів"
             },
             "description": {
                 "en": "<p>SumatraPDF opens PDF, EPUB, MOBI, CBZ and XPS files in a light window with tabs, and starts in an instant. It reads; it doesn't edit.</p><p>Raye already opens PDFs on its own; take SumatraPDF if you're used to it.</p>",
-                "fr": "<p>SumatraPDF ouvre les PDF, EPUB, MOBI, CBZ et XPS dans une fenêtre légère à onglets, et démarre en un instant. Il lit, il ne modifie pas.</p><p>Raye ouvre déjà les PDF tout seul ; prenez SumatraPDF si vous y êtes habitué.</p>"
+                "fr": "<p>SumatraPDF ouvre les PDF, EPUB, MOBI, CBZ et XPS dans une fenêtre légère à onglets, et démarre en un instant. Il lit, il ne modifie pas.</p><p>Raye ouvre déjà les PDF tout seul ; prenez SumatraPDF si vous y êtes habitué.</p>",
+                "de": "<p>SumatraPDF öffnet PDF-, EPUB-, MOBI-, CBZ- und XPS-Dateien in einem schlanken Fenster mit Tabs und startet sofort. Es zeigt an, bearbeitet aber nicht.</p><p>Raye öffnet PDFs bereits selbst; nehmen Sie SumatraPDF, wenn Sie daran gewöhnt sind.</p>",
+                "es": "<p>SumatraPDF abre archivos PDF, EPUB, MOBI, CBZ y XPS en una ventana ligera con pestañas y arranca al instante. Lee, pero no edita.</p><p>Raye ya abre PDF por sí mismo; usa SumatraPDF si estás acostumbrado a él.</p>",
+                "hu": "<p>A SumatraPDF PDF, EPUB, MOBI, CBZ és XPS fájlokat nyit meg egy könnyű, lapokra osztott ablakban, és azonnal indul. Olvas, de nem szerkeszt.</p><p>A Raye már magától megnyitja a PDF-eket; a SumatraPDF-et akkor vegye, ha ahhoz szokott hozzá.</p>",
+                "it": "<p>SumatraPDF apre file PDF, EPUB, MOBI, CBZ e XPS in una finestra leggera a schede e si avvia in un istante. Legge, ma non modifica.</p><p>Raye apre già i PDF da solo; prendi SumatraPDF se ci sei abituato.</p>",
+                "pt_BR": "<p>O SumatraPDF abre arquivos PDF, EPUB, MOBI, CBZ e XPS em uma janela leve com abas e inicia na hora. Ele lê, mas não edita.</p><p>O Raye já abre PDFs sozinho; use o SumatraPDF se estiver acostumado com ele.</p>",
+                "ru": "<p>SumatraPDF открывает PDF, EPUB, MOBI, CBZ и XPS в лёгком окне с вкладками и запускается мгновенно. Только читает, не редактирует.</p><p>Raye и так открывает PDF; берите SumatraPDF, если привыкли к ней.</p>",
+                "uk": "<p>SumatraPDF відкриває PDF, EPUB, MOBI, CBZ і XPS у легкому вікні з вкладками та запускається миттєво. Лише читає, не редагує.</p><p>Raye вже сам відкриває PDF; беріть SumatraPDF, якщо звикли до неї.</p>"
             },
             "installer": {
                 "url": "https://www.sumatrapdfreader.org/dl/rel/3.6.1/SumatraPDF-3.6.1-64-install.exe",
@@ -374,11 +542,25 @@
             "main": "DigitalEditions.exe",
             "summary": {
                 "en": "Read and move ebooks from libraries and stores",
-                "fr": "Lisez et transférez les livres des bibliothèques et librairies"
+                "fr": "Lisez et transférez les livres des bibliothèques et librairies",
+                "de": "E-Books aus Bibliotheken und Shops lesen und übertragen",
+                "es": "Lee y traslada libros electrónicos de bibliotecas y tiendas",
+                "hu": "Könyvtári és bolti e-könyvek olvasása és átvitele",
+                "it": "Leggi e trasferisci ebook di biblioteche e negozi",
+                "pt_BR": "Leia e transfira e-books de bibliotecas e lojas",
+                "ru": "Чтение и перенос электронных книг из библиотек и магазинов",
+                "uk": "Читання та перенесення електронних книжок із бібліотек і крамниць"
             },
             "description": {
                 "en": "<p>The reader many libraries and bookstores ask for: it opens EPUB and PDF books, including the protected ones you borrow or buy, and copies them to an e-reader.</p><p>Protected books need a free Adobe ID, entered once in the app.</p>",
-                "fr": "<p>La liseuse que demandent beaucoup de bibliothèques et de librairies : elle ouvre les livres EPUB et PDF, y compris les livres protégés que vous empruntez ou achetez, et les copie sur une liseuse.</p><p>Les livres protégés demandent un identifiant Adobe gratuit, saisi une fois dans l'app.</p>"
+                "fr": "<p>La liseuse que demandent beaucoup de bibliothèques et de librairies : elle ouvre les livres EPUB et PDF, y compris les livres protégés que vous empruntez ou achetez, et les copie sur une liseuse.</p><p>Les livres protégés demandent un identifiant Adobe gratuit, saisi une fois dans l'app.</p>",
+                "de": "<p>Der Reader, den viele Bibliotheken und Buchläden verlangen: Er öffnet EPUB- und PDF-Bücher, auch geschützte, die Sie ausleihen oder kaufen, und kopiert sie auf einen E-Reader.</p><p>Geschützte Bücher brauchen eine kostenlose Adobe ID, die einmal in der App eingegeben wird.</p>",
+                "es": "<p>El lector que piden muchas bibliotecas y librerías: abre libros EPUB y PDF, incluidos los protegidos que tomas prestados o compras, y los copia a un lector de libros electrónicos.</p><p>Los libros protegidos necesitan un Adobe ID gratuito, que se introduce una vez en la aplicación.</p>",
+                "hu": "<p>Az olvasó, amelyet sok könyvtár és könyvesbolt kér: megnyitja az EPUB- és PDF-könyveket, a kölcsönzött vagy vásárolt védetteket is, és e-olvasóra másolja őket.</p><p>A védett könyvekhez ingyenes Adobe ID kell, amelyet egyszer kell megadni az alkalmazásban.</p>",
+                "it": "<p>Il lettore richiesto da molte biblioteche e librerie: apre libri EPUB e PDF, compresi quelli protetti che prendi in prestito o compri, e li copia su un e-reader.</p><p>I libri protetti richiedono un Adobe ID gratuito, da inserire una volta nell'app.</p>",
+                "pt_BR": "<p>O leitor que muitas bibliotecas e livrarias pedem: abre livros EPUB e PDF, inclusive os protegidos que você empresta ou compra, e os copia para um e-reader.</p><p>Livros protegidos precisam de um Adobe ID gratuito, informado uma vez no aplicativo.</p>",
+                "ru": "<p>Читалка, которую просят многие библиотеки и книжные магазины: открывает книги EPUB и PDF, в том числе защищённые, взятые или купленные, и копирует их на электронную книгу.</p><p>Для защищённых книг нужен бесплатный Adobe ID, который вводится в приложении один раз.</p>",
+                "uk": "<p>Читалка, яку просять багато бібліотек і книгарень: відкриває книжки EPUB та PDF, зокрема захищені, позичені чи куплені, і копіює їх на електронну книжку.</p><p>Для захищених книжок потрібен безкоштовний Adobe ID, який вводиться в програмі один раз.</p>"
             },
             "installer": {
                 "url": "https://adedownload.adobe.com/pub/adobe/digitaleditions/ADE_4.5_Installer.exe",
@@ -404,11 +586,25 @@
             "main": "AIMP.exe",
             "summary": {
                 "en": "Music player with a light touch and a strong sound",
-                "fr": "Lecteur de musique léger, au son soigné"
+                "fr": "Lecteur de musique léger, au son soigné",
+                "de": "Musikplayer, leichtgewichtig und klangstark",
+                "es": "Reproductor de música ligero y con buen sonido",
+                "hu": "Könnyed, erős hangzású zenelejátszó",
+                "it": "Lettore musicale leggero e dal suono potente",
+                "pt_BR": "Player de música leve e com som potente",
+                "ru": "Лёгкий музыкальный проигрыватель с сильным звуком",
+                "uk": "Легкий музичний програвач із потужним звуком"
             },
             "description": {
                 "en": "<p>AIMP plays almost every audio format, keeps big playlists and libraries, records internet radio and has a 20-band equalizer. Free, with skins to change its look.</p>",
-                "fr": "<p>AIMP lit presque tous les formats audio, gère de grandes listes de lecture et bibliothèques, enregistre la radio en ligne et a un égaliseur à 20 bandes. Gratuit, avec des habillages pour changer son allure.</p>"
+                "fr": "<p>AIMP lit presque tous les formats audio, gère de grandes listes de lecture et bibliothèques, enregistre la radio en ligne et a un égaliseur à 20 bandes. Gratuit, avec des habillages pour changer son allure.</p>",
+                "de": "<p>AIMP spielt fast jedes Audioformat, verwaltet große Wiedergabelisten und Sammlungen, nimmt Internetradio auf und hat einen 20-Band-Equalizer. Kostenlos, mit Skins zum Ändern des Aussehens.</p>",
+                "es": "<p>AIMP reproduce casi cualquier formato de audio, maneja listas y bibliotecas grandes, graba radio por internet y tiene un ecualizador de 20 bandas. Gratis, con temas para cambiar su aspecto.</p>",
+                "hu": "<p>Az AIMP szinte minden hangformátumot lejátszik, nagy lejátszási listákat és gyűjteményeket kezel, internetes rádiót rögzít, és 20 sávos hangszínszabályzója van. Ingyenes, a kinézete skinekkel változtatható.</p>",
+                "it": "<p>AIMP riproduce quasi ogni formato audio, gestisce playlist e raccolte grandi, registra le web radio e ha un equalizzatore a 20 bande. Gratuito, con skin per cambiarne l'aspetto.</p>",
+                "pt_BR": "<p>O AIMP toca quase todos os formatos de áudio, mantém playlists e coleções grandes, grava rádio pela internet e tem um equalizador de 20 bandas. Gratuito, com skins para mudar o visual.</p>",
+                "ru": "<p>AIMP играет почти все аудиоформаты, держит большие плейлисты и коллекции, записывает интернет-радио и имеет 20-полосный эквалайзер. Бесплатный, внешний вид меняется обложками.</p>",
+                "uk": "<p>AIMP відтворює майже всі аудіоформати, тримає великі списки та колекції, записує інтернет-радіо й має 20-смуговий еквалайзер. Безкоштовний, вигляд змінюється обкладинками.</p>"
             },
             "installer": {
                 "url": "https://aimp.ru/files/desktop/builds/aimp_5.40.2731_w64.exe",
@@ -434,11 +630,25 @@
             "main": "WinDirStat.exe",
             "summary": {
                 "en": "See what fills your disk",
-                "fr": "Voyez ce qui remplit votre disque"
+                "fr": "Voyez ce qui remplit votre disque",
+                "de": "Sehen, was Ihre Festplatte füllt",
+                "es": "Mira qué llena tu disco",
+                "hu": "Nézze meg, mi foglalja a lemezét",
+                "it": "Scopri cosa riempie il tuo disco",
+                "pt_BR": "Veja o que está enchendo seu disco",
+                "ru": "Узнайте, что занимает ваш диск",
+                "uk": "Дізнайтеся, що займає ваш диск"
             },
             "description": {
                 "en": "<p>WinDirStat scans a drive and draws every file as a colored block, so the biggest folders jump out. Click a block to find the file, then delete or move it.</p>",
-                "fr": "<p>WinDirStat analyse un disque et dessine chaque fichier comme un bloc coloré : les plus gros dossiers sautent aux yeux. Cliquez sur un bloc pour trouver le fichier, puis supprimez-le ou déplacez-le.</p>"
+                "fr": "<p>WinDirStat analyse un disque et dessine chaque fichier comme un bloc coloré : les plus gros dossiers sautent aux yeux. Cliquez sur un bloc pour trouver le fichier, puis supprimez-le ou déplacez-le.</p>",
+                "de": "<p>WinDirStat durchsucht ein Laufwerk und zeichnet jede Datei als farbigen Block, sodass die größten Ordner sofort auffallen. Klicken Sie auf einen Block, um die Datei zu finden, und löschen oder verschieben Sie sie dann.</p>",
+                "es": "<p>WinDirStat analiza una unidad y dibuja cada archivo como un bloque de color, para que las carpetas más grandes salten a la vista. Haz clic en un bloque para encontrar el archivo y luego elimínalo o muévelo.</p>",
+                "hu": "<p>A WinDirStat átvizsgál egy meghajtót, és minden fájlt színes blokként rajzol ki, így a legnagyobb mappák azonnal szembetűnnek. Kattintson egy blokkra a fájl megkereséséhez, majd törölje vagy helyezze át.</p>",
+                "it": "<p>WinDirStat analizza un'unità e disegna ogni file come un blocco colorato, così le cartelle più grandi saltano all'occhio. Fai clic su un blocco per trovare il file, poi eliminalo o spostalo.</p>",
+                "pt_BR": "<p>O WinDirStat examina uma unidade e desenha cada arquivo como um bloco colorido, para as maiores pastas saltarem aos olhos. Clique em um bloco para achar o arquivo e depois exclua ou mova.</p>",
+                "ru": "<p>WinDirStat сканирует диск и рисует каждый файл цветным блоком, так что самые большие папки сразу бросаются в глаза. Щёлкните блок, чтобы найти файл, затем удалите или переместите его.</p>",
+                "uk": "<p>WinDirStat сканує диск і малює кожен файл кольоровим блоком, тож найбільші теки одразу впадають в очі. Клацніть блок, щоб знайти файл, а потім видаліть або перемістіть його.</p>"
             },
             "installer": {
                 "url": "https://github.com/windirstat/windirstat/releases/download/release/v2.9.3/WinDirStat-x64.msi",
@@ -464,11 +674,25 @@
             "main": "TOTALCMD64.exe",
             "summary": {
                 "en": "Two-pane file manager driven from the keyboard",
-                "fr": "Gestionnaire de fichiers à deux volets, piloté au clavier"
+                "fr": "Gestionnaire de fichiers à deux volets, piloté au clavier",
+                "de": "Zweifenster-Dateimanager mit Tastatursteuerung",
+                "es": "Gestor de archivos de dos paneles manejado con el teclado",
+                "hu": "Kétpaneles, billentyűzettel vezérelt fájlkezelő",
+                "it": "Gestore file a due pannelli comandato da tastiera",
+                "pt_BR": "Gerenciador de arquivos de dois painéis controlado pelo teclado",
+                "ru": "Двухпанельный файловый менеджер с управлением с клавиатуры",
+                "uk": "Двопанельний файловий менеджер з керуванням із клавіатури"
             },
             "description": {
                 "en": "<p>Total Commander shows two folders side by side and copies, moves, compares and renames between them, mostly from the keyboard. It opens archives like folders and has a built-in FTP client.</p><p>Shareware: it asks you to buy a license after a month.</p>",
-                "fr": "<p>Total Commander affiche deux dossiers côte à côte et copie, déplace, compare et renomme de l'un à l'autre, surtout au clavier. Il ouvre les archives comme des dossiers et a un client FTP intégré.</p><p>Partagiciel : il vous demande d'acheter une licence au bout d'un mois.</p>"
+                "fr": "<p>Total Commander affiche deux dossiers côte à côte et copie, déplace, compare et renomme de l'un à l'autre, surtout au clavier. Il ouvre les archives comme des dossiers et a un client FTP intégré.</p><p>Partagiciel : il vous demande d'acheter une licence au bout d'un mois.</p>",
+                "de": "<p>Total Commander zeigt zwei Ordner nebeneinander und kopiert, verschiebt, vergleicht und benennt zwischen ihnen um, meist über die Tastatur. Er öffnet Archive wie Ordner und hat einen eingebauten FTP-Client.</p><p>Shareware: Nach einem Monat bittet er um den Kauf einer Lizenz.</p>",
+                "es": "<p>Total Commander muestra dos carpetas lado a lado y copia, mueve, compara y renombra entre ellas, sobre todo con el teclado. Abre archivos comprimidos como carpetas y tiene un cliente FTP integrado.</p><p>Shareware: pide que compres una licencia al cabo de un mes.</p>",
+                "hu": "<p>A Total Commander két mappát mutat egymás mellett, és másol, áthelyez, összehasonlít és átnevez közöttük, főleg billentyűzetről. Az archívumokat mappaként nyitja meg, és beépített FTP-kliense van.</p><p>Shareware: egy hónap után licencvásárlást kér.</p>",
+                "it": "<p>Total Commander mostra due cartelle affiancate e copia, sposta, confronta e rinomina tra di esse, soprattutto da tastiera. Apre gli archivi come cartelle e ha un client FTP integrato.</p><p>Shareware: dopo un mese chiede di acquistare una licenza.</p>",
+                "pt_BR": "<p>O Total Commander mostra duas pastas lado a lado e copia, move, compara e renomeia entre elas, principalmente pelo teclado. Abre arquivos compactados como pastas e tem um cliente FTP embutido.</p><p>Shareware: pede a compra de uma licença depois de um mês.</p>",
+                "ru": "<p>Total Commander показывает две папки рядом и копирует, перемещает, сравнивает и переименовывает между ними, в основном с клавиатуры. Открывает архивы как папки и имеет встроенный FTP-клиент.</p><p>Условно-бесплатный: через месяц просит купить лицензию.</p>",
+                "uk": "<p>Total Commander показує дві теки поруч і копіює, переміщує, порівнює та перейменовує між ними, здебільшого з клавіатури. Відкриває архіви як теки та має вбудований FTP-клієнт.</p><p>Умовно-безкоштовний: через місяць просить купити ліцензію.</p>"
             },
             "installer": {
                 "url": "https://totalcommander.ch/115801/tcmd115801x64.exe",
@@ -494,11 +718,25 @@
             "main": "foobar2000.exe",
             "summary": {
                 "en": "Music player you shape the way you like",
-                "fr": "Lecteur de musique que vous façonnez à votre goût"
+                "fr": "Lecteur de musique que vous façonnez à votre goût",
+                "de": "Musikplayer, den Sie nach Ihren Wünschen gestalten",
+                "es": "Reproductor de música que moldeas a tu gusto",
+                "hu": "Zenelejátszó, amelyet kedve szerint alakíthat",
+                "it": "Lettore musicale che modelli come vuoi",
+                "pt_BR": "Player de música que você molda do seu jeito",
+                "ru": "Музыкальный проигрыватель, который вы настраиваете под себя",
+                "uk": "Музичний програвач, який ви налаштовуєте під себе"
             },
             "description": {
                 "en": "<p>foobar2000 plays every common audio format gaplessly, keeps a fast library and lets you lay out its window, columns and colors yourself. Its components add converters, visualizations and more.</p>",
-                "fr": "<p>foobar2000 lit tous les formats audio courants sans blanc entre les morceaux, tient une bibliothèque rapide et vous laisse composer vous-même sa fenêtre, ses colonnes et ses couleurs. Ses composants ajoutent convertisseurs, visualisations et plus encore.</p>"
+                "fr": "<p>foobar2000 lit tous les formats audio courants sans blanc entre les morceaux, tient une bibliothèque rapide et vous laisse composer vous-même sa fenêtre, ses colonnes et ses couleurs. Ses composants ajoutent convertisseurs, visualisations et plus encore.</p>",
+                "de": "<p>foobar2000 spielt alle gängigen Audioformate lückenlos ab, führt eine schnelle Mediathek und lässt Sie Fenster, Spalten und Farben selbst anordnen. Komponenten ergänzen Konverter, Visualisierungen und mehr.</p>",
+                "es": "<p>foobar2000 reproduce todos los formatos de audio habituales sin pausas, mantiene una biblioteca rápida y te deja organizar su ventana, columnas y colores. Sus componentes añaden conversores, visualizaciones y más.</p>",
+                "hu": "<p>A foobar2000 minden elterjedt hangformátumot szünet nélkül játszik le, gyors médiatárat tart, és ablaka, oszlopai, színei szabadon elrendezhetők. Komponensei konvertereket, vizualizációkat és egyebeket adnak hozzá.</p>",
+                "it": "<p>foobar2000 riproduce senza pause tutti i formati audio comuni, mantiene una libreria veloce e lascia disporre a piacere finestra, colonne e colori. I componenti aggiungono convertitori, visualizzazioni e altro.</p>",
+                "pt_BR": "<p>O foobar2000 toca todos os formatos comuns sem pausas, mantém uma biblioteca rápida e deixa você organizar janela, colunas e cores. Os componentes adicionam conversores, visualizações e mais.</p>",
+                "ru": "<p>foobar2000 играет все распространённые форматы без пауз, ведёт быструю фонотеку и позволяет самому расставить окно, колонки и цвета. Компоненты добавляют конвертеры, визуализации и другое.</p>",
+                "uk": "<p>foobar2000 відтворює всі поширені формати без пауз, веде швидку фонотеку й дає самому розташувати вікно, стовпці та кольори. Компоненти додають конвертери, візуалізації та інше.</p>"
             },
             "installer": {
                 "url": "https://www.foobar2000.org/downloads/foobar2000-x64_v2.26.3.exe",
@@ -524,11 +762,25 @@
             "main": "winamp.exe",
             "summary": {
                 "en": "The classic music player, skins and all",
-                "fr": "Le lecteur de musique classique, habillages compris"
+                "fr": "Le lecteur de musique classique, habillages compris",
+                "de": "Der klassische Musikplayer, mit allen Skins",
+                "es": "El reproductor de música clásico, con temas y todo",
+                "hu": "A klasszikus zenelejátszó, skinekkel együtt",
+                "it": "Il lettore musicale classico, skin comprese",
+                "pt_BR": "O clássico player de música, com skins e tudo",
+                "ru": "Классический музыкальный проигрыватель со всеми скинами",
+                "uk": "Класичний музичний програвач з усіма обкладинками"
             },
             "description": {
                 "en": "<p>Winamp plays your music with its media library, playlists and the skins it is known for, from the original look to its modern one.</p>",
-                "fr": "<p>Winamp lit votre musique avec sa médiathèque, ses listes de lecture et les habillages qui l'ont fait connaître, de l'allure d'origine à la plus moderne.</p>"
+                "fr": "<p>Winamp lit votre musique avec sa médiathèque, ses listes de lecture et les habillages qui l'ont fait connaître, de l'allure d'origine à la plus moderne.</p>",
+                "de": "<p>Winamp spielt Ihre Musik mit seiner Mediathek, Wiedergabelisten und den Skins, für die er bekannt ist, vom ursprünglichen bis zum modernen Aussehen.</p>",
+                "es": "<p>Winamp reproduce tu música con su biblioteca multimedia, listas de reproducción y los temas por los que es conocido, desde el aspecto original hasta el moderno.</p>",
+                "hu": "<p>A Winamp médiatárral, lejátszási listákkal és a róla ismert skinekkel játssza le zenéit, az eredeti kinézettől a modernig.</p>",
+                "it": "<p>Winamp riproduce la tua musica con la libreria multimediale, le playlist e le skin per cui è famoso, dall'aspetto originale a quello moderno.</p>",
+                "pt_BR": "<p>O Winamp toca suas músicas com a biblioteca de mídia, playlists e as skins que o tornaram famoso, do visual original ao moderno.</p>",
+                "ru": "<p>Winamp играет музыку с медиатекой, плейлистами и знаменитыми скинами — от первоначального вида до современного.</p>",
+                "uk": "<p>Winamp відтворює музику з медіатекою, списками відтворення та знаменитими обкладинками — від первісного вигляду до сучасного.</p>"
             },
             "installer": {
                 "url": "https://download.winamp.com/winamp/winamp_latest_full.exe",
@@ -554,11 +806,25 @@
             "main": "heidisql.exe",
             "summary": {
                 "en": "Browse and edit MySQL, PostgreSQL and SQLite databases",
-                "fr": "Parcourez et modifiez vos bases MySQL, PostgreSQL et SQLite"
+                "fr": "Parcourez et modifiez vos bases MySQL, PostgreSQL et SQLite",
+                "de": "MySQL-, PostgreSQL- und SQLite-Datenbanken durchsuchen und bearbeiten",
+                "es": "Explora y edita bases de datos MySQL, PostgreSQL y SQLite",
+                "hu": "MySQL-, PostgreSQL- és SQLite-adatbázisok böngészése és szerkesztése",
+                "it": "Esplora e modifica database MySQL, PostgreSQL e SQLite",
+                "pt_BR": "Explore e edite bancos de dados MySQL, PostgreSQL e SQLite",
+                "ru": "Просмотр и редактирование баз MySQL, PostgreSQL и SQLite",
+                "uk": "Перегляд і редагування баз MySQL, PostgreSQL та SQLite"
             },
             "description": {
                 "en": "<p>HeidiSQL connects to MariaDB, MySQL, PostgreSQL, SQL Server and SQLite, shows tables in a grid you can edit, and runs your queries with syntax colors. It exports to SQL, CSV and more.</p>",
-                "fr": "<p>HeidiSQL se connecte à MariaDB, MySQL, PostgreSQL, SQL Server et SQLite, affiche les tables dans une grille modifiable et exécute vos requêtes avec coloration. Il exporte en SQL, CSV et d'autres formats.</p>"
+                "fr": "<p>HeidiSQL se connecte à MariaDB, MySQL, PostgreSQL, SQL Server et SQLite, affiche les tables dans une grille modifiable et exécute vos requêtes avec coloration. Il exporte en SQL, CSV et d'autres formats.</p>",
+                "de": "<p>HeidiSQL verbindet sich mit MariaDB, MySQL, PostgreSQL, SQL Server und SQLite, zeigt Tabellen in einem bearbeitbaren Raster und führt Ihre Abfragen mit Syntaxhervorhebung aus. Es exportiert nach SQL, CSV und mehr.</p>",
+                "es": "<p>HeidiSQL se conecta a MariaDB, MySQL, PostgreSQL, SQL Server y SQLite, muestra las tablas en una cuadrícula editable y ejecuta tus consultas con resaltado de sintaxis. Exporta a SQL, CSV y más.</p>",
+                "hu": "<p>A HeidiSQL MariaDB, MySQL, PostgreSQL, SQL Server és SQLite adatbázisokhoz csatlakozik, szerkeszthető rácsban mutatja a táblákat, és szintaxiskiemeléssel futtatja a lekérdezéseket. SQL-be, CSV-be és más formátumba exportál.</p>",
+                "it": "<p>HeidiSQL si collega a MariaDB, MySQL, PostgreSQL, SQL Server e SQLite, mostra le tabelle in una griglia modificabile ed esegue le query con colorazione della sintassi. Esporta in SQL, CSV e altro.</p>",
+                "pt_BR": "<p>O HeidiSQL se conecta a MariaDB, MySQL, PostgreSQL, SQL Server e SQLite, mostra tabelas em uma grade editável e executa consultas com realce de sintaxe. Exporta para SQL, CSV e mais.</p>",
+                "ru": "<p>HeidiSQL подключается к MariaDB, MySQL, PostgreSQL, SQL Server и SQLite, показывает таблицы в редактируемой сетке и выполняет запросы с подсветкой синтаксиса. Экспортирует в SQL, CSV и другое.</p>",
+                "uk": "<p>HeidiSQL під’єднується до MariaDB, MySQL, PostgreSQL, SQL Server і SQLite, показує таблиці в редагованій сітці та виконує запити з підсвічуванням синтаксису. Експортує в SQL, CSV та інше.</p>"
             },
             "installer": {
                 "url": "https://github.com/HeidiSQL/HeidiSQL/releases/download/v12.22/HeidiSQL_12.22.0.7382_Setup.exe",
@@ -584,11 +850,25 @@
             "main": "ShareX.exe",
             "summary": {
                 "en": "Screenshots, annotations and quick uploads",
-                "fr": "Captures d'écran, annotations et envois rapides"
+                "fr": "Captures d'écran, annotations et envois rapides",
+                "de": "Bildschirmfotos, Anmerkungen und schnelles Hochladen",
+                "es": "Capturas de pantalla, anotaciones y subidas rápidas",
+                "hu": "Képernyőképek, jegyzetek és gyors feltöltés",
+                "it": "Schermate, annotazioni e caricamenti rapidi",
+                "pt_BR": "Capturas de tela, anotações e envios rápidos",
+                "ru": "Снимки экрана, пометки и быстрая загрузка",
+                "uk": "Знімки екрана, позначки та швидке вивантаження"
             },
             "description": {
                 "en": "<p>ShareX captures the whole screen, a window or a region, lets you draw on it, and can upload it and copy the link in one go. Its workflows chain those steps on a single key.</p><p>Raye has its own screenshot tool; ShareX is here for its workflows.</p>",
-                "fr": "<p>ShareX capture l'écran entier, une fenêtre ou une zone, vous laisse dessiner dessus, et peut l'envoyer en ligne et copier le lien d'un seul coup. Ses enchaînements regroupent ces étapes sur une seule touche.</p><p>Raye a son propre outil de capture ; ShareX est là pour ses enchaînements.</p>"
+                "fr": "<p>ShareX capture l'écran entier, une fenêtre ou une zone, vous laisse dessiner dessus, et peut l'envoyer en ligne et copier le lien d'un seul coup. Ses enchaînements regroupent ces étapes sur une seule touche.</p><p>Raye a son propre outil de capture ; ShareX est là pour ses enchaînements.</p>",
+                "de": "<p>ShareX nimmt den ganzen Bildschirm, ein Fenster oder einen Bereich auf, lässt Sie darauf zeichnen und kann das Bild hochladen und den Link in einem Zug kopieren. Seine Workflows verketten diese Schritte auf einer einzigen Taste.</p><p>Raye hat ein eigenes Werkzeug für Bildschirmfotos; ShareX ist wegen seiner Workflows hier.</p>",
+                "es": "<p>ShareX captura toda la pantalla, una ventana o una zona, te deja dibujar encima y puede subirla y copiar el enlace de una vez. Sus flujos de trabajo encadenan esos pasos en una sola tecla.</p><p>Raye tiene su propia herramienta de captura; ShareX está aquí por sus flujos de trabajo.</p>",
+                "hu": "<p>A ShareX az egész képernyőt, egy ablakot vagy területet rögzít, rajzolhat rá, majd egy lépésben feltöltheti és kimásolhatja a hivatkozást. Munkafolyamatai ezeket a lépéseket egyetlen billentyűre fűzik.</p><p>A Raye-nek saját képernyőkép-eszköze van; a ShareX a munkafolyamatai miatt van itt.</p>",
+                "it": "<p>ShareX cattura l'intero schermo, una finestra o una zona, permette di disegnarci sopra e può caricarla e copiare il link in un colpo solo. I flussi di lavoro concatenano questi passaggi su un solo tasto.</p><p>Raye ha il suo strumento per le schermate; ShareX è qui per i flussi di lavoro.</p>",
+                "pt_BR": "<p>O ShareX captura a tela inteira, uma janela ou uma área, permite desenhar sobre ela e pode enviá-la e copiar o link de uma vez. Os fluxos de trabalho encadeiam essas etapas em uma única tecla.</p><p>O Raye tem sua própria ferramenta de captura; o ShareX está aqui pelos fluxos de trabalho.</p>",
+                "ru": "<p>ShareX снимает весь экран, окно или область, позволяет рисовать на снимке, загружает его и копирует ссылку за один раз. Сценарии объединяют эти шаги на одной клавише.</p><p>В Raye есть свой инструмент для снимков экрана; ShareX здесь ради его сценариев.</p>",
+                "uk": "<p>ShareX знімає весь екран, вікно чи ділянку, дає малювати на знімку, вивантажує його й копіює посилання за один раз. Сценарії об’єднують ці кроки на одній клавіші.</p><p>Raye має власний інструмент для знімків екрана; ShareX тут заради його сценаріїв.</p>"
             },
             "installer": {
                 "url": "https://github.com/ShareX/ShareX/releases/download/v22.4.0/ShareX-22.4.0-setup-x64.exe",
@@ -614,11 +894,25 @@
             "main": "iTunes.exe",
             "summary": {
                 "en": "Your iTunes music library and purchases",
-                "fr": "Votre bibliothèque musicale et vos achats iTunes"
+                "fr": "Votre bibliothèque musicale et vos achats iTunes",
+                "de": "Ihre iTunes-Mediathek und Einkäufe",
+                "es": "Tu biblioteca y tus compras de iTunes",
+                "hu": "iTunes-zenetára és vásárlásai",
+                "it": "La tua libreria e i tuoi acquisti iTunes",
+                "pt_BR": "Sua biblioteca e suas compras do iTunes",
+                "ru": "Ваша медиатека и покупки iTunes",
+                "uk": "Ваша медіатека та покупки iTunes"
             },
             "description": {
                 "en": "<p>iTunes plays and organizes your music library, with your playlists and the music you bought from Apple.</p><p>It can't sync or back up an iPhone or iPad here: that needs a driver from Apple that Raye can't load.</p>",
-                "fr": "<p>iTunes lit et range votre bibliothèque musicale, avec vos listes de lecture et la musique achetée chez Apple.</p><p>Il ne peut pas synchroniser ni sauvegarder un iPhone ou un iPad ici : cela demande un pilote d'Apple que Raye ne peut pas charger.</p>"
+                "fr": "<p>iTunes lit et range votre bibliothèque musicale, avec vos listes de lecture et la musique achetée chez Apple.</p><p>Il ne peut pas synchroniser ni sauvegarder un iPhone ou un iPad ici : cela demande un pilote d'Apple que Raye ne peut pas charger.</p>",
+                "de": "<p>iTunes spielt und organisiert Ihre Musikmediathek mit Ihren Wiedergabelisten und der bei Apple gekauften Musik.</p><p>Ein iPhone oder iPad kann es hier weder synchronisieren noch sichern: Dafür ist ein Treiber von Apple nötig, den Raye nicht laden kann.</p>",
+                "es": "<p>iTunes reproduce y organiza tu biblioteca de música, con tus listas y la música que compraste a Apple.</p><p>Aquí no puede sincronizar ni hacer copias de un iPhone o iPad: eso requiere un controlador de Apple que Raye no puede cargar.</p>",
+                "hu": "<p>Az iTunes lejátssza és rendszerezi zenetárát a lejátszási listákkal és az Apple-től vásárolt zenékkel.</p><p>iPhone-t vagy iPadet itt nem tud szinkronizálni vagy menteni: ehhez az Apple illesztőprogramja kell, amelyet a Raye nem tud betölteni.</p>",
+                "it": "<p>iTunes riproduce e organizza la tua libreria musicale, con le playlist e la musica acquistata da Apple.</p><p>Qui non può sincronizzare né eseguire il backup di iPhone o iPad: serve un driver di Apple che Raye non può caricare.</p>",
+                "pt_BR": "<p>O iTunes toca e organiza sua biblioteca de música, com suas playlists e as músicas compradas na Apple.</p><p>Aqui ele não sincroniza nem faz backup de iPhone ou iPad: isso exige um driver da Apple que o Raye não consegue carregar.</p>",
+                "ru": "<p>iTunes проигрывает и упорядочивает музыкальную медиатеку с плейлистами и музыкой, купленной у Apple.</p><p>Синхронизировать или сохранить копию iPhone или iPad здесь нельзя: нужен драйвер Apple, который Raye не может загрузить.</p>",
+                "uk": "<p>iTunes відтворює й упорядковує музичну медіатеку зі списками відтворення та музикою, купленою в Apple.</p><p>Синхронізувати чи зберегти копію iPhone або iPad тут неможливо: потрібен драйвер Apple, який Raye не може завантажити.</p>"
             },
             "installer": {
                 "url": "https://secure-appldnld.apple.com/itunes12/142-28289-20261026-6acff6c8-72eb-4045-84eb-fd35239ac645/iTunes64Setup.exe",
@@ -644,11 +938,25 @@
             "main": "EADesktop.exe",
             "summary": {
                 "en": "EA's launcher for its PC games",
-                "fr": "Le lanceur d'EA pour ses jeux PC"
+                "fr": "Le lanceur d'EA pour ses jeux PC",
+                "de": "Der Launcher von EA für seine PC-Spiele",
+                "es": "El lanzador de EA para sus juegos de PC",
+                "hu": "Az EA indítója PC-s játékaihoz",
+                "it": "Il launcher di EA per i suoi giochi per PC",
+                "pt_BR": "O lançador da EA para seus jogos de PC",
+                "ru": "Лаунчер EA для игр на ПК",
+                "uk": "Лаунчер EA для ігор на ПК"
             },
             "description": {
                 "en": "<p>The EA app signs you in to your EA account, downloads your EA games and keeps them up to date. EA games bought on Steam play through Steam instead.</p><p>Some EA games use an anti-cheat that refuses this system; the Store says so on their own pages.</p>",
-                "fr": "<p>L'app EA vous connecte à votre compte EA, télécharge vos jeux EA et les tient à jour. Les jeux EA achetés sur Steam se jouent plutôt par Steam.</p><p>Certains jeux EA ont un anti-triche qui refuse ce système ; le Store le dit sur leurs propres pages.</p>"
+                "fr": "<p>L'app EA vous connecte à votre compte EA, télécharge vos jeux EA et les tient à jour. Les jeux EA achetés sur Steam se jouent plutôt par Steam.</p><p>Certains jeux EA ont un anti-triche qui refuse ce système ; le Store le dit sur leurs propres pages.</p>",
+                "de": "<p>Die EA app meldet Sie bei Ihrem EA-Konto an, lädt Ihre EA-Spiele herunter und hält sie aktuell. Bei Steam gekaufte EA-Spiele laufen stattdessen über Steam.</p><p>Manche EA-Spiele nutzen einen Anti-Cheat, der dieses System ablehnt; der Store weist auf deren Seiten darauf hin.</p>",
+                "es": "<p>La EA app inicia sesión en tu cuenta de EA, descarga tus juegos de EA y los mantiene al día. Los juegos de EA comprados en Steam se juegan a través de Steam.</p><p>Algunos juegos de EA usan un antitrampas que rechaza este sistema; la Store lo indica en sus páginas.</p>",
+                "hu": "<p>Az EA app bejelentkezteti EA-fiókjába, letölti és naprakészen tartja EA-játékait. A Steamen vásárolt EA-játékok a Steamen keresztül futnak.</p><p>Egyes EA-játékok olyan csalásgátlót használnak, amely elutasítja ezt a rendszert; az Áruház ezt jelzi a saját oldalukon.</p>",
+                "it": "<p>La EA app accede al tuo account EA, scarica i tuoi giochi EA e li tiene aggiornati. I giochi EA comprati su Steam si giocano invece tramite Steam.</p><p>Alcuni giochi EA usano un anti-cheat che rifiuta questo sistema; lo Store lo indica nelle loro pagine.</p>",
+                "pt_BR": "<p>O EA app entra na sua conta EA, baixa seus jogos da EA e os mantém atualizados. Jogos da EA comprados no Steam são jogados pelo Steam.</p><p>Alguns jogos da EA usam um antitrapaça que recusa este sistema; a Store avisa nas páginas deles.</p>",
+                "ru": "<p>EA app входит в вашу учётную запись EA, скачивает игры EA и обновляет их. Игры EA, купленные в Steam, запускаются через Steam.</p><p>Некоторые игры EA используют античит, не принимающий эту систему; Магазин сообщает об этом на их страницах.</p>",
+                "uk": "<p>EA app входить у ваш обліковий запис EA, завантажує ігри EA та оновлює їх. Ігри EA, куплені в Steam, запускаються через Steam.</p><p>Деякі ігри EA використовують античит, що не приймає цю систему; Store повідомляє про це на їхніх сторінках.</p>"
             },
             "installer": {
                 "url": "https://origin-a.akamaihd.net/EA-Desktop-Client-Download/installer-releases/EAappInstaller.exe",

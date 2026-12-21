@@ -7,11 +7,25 @@
             "apt": "raye-community",
             "summary": {
                 "en": "Chat with other Raye users, with your Raye account",
-                "fr": "Discuter avec les autres utilisateurs de Raye, avec votre compte Raye"
+                "fr": "Discuter avec les autres utilisateurs de Raye, avec votre compte Raye",
+                "de": "Mit anderen Raye-Nutzern chatten, mit Ihrem Raye-Konto",
+                "es": "Chatea con otros usuarios de Raye, con tu cuenta Raye",
+                "hu": "Csevegjen más Raye-felhasználókkal a Raye-fiókjával",
+                "it": "Chatta con altri utenti Raye, con il tuo account Raye",
+                "pt_BR": "Converse com outros usuários do Raye, com sua conta Raye",
+                "ru": "Общайтесь с другими пользователями Raye под своей учётной записью Raye",
+                "uk": "Спілкуйтеся з іншими користувачами Raye зі своїм обліковим записом Raye"
             },
             "description": {
                 "en": "<p>Raye Community is where Raye users talk: help, ideas, news from the team and the bugs you find. You sign in with your Raye account, nothing else to create.</p><p>It opens in its own window and notifies you when someone mentions you.</p>",
-                "fr": "<p>Raye Community, c'est là où les utilisateurs de Raye se parlent : aide, idées, nouvelles de l'équipe et bogues trouvés. Vous vous connectez avec votre compte Raye, rien d'autre à créer.</p><p>Elle s'ouvre dans sa propre fenêtre et vous avertit quand quelqu'un vous mentionne.</p>"
+                "fr": "<p>Raye Community, c'est là où les utilisateurs de Raye se parlent : aide, idées, nouvelles de l'équipe et bogues trouvés. Vous vous connectez avec votre compte Raye, rien d'autre à créer.</p><p>Elle s'ouvre dans sa propre fenêtre et vous avertit quand quelqu'un vous mentionne.</p>",
+                "de": "<p>In Raye Community tauschen sich Raye-Nutzer aus: Hilfe, Ideen, Neuigkeiten vom Team und die Fehler, die Sie finden. Sie melden sich mit Ihrem Raye-Konto an, mehr ist nicht nötig.</p><p>Sie öffnet sich in einem eigenen Fenster und benachrichtigt Sie, wenn jemand Sie erwähnt.</p>",
+                "es": "<p>Raye Community es donde hablan los usuarios de Raye: ayuda, ideas, novedades del equipo y los fallos que encuentres. Inicias sesión con tu cuenta Raye, sin crear nada más.</p><p>Se abre en su propia ventana y te avisa cuando alguien te menciona.</p>",
+                "hu": "<p>A Raye Community a Raye-felhasználók találkozóhelye: segítség, ötletek, hírek a csapattól és a megtalált hibák. A Raye-fiókjával jelentkezik be, mást nem kell létrehoznia.</p><p>Saját ablakban nyílik meg, és értesíti, ha valaki megemlíti.</p>",
+                "it": "<p>Raye Community è il luogo dove parlano gli utenti di Raye: aiuto, idee, notizie dal team e i bug che trovi. Accedi con il tuo account Raye, senza creare altro.</p><p>Si apre in una finestra propria e ti avvisa quando qualcuno ti menziona.</p>",
+                "pt_BR": "<p>Raye Community é onde os usuários do Raye conversam: ajuda, ideias, novidades da equipe e os bugs que você encontrar. Você entra com sua conta Raye, sem criar mais nada.</p><p>Ele abre em janela própria e avisa quando alguém menciona você.</p>",
+                "ru": "<p>Raye Community — это место, где общаются пользователи Raye: помощь, идеи, новости от команды и найденные вами ошибки. Вы входите с учётной записью Raye, ничего другого создавать не нужно.</p><p>Открывается в собственном окне и уведомляет, когда вас упоминают.</p>",
+                "uk": "<p>Raye Community — місце, де спілкуються користувачі Raye: допомога, ідеї, новини від команди та знайдені вами помилки. Ви входите з обліковим записом Raye, нічого іншого створювати не треба.</p><p>Відкривається у власному вікні та сповіщає, коли вас згадують.</p>"
             },
             "icon": "/usr/share/raye-store/icons/raye-community.png",
             "developer": "Raye Linux",
@@ -89,11 +103,25 @@
             "name": "TeamViewer",
             "summary": {
                 "en": "Help someone at their PC, or get help at yours",
-                "fr": "Aidez quelqu'un sur son PC, ou faites-vous aider sur le vôtre"
+                "fr": "Aidez quelqu'un sur son PC, ou faites-vous aider sur le vôtre",
+                "de": "Jemandem an seinem PC helfen oder an Ihrem Hilfe bekommen",
+                "es": "Ayuda a alguien en su PC, o recibe ayuda en el tuyo",
+                "hu": "Segítsen valakinek a gépén, vagy kérjen segítséget a sajátján",
+                "it": "Aiuta qualcuno al suo PC, o ricevi aiuto sul tuo",
+                "pt_BR": "Ajude alguém no PC dele ou receba ajuda no seu",
+                "ru": "Помогите кому-то на его ПК или получите помощь на своём",
+                "uk": "Допоможіть комусь на його ПК або отримайте допомогу на своєму"
             },
             "description": {
                 "en": "<p>TeamViewer shows another computer's screen and lets you work on it, or lets someone you trust work on yours. It talks to TeamViewer on Windows, Mac and phones, so family and support desks can reach you the way they always did.</p><p>Free for personal use. Companies need a license. Its setup adds TeamViewer's own source of updates.</p>",
-                "fr": "<p>TeamViewer affiche l'écran d'un autre ordinateur et vous permet d'y travailler, ou permet à une personne de confiance de travailler sur le vôtre. Il communique avec TeamViewer sur Windows, Mac et téléphone : votre famille ou un service d'assistance peut vous joindre comme avant.</p><p>Gratuit pour un usage personnel. Les entreprises ont besoin d'une licence. Son installation ajoute la source de mises à jour de TeamViewer.</p>"
+                "fr": "<p>TeamViewer affiche l'écran d'un autre ordinateur et vous permet d'y travailler, ou permet à une personne de confiance de travailler sur le vôtre. Il communique avec TeamViewer sur Windows, Mac et téléphone : votre famille ou un service d'assistance peut vous joindre comme avant.</p><p>Gratuit pour un usage personnel. Les entreprises ont besoin d'une licence. Son installation ajoute la source de mises à jour de TeamViewer.</p>",
+                "de": "<p>TeamViewer zeigt den Bildschirm eines anderen Computers und lässt Sie daran arbeiten, oder lässt jemanden, dem Sie vertrauen, an Ihrem arbeiten. Es verbindet sich mit TeamViewer unter Windows, Mac und auf Handys, sodass Familie und Support Sie wie gewohnt erreichen.</p><p>Für private Nutzung kostenlos. Unternehmen brauchen eine Lizenz. Bei der Einrichtung wird die Update-Quelle von TeamViewer hinzugefügt.</p>",
+                "es": "<p>TeamViewer muestra la pantalla de otro equipo y te deja trabajar en él, o deja que alguien de confianza trabaje en el tuyo. Se comunica con TeamViewer en Windows, Mac y teléfonos, así que familia y servicios de soporte pueden llegar a ti como siempre.</p><p>Gratis para uso personal. Las empresas necesitan una licencia. Su instalación añade la fuente de actualizaciones de TeamViewer.</p>",
+                "hu": "<p>A TeamViewer megjeleníti egy másik számítógép képernyőjét, és dolgozhat rajta, vagy megengedheti egy megbízható személynek, hogy az Önén dolgozzon. Kapcsolódik a Windows, Mac és telefonos TeamViewerhez, így a család és az ügyfélszolgálatok a megszokott módon érik el.</p><p>Személyes használatra ingyenes. Cégeknek licenc szükséges. A telepítője hozzáadja a TeamViewer saját frissítési forrását.</p>",
+                "it": "<p>TeamViewer mostra lo schermo di un altro computer e ti permette di lavorarci, o permette a una persona fidata di lavorare sul tuo. Comunica con TeamViewer su Windows, Mac e telefoni, così familiari e assistenza possono raggiungerti come sempre.</p><p>Gratuito per uso personale. Le aziende hanno bisogno di una licenza. L'installazione aggiunge la fonte degli aggiornamenti di TeamViewer.</p>",
+                "pt_BR": "<p>O TeamViewer mostra a tela de outro computador e permite que você trabalhe nele, ou que alguém de confiança trabalhe no seu. Ele se comunica com o TeamViewer no Windows, Mac e celulares, então família e suporte alcançam você como sempre.</p><p>Gratuito para uso pessoal. Empresas precisam de licença. A instalação adiciona a fonte de atualizações do próprio TeamViewer.</p>",
+                "ru": "<p>TeamViewer показывает экран другого компьютера и позволяет работать на нём или даёт доверенному человеку работать на вашем. Он связывается с TeamViewer на Windows, Mac и телефонах, так что родные и служба поддержки смогут подключиться как обычно.</p><p>Бесплатно для личного использования. Компаниям нужна лицензия. При установке добавляется собственный источник обновлений TeamViewer.</p>",
+                "uk": "<p>TeamViewer показує екран іншого комп’ютера та дає працювати на ньому, або дає довіреній людині працювати на вашому. Він з’єднується з TeamViewer на Windows, Mac і телефонах, тож рідні та служба підтримки дістануться до вас як звичайно.</p><p>Безкоштовно для особистого користування. Компаніям потрібна ліцензія. Під час встановлення додається власне джерело оновлень TeamViewer.</p>"
             },
             "icon": "/usr/share/raye-store/icons/teamviewer.png",
             "developer": "TeamViewer",
@@ -121,11 +149,25 @@
             "name": "balenaEtcher",
             "summary": {
                 "en": "Write a system image to a USB stick or SD card",
-                "fr": "Écrivez une image système sur une clé USB ou une carte SD"
+                "fr": "Écrivez une image système sur une clé USB ou une carte SD",
+                "de": "Ein Systemabbild auf einen USB-Stick oder eine SD-Karte schreiben",
+                "es": "Graba una imagen de sistema en una memoria USB o tarjeta SD",
+                "hu": "Rendszerképfájl írása USB-meghajtóra vagy SD-kártyára",
+                "it": "Scrivi un'immagine di sistema su una chiavetta USB o una scheda SD",
+                "pt_BR": "Grave uma imagem de sistema em um pendrive ou cartão SD",
+                "ru": "Запись образа системы на USB-накопитель или SD-карту",
+                "uk": "Запис образу системи на USB-накопичувач або SD-картку"
             },
             "description": {
                 "en": "<p>balenaEtcher writes an .iso or .img file to a USB stick or an SD card, then checks the copy. It only lists removable drives, so your own disk stays out of reach.</p><p>Use it the way you used Rufus on Windows, to make a stick that starts another system.</p>",
-                "fr": "<p>balenaEtcher écrit un fichier .iso ou .img sur une clé USB ou une carte SD, puis vérifie la copie. Il ne montre que les supports amovibles : votre propre disque reste hors d'atteinte.</p><p>Servez-vous-en comme de Rufus sur Windows, pour faire une clé qui démarre un autre système.</p>"
+                "fr": "<p>balenaEtcher écrit un fichier .iso ou .img sur une clé USB ou une carte SD, puis vérifie la copie. Il ne montre que les supports amovibles : votre propre disque reste hors d'atteinte.</p><p>Servez-vous-en comme de Rufus sur Windows, pour faire une clé qui démarre un autre système.</p>",
+                "de": "<p>balenaEtcher schreibt eine .iso- oder .img-Datei auf einen USB-Stick oder eine SD-Karte und prüft dann die Kopie. Es listet nur Wechseldatenträger auf, Ihre eigene Festplatte bleibt also außer Reichweite.</p><p>Nutzen Sie es wie Rufus unter Windows, um einen Stick zu erstellen, der ein anderes System startet.</p>",
+                "es": "<p>balenaEtcher graba un archivo .iso o .img en una memoria USB o una tarjeta SD y después comprueba la copia. Solo muestra unidades extraíbles, así que tu propio disco queda fuera de alcance.</p><p>Úsalo como usabas Rufus en Windows, para crear una memoria que arranque otro sistema.</p>",
+                "hu": "<p>A balenaEtcher .iso vagy .img fájlt ír USB-meghajtóra vagy SD-kártyára, majd ellenőrzi a másolatot. Csak a cserélhető meghajtókat listázza, így a saját lemeze elérhetetlen marad.</p><p>Használja úgy, mint a Rufust Windowson, ha más rendszert indító pendrive-ot szeretne készíteni.</p>",
+                "it": "<p>balenaEtcher scrive un file .iso o .img su una chiavetta USB o una scheda SD, poi controlla la copia. Elenca solo le unità rimovibili, quindi il tuo disco resta al sicuro.</p><p>Usalo come usavi Rufus su Windows, per creare una chiavetta che avvia un altro sistema.</p>",
+                "pt_BR": "<p>O balenaEtcher grava um arquivo .iso ou .img em um pendrive ou cartão SD e depois confere a cópia. Ele lista só unidades removíveis, então seu disco fica fora de alcance.</p><p>Use como usava o Rufus no Windows, para criar um pendrive que inicia outro sistema.</p>",
+                "ru": "<p>balenaEtcher записывает файл .iso или .img на USB-накопитель или SD-карту и проверяет копию. Он показывает только съёмные диски, поэтому ваш собственный диск в безопасности.</p><p>Пользуйтесь им как Rufus в Windows, чтобы сделать накопитель, запускающий другую систему.</p>",
+                "uk": "<p>balenaEtcher записує файл .iso або .img на USB-накопичувач чи SD-картку, а потім перевіряє копію. Він показує лише знімні диски, тож ваш власний диск у безпеці.</p><p>Користуйтеся ним, як Rufus у Windows, щоб зробити накопичувач, який запускає іншу систему.</p>"
             },
             "icon": "/usr/share/raye-store/icons/balena-etcher.png",
             "developer": "Balena",
@@ -154,11 +196,25 @@
             "name": "Mullvad VPN",
             "summary": {
                 "en": "A VPN that asks for no email and keeps no logs",
-                "fr": "Un VPN qui ne demande pas d'adresse e-mail et ne garde aucun journal"
+                "fr": "Un VPN qui ne demande pas d'adresse e-mail et ne garde aucun journal",
+                "de": "Ein VPN, das keine E-Mail verlangt und keine Protokolle speichert",
+                "es": "Una VPN que no pide correo y no guarda registros",
+                "hu": "VPN, amely nem kér e-mail-címet és nem naplóz",
+                "it": "Una VPN che non chiede e-mail e non conserva registri",
+                "pt_BR": "Uma VPN que não pede e-mail e não guarda registros",
+                "ru": "VPN, который не просит почту и не ведёт журналы",
+                "uk": "VPN, який не просить пошти й не веде журналів"
             },
             "description": {
                 "en": "<p>Mullvad VPN sends your connection through Mullvad's servers, over WireGuard, so the network you're on and the sites you visit see less of you. You get an account number instead of signing up with an email.</p><p>Mullvad is paid by the month.</p>",
-                "fr": "<p>Mullvad VPN fait passer votre connexion par les serveurs de Mullvad, avec WireGuard : le réseau où vous êtes et les sites que vous visitez en voient moins sur vous. On vous donne un numéro de compte, sans inscription par e-mail.</p><p>Mullvad se paie au mois.</p>"
+                "fr": "<p>Mullvad VPN fait passer votre connexion par les serveurs de Mullvad, avec WireGuard : le réseau où vous êtes et les sites que vous visitez en voient moins sur vous. On vous donne un numéro de compte, sans inscription par e-mail.</p><p>Mullvad se paie au mois.</p>",
+                "de": "<p>Mullvad VPN leitet Ihre Verbindung über WireGuard durch die Server von Mullvad, sodass Ihr Netzwerk und die besuchten Websites weniger von Ihnen sehen. Statt sich mit einer E-Mail anzumelden, erhalten Sie eine Kontonummer.</p><p>Mullvad wird monatlich bezahlt.</p>",
+                "es": "<p>Mullvad VPN envía tu conexión por los servidores de Mullvad, sobre WireGuard, para que tu red y los sitios que visitas vean menos de ti. En lugar de registrarte con un correo, recibes un número de cuenta.</p><p>Mullvad se paga por meses.</p>",
+                "hu": "<p>A Mullvad VPN WireGuardon keresztül a Mullvad kiszolgálóin vezeti át a kapcsolatát, így a hálózat és a felkeresett oldalak kevesebbet látnak Önből. E-mail-címes regisztráció helyett fiókszámot kap.</p><p>A Mullvad havidíjas.</p>",
+                "it": "<p>Mullvad VPN fa passare la tua connessione dai server di Mullvad, tramite WireGuard, così la rete in cui ti trovi e i siti che visiti vedono meno di te. Invece di registrarti con un'e-mail, ricevi un numero di account.</p><p>Mullvad si paga al mese.</p>",
+                "pt_BR": "<p>O Mullvad VPN envia sua conexão pelos servidores da Mullvad, via WireGuard, para que a rede em que você está e os sites visitados vejam menos de você. Em vez de se cadastrar com e-mail, você recebe um número de conta.</p><p>A Mullvad é paga por mês.</p>",
+                "ru": "<p>Mullvad VPN направляет ваше соединение через серверы Mullvad по WireGuard, поэтому сеть и сайты видят о вас меньше. Вместо регистрации по почте вы получаете номер учётной записи.</p><p>Mullvad оплачивается помесячно.</p>",
+                "uk": "<p>Mullvad VPN спрямовує з’єднання через сервери Mullvad по WireGuard, тож мережа та сайти бачать про вас менше. Замість реєстрації за поштою ви отримуєте номер облікового запису.</p><p>Mullvad оплачується щомісяця.</p>"
             },
             "icon": "/usr/share/raye-store/icons/mullvad-vpn.png",
             "developer": "Mullvad VPN AB",
@@ -185,11 +241,25 @@
             "name": "Heroic Games Launcher",
             "summary": {
                 "en": "Play your Epic Games, GOG and Amazon games",
-                "fr": "Jouez à vos jeux Epic Games, GOG et Amazon"
+                "fr": "Jouez à vos jeux Epic Games, GOG et Amazon",
+                "de": "Spiele von Epic Games, GOG und Amazon spielen",
+                "es": "Juega a tus juegos de Epic Games, GOG y Amazon",
+                "hu": "Játsszon Epic Games-, GOG- és Amazon-játékaival",
+                "it": "Gioca ai tuoi giochi di Epic Games, GOG e Amazon",
+                "pt_BR": "Jogue seus jogos da Epic Games, GOG e Amazon",
+                "ru": "Играйте в свои игры из Epic Games, GOG и Amazon",
+                "uk": "Грайте у свої ігри з Epic Games, GOG та Amazon"
             },
             "description": {
                 "en": "<p>Heroic signs in to your Epic Games, GOG and Amazon Prime Gaming accounts, then downloads, installs and starts your games, Windows games included.</p><p>It keeps your saves in the cloud where the store does, and can add your games to Steam.</p>",
-                "fr": "<p>Heroic se connecte à vos comptes Epic Games, GOG et Amazon Prime Gaming, puis télécharge, installe et lance vos jeux, y compris ceux faits pour Windows.</p><p>Il garde vos sauvegardes dans le nuage quand la boutique le fait, et peut ajouter vos jeux à Steam.</p>"
+                "fr": "<p>Heroic se connecte à vos comptes Epic Games, GOG et Amazon Prime Gaming, puis télécharge, installe et lance vos jeux, y compris ceux faits pour Windows.</p><p>Il garde vos sauvegardes dans le nuage quand la boutique le fait, et peut ajouter vos jeux à Steam.</p>",
+                "de": "<p>Heroic meldet sich bei Ihren Konten von Epic Games, GOG und Amazon Prime Gaming an und lädt dann Ihre Spiele herunter, installiert und startet sie, auch Windows-Spiele.</p><p>Spielstände werden in der Cloud gehalten, wo der Shop das bietet, und Ihre Spiele lassen sich zu Steam hinzufügen.</p>",
+                "es": "<p>Heroic inicia sesión en tus cuentas de Epic Games, GOG y Amazon Prime Gaming y luego descarga, instala y abre tus juegos, incluidos los de Windows.</p><p>Guarda tus partidas en la nube donde la tienda lo permite y puede añadir tus juegos a Steam.</p>",
+                "hu": "<p>A Heroic bejelentkezik az Epic Games-, GOG- és Amazon Prime Gaming-fiókjaiba, majd letölti, telepíti és elindítja a játékait, a windowsosakat is.</p><p>Ahol az áruház támogatja, a mentéseit a felhőben tartja, és hozzáadhatja játékait a Steamhez.</p>",
+                "it": "<p>Heroic accede ai tuoi account Epic Games, GOG e Amazon Prime Gaming, poi scarica, installa e avvia i tuoi giochi, compresi quelli per Windows.</p><p>Conserva i salvataggi nel cloud dove il negozio lo consente e può aggiungere i tuoi giochi a Steam.</p>",
+                "pt_BR": "<p>O Heroic entra nas suas contas da Epic Games, GOG e Amazon Prime Gaming e então baixa, instala e inicia seus jogos, inclusive os do Windows.</p><p>Ele guarda seus saves na nuvem onde a loja permite e pode adicionar seus jogos ao Steam.</p>",
+                "ru": "<p>Heroic входит в ваши учётные записи Epic Games, GOG и Amazon Prime Gaming, затем скачивает, устанавливает и запускает игры, включая игры для Windows.</p><p>Хранит сохранения в облаке там, где это умеет магазин, и может добавить ваши игры в Steam.</p>",
+                "uk": "<p>Heroic входить у ваші облікові записи Epic Games, GOG та Amazon Prime Gaming, а потім завантажує, встановлює та запускає ігри, зокрема ігри для Windows.</p><p>Зберігає прогрес у хмарі там, де це вміє крамниця, і може додати ваші ігри до Steam.</p>"
             },
             "icon": "/usr/share/raye-store/icons/heroic.png",
             "developer": "Heroic Games Launcher",
@@ -228,11 +298,25 @@
             "name": "Quadra",
             "summary": {
                 "en": "Play Roblox on Raye",
-                "fr": "Jouez à Roblox sur Raye"
+                "fr": "Jouez à Roblox sur Raye",
+                "de": "Roblox auf Raye spielen",
+                "es": "Juega a Roblox en Raye",
+                "hu": "Roblox a Raye-en",
+                "it": "Gioca a Roblox su Raye",
+                "pt_BR": "Jogue Roblox no Raye",
+                "ru": "Играйте в Roblox на Raye",
+                "uk": "Грайте в Roblox на Raye"
             },
             "description": {
                 "en": "<p>Quadra installs Roblox's own player and runs it through Rosemary, then keeps both up to date. Sign in with your Roblox account and join your games; Raye turns on Game Mode while Roblox runs.</p><p>Quadra is made by its own small team, not by Roblox. Roblox can change its player at any time, so a game may stop starting until Quadra catches up.</p>",
-                "fr": "<p>Quadra installe le lecteur officiel de Roblox et le fait tourner grâce à Rosemary, puis garde les deux à jour. Connectez-vous avec votre compte Roblox et rejoignez vos jeux ; Raye active le mode jeu pendant que Roblox tourne.</p><p>Quadra est fait par sa propre petite équipe, pas par Roblox. Roblox peut changer son lecteur à tout moment : un jeu peut alors ne plus démarrer jusqu'à ce que Quadra suive.</p>"
+                "fr": "<p>Quadra installe le lecteur officiel de Roblox et le fait tourner grâce à Rosemary, puis garde les deux à jour. Connectez-vous avec votre compte Roblox et rejoignez vos jeux ; Raye active le mode jeu pendant que Roblox tourne.</p><p>Quadra est fait par sa propre petite équipe, pas par Roblox. Roblox peut changer son lecteur à tout moment : un jeu peut alors ne plus démarrer jusqu'à ce que Quadra suive.</p>",
+                "de": "<p>Quadra installiert den eigenen Player von Roblox, führt ihn über Rosemary aus und hält beide aktuell. Melden Sie sich mit Ihrem Roblox-Konto an und treten Sie Ihren Spielen bei; während Roblox läuft, schaltet Raye den Spielmodus ein.</p><p>Quadra stammt von einem eigenen kleinen Team, nicht von Roblox. Roblox kann seinen Player jederzeit ändern, daher kann ein Spiel nicht mehr starten, bis Quadra nachgezogen hat.</p>",
+                "es": "<p>Quadra instala el reproductor oficial de Roblox, lo ejecuta mediante Rosemary y mantiene ambos al día. Inicia sesión con tu cuenta de Roblox y entra en tus juegos; Raye activa el Modo de juego mientras Roblox está abierto.</p><p>Quadra lo hace un pequeño equipo propio, no Roblox. Roblox puede cambiar su reproductor en cualquier momento, así que un juego puede dejar de abrirse hasta que Quadra se ponga al día.</p>",
+                "hu": "<p>A Quadra telepíti a Roblox saját lejátszóját, a Rosemary segítségével futtatja, és mindkettőt naprakészen tartja. Jelentkezzen be Roblox-fiókjával, és csatlakozzon a játékaihoz; amíg a Roblox fut, a Raye bekapcsolja a Játékmódot.</p><p>A Quadrát egy saját kis csapat készíti, nem a Roblox. A Roblox bármikor módosíthatja a lejátszóját, ezért előfordulhat, hogy egy játék nem indul el, amíg a Quadra fel nem zárkózik.</p>",
+                "it": "<p>Quadra installa il lettore ufficiale di Roblox, lo esegue tramite Rosemary e tiene aggiornati entrambi. Accedi con il tuo account Roblox ed entra nei tuoi giochi; Raye attiva la Modalità gioco mentre Roblox è in esecuzione.</p><p>Quadra è realizzato da un piccolo team indipendente, non da Roblox. Roblox può cambiare il suo lettore in qualsiasi momento, quindi un gioco potrebbe non avviarsi finché Quadra non si adegua.</p>",
+                "pt_BR": "<p>O Quadra instala o player oficial do Roblox, executa-o pelo Rosemary e mantém os dois atualizados. Entre com sua conta Roblox e participe dos jogos; o Raye ativa o Modo de Jogo enquanto o Roblox está aberto.</p><p>O Quadra é feito por uma pequena equipe própria, não pela Roblox. A Roblox pode mudar o player a qualquer momento, então um jogo pode parar de abrir até o Quadra se adaptar.</p>",
+                "ru": "<p>Quadra устанавливает официальный клиент Roblox, запускает его через Rosemary и обновляет оба. Войдите в учётную запись Roblox и заходите в игры; пока Roblox работает, Raye включает игровой режим.</p><p>Quadra делает своя небольшая команда, а не Roblox. Roblox может изменить клиент в любой момент, и игра может перестать запускаться, пока Quadra не обновится.</p>",
+                "uk": "<p>Quadra встановлює офіційний клієнт Roblox, запускає його через Rosemary та оновлює обидва. Увійдіть в обліковий запис Roblox і заходьте в ігри; поки працює Roblox, Raye вмикає ігровий режим.</p><p>Quadra робить власна невелика команда, а не Roblox. Roblox може будь-коли змінити клієнт, тож гра може перестати запускатися, доки Quadra не оновиться.</p>"
             },
             "icon": "/usr/share/raye-store/icons/quadra.png",
             "developer": "QuadraHQ",
@@ -268,11 +352,25 @@
             "name": "OpenCode",
             "summary": {
                 "en": "An AI that writes and fixes code with you",
-                "fr": "Une IA qui écrit et corrige du code avec vous"
+                "fr": "Une IA qui écrit et corrige du code avec vous",
+                "de": "Eine KI, die mit Ihnen Code schreibt und repariert",
+                "es": "Una IA que escribe y arregla código contigo",
+                "hu": "MI, amely Önnel együtt ír és javít kódot",
+                "it": "Un'IA che scrive e corregge codice insieme a te",
+                "pt_BR": "Uma IA que escreve e corrige código com você",
+                "ru": "ИИ, который пишет и исправляет код вместе с вами",
+                "uk": "ШІ, який пише й виправляє код разом з вами"
             },
             "description": {
                 "en": "<p>OpenCode is an AI coding agent. Open a project folder, say what you want in plain words, and it reads your code, makes the changes and runs your tests, showing each step so you can keep or undo it.</p><p>It works with the AI service you pick, from paid ones to free models, and with your own account where it has one.</p>",
-                "fr": "<p>OpenCode est un agent de programmation par IA. Ouvrez le dossier d'un projet, dites ce que vous voulez avec vos mots, et il lit votre code, fait les changements et lance vos tests, en montrant chaque étape pour que vous la gardiez ou l'annuliez.</p><p>Il fonctionne avec le service d'IA de votre choix, des services payants aux modèles gratuits, et avec votre propre compte quand vous en avez un.</p>"
+                "fr": "<p>OpenCode est un agent de programmation par IA. Ouvrez le dossier d'un projet, dites ce que vous voulez avec vos mots, et il lit votre code, fait les changements et lance vos tests, en montrant chaque étape pour que vous la gardiez ou l'annuliez.</p><p>Il fonctionne avec le service d'IA de votre choix, des services payants aux modèles gratuits, et avec votre propre compte quand vous en avez un.</p>",
+                "de": "<p>OpenCode ist ein KI-Programmieragent. Öffnen Sie einen Projektordner, sagen Sie in einfachen Worten, was Sie möchten, und er liest Ihren Code, nimmt die Änderungen vor und führt Ihre Tests aus. Jeder Schritt wird angezeigt, sodass Sie ihn behalten oder rückgängig machen können.</p><p>Er arbeitet mit dem KI-Dienst Ihrer Wahl, von kostenpflichtigen bis zu kostenlosen Modellen, und mit Ihrem eigenen Konto, wenn es eines gibt.</p>",
+                "es": "<p>OpenCode es un agente de programación con IA. Abre una carpeta de proyecto, di lo que quieres con palabras sencillas y leerá tu código, hará los cambios y ejecutará tus pruebas, mostrando cada paso para que puedas conservarlo o deshacerlo.</p><p>Funciona con el servicio de IA que elijas, desde los de pago hasta modelos gratuitos, y con tu propia cuenta cuando la haya.</p>",
+                "hu": "<p>Az OpenCode MI-alapú kódoló ügynök. Nyisson meg egy projektmappát, mondja el egyszerű szavakkal, mit szeretne, és elolvassa a kódot, elvégzi a módosításokat, lefuttatja a teszteket, minden lépést megmutatva, hogy megtarthassa vagy visszavonhassa.</p><p>A választott MI-szolgáltatással működik, a fizetősektől az ingyenes modellekig, és ahol van, a saját fiókjával.</p>",
+                "it": "<p>OpenCode è un agente di programmazione basato sull'IA. Apri la cartella di un progetto, di' con parole semplici cosa vuoi e leggerà il codice, farà le modifiche ed eseguirà i test, mostrando ogni passaggio perché tu possa tenerlo o annullarlo.</p><p>Funziona con il servizio di IA che scegli, da quelli a pagamento ai modelli gratuiti, e con il tuo account dove previsto.</p>",
+                "pt_BR": "<p>O OpenCode é um agente de programação com IA. Abra a pasta de um projeto, diga o que quer com palavras simples e ele lê seu código, faz as mudanças e roda seus testes, mostrando cada passo para você manter ou desfazer.</p><p>Funciona com o serviço de IA que você escolher, dos pagos aos modelos gratuitos, e com sua própria conta quando houver.</p>",
+                "ru": "<p>OpenCode — это ИИ-агент для программирования. Откройте папку проекта, скажите простыми словами, что нужно, и он прочитает код, внесёт изменения и запустит тесты, показывая каждый шаг, чтобы вы могли оставить его или отменить.</p><p>Работает с выбранным вами ИИ-сервисом, от платных до бесплатных моделей, и с вашей учётной записью, если она есть.</p>",
+                "uk": "<p>OpenCode — це ШІ-агент для програмування. Відкрийте теку проєкту, скажіть простими словами, що потрібно, і він прочитає код, внесе зміни та запустить тести, показуючи кожен крок, щоб ви могли залишити його або скасувати.</p><p>Працює з обраним вами сервісом ШІ, від платних до безкоштовних моделей, і з вашим обліковим записом, якщо він є.</p>"
             },
             "icon": "/usr/share/raye-store/icons/opencode.png",
             "developer": "Anomaly Innovations",
@@ -304,11 +402,25 @@
             "name": "Horizon",
             "summary": {
                 "en": "Play Minecraft: Java Edition with a client rewritten in Rust",
-                "fr": "Jouez à Minecraft: Java Edition avec un client réécrit en Rust"
+                "fr": "Jouez à Minecraft: Java Edition avec un client réécrit en Rust",
+                "de": "Minecraft: Java Edition mit einem in Rust neu geschriebenen Client spielen",
+                "es": "Juega a Minecraft: Java Edition con un cliente reescrito en Rust",
+                "hu": "Minecraft: Java Edition egy Rust nyelven újraírt klienssel",
+                "it": "Gioca a Minecraft: Java Edition con un client riscritto in Rust",
+                "pt_BR": "Jogue Minecraft: Java Edition com um cliente reescrito em Rust",
+                "ru": "Играйте в Minecraft: Java Edition с клиентом, переписанным на Rust",
+                "uk": "Грайте в Minecraft: Java Edition з клієнтом, переписаним на Rust"
             },
             "description": {
                 "en": "<p>Horizon is a Rust rewrite of the Minecraft: Java Edition 26.3 client. You need a Microsoft account that owns Minecraft: Java Edition. Install the game with the official launcher and play version 26.3 once before using Horizon. Raye turns on Game Mode while you play.</p><p>Horizon is made independently of Mojang and Microsoft and contains no Minecraft code or assets. Fabric and NeoForge mods do not work. You need Vulkan-capable graphics.</p>",
-                "fr": "<p>Horizon est une réécriture en Rust du client Minecraft: Java Edition 26.3. Vous devez posséder Minecraft: Java Edition sur votre compte Microsoft. Installez le jeu avec le lanceur officiel et jouez une fois à la version 26.3 avant d’utiliser Horizon. Raye active le mode jeu pendant que vous jouez.</p><p>Horizon est développé indépendamment de Mojang et de Microsoft et ne contient ni code ni ressources de Minecraft. Les mods Fabric et NeoForge ne fonctionnent pas. Une carte graphique compatible avec Vulkan est nécessaire.</p>"
+                "fr": "<p>Horizon est une réécriture en Rust du client Minecraft: Java Edition 26.3. Vous devez posséder Minecraft: Java Edition sur votre compte Microsoft. Installez le jeu avec le lanceur officiel et jouez une fois à la version 26.3 avant d’utiliser Horizon. Raye active le mode jeu pendant que vous jouez.</p><p>Horizon est développé indépendamment de Mojang et de Microsoft et ne contient ni code ni ressources de Minecraft. Les mods Fabric et NeoForge ne fonctionnent pas. Une carte graphique compatible avec Vulkan est nécessaire.</p>",
+                "de": "<p>Horizon ist eine Rust-Neufassung des Clients von Minecraft: Java Edition 26.3. Sie brauchen ein Microsoft-Konto, das Minecraft: Java Edition besitzt. Installieren Sie das Spiel mit dem offiziellen Launcher und spielen Sie Version 26.3 einmal, bevor Sie Horizon nutzen. Raye schaltet beim Spielen den Spielmodus ein.</p><p>Horizon wird unabhängig von Mojang und Microsoft entwickelt und enthält weder Code noch Inhalte von Minecraft. Fabric- und NeoForge-Mods funktionieren nicht. Sie brauchen eine Vulkan-fähige Grafikkarte.</p>",
+                "es": "<p>Horizon es una reescritura en Rust del cliente de Minecraft: Java Edition 26.3. Necesitas una cuenta de Microsoft que tenga Minecraft: Java Edition. Instala el juego con el lanzador oficial y juega una vez a la versión 26.3 antes de usar Horizon. Raye activa el Modo de juego mientras juegas.</p><p>Horizon se hace de forma independiente de Mojang y Microsoft y no contiene código ni recursos de Minecraft. Los mods de Fabric y NeoForge no funcionan. Necesitas gráficos compatibles con Vulkan.</p>",
+                "hu": "<p>A Horizon a Minecraft: Java Edition 26.3 kliens Rust nyelvű újraírása. Olyan Microsoft-fiók kell hozzá, amely rendelkezik a Minecraft: Java Editionnel. A Horizon használata előtt telepítse a játékot a hivatalos indítóval, és játsszon egyszer a 26.3-as verzióval. Játék közben a Raye bekapcsolja a Játékmódot.</p><p>A Horizon a Mojangtól és a Microsofttól függetlenül készül, és nem tartalmaz Minecraft-kódot vagy -anyagokat. A Fabric- és NeoForge-modok nem működnek. Vulkan-képes grafikára van szükség.</p>",
+                "it": "<p>Horizon è una riscrittura in Rust del client di Minecraft: Java Edition 26.3. Serve un account Microsoft che possiede Minecraft: Java Edition. Installa il gioco con il launcher ufficiale e gioca una volta alla versione 26.3 prima di usare Horizon. Raye attiva la Modalità gioco mentre giochi.</p><p>Horizon è realizzato indipendentemente da Mojang e Microsoft e non contiene codice né risorse di Minecraft. Le mod Fabric e NeoForge non funzionano. Serve una grafica compatibile con Vulkan.</p>",
+                "pt_BR": "<p>O Horizon é uma reescrita em Rust do cliente do Minecraft: Java Edition 26.3. Você precisa de uma conta Microsoft que tenha o Minecraft: Java Edition. Instale o jogo pelo lançador oficial e jogue a versão 26.3 uma vez antes de usar o Horizon. O Raye ativa o Modo de Jogo enquanto você joga.</p><p>O Horizon é feito de forma independente da Mojang e da Microsoft e não contém código nem recursos do Minecraft. Mods do Fabric e do NeoForge não funcionam. É preciso uma placa gráfica com suporte a Vulkan.</p>",
+                "ru": "<p>Horizon — это переписанный на Rust клиент Minecraft: Java Edition 26.3. Нужна учётная запись Microsoft с купленной Minecraft: Java Edition. Установите игру официальным лаунчером и один раз сыграйте в версию 26.3, прежде чем использовать Horizon. Во время игры Raye включает игровой режим.</p><p>Horizon создаётся независимо от Mojang и Microsoft и не содержит кода или материалов Minecraft. Моды Fabric и NeoForge не работают. Нужна видеокарта с поддержкой Vulkan.</p>",
+                "uk": "<p>Horizon — це переписаний на Rust клієнт Minecraft: Java Edition 26.3. Потрібен обліковий запис Microsoft із придбаною Minecraft: Java Edition. Установіть гру офіційним лаунчером і один раз зіграйте у версію 26.3, перш ніж користуватися Horizon. Під час гри Raye вмикає ігровий режим.</p><p>Horizon створюється незалежно від Mojang і Microsoft і не містить коду чи матеріалів Minecraft. Моди Fabric і NeoForge не працюють. Потрібна відеокарта з підтримкою Vulkan.</p>"
             },
             "icon": "/usr/share/raye-store/icons/horizon.png",
             "developer": "Horizon",
@@ -328,11 +440,25 @@
             "name": "RuStudio",
             "summary": {
                 "en": "Make Roblox games with a Studio built for Linux",
-                "fr": "Créez des jeux Roblox avec un Studio fait pour Linux"
+                "fr": "Créez des jeux Roblox avec un Studio fait pour Linux",
+                "de": "Roblox-Spiele mit einem für Linux gebauten Studio erstellen",
+                "es": "Crea juegos de Roblox con un Studio hecho para Linux",
+                "hu": "Készítsen Roblox-játékokat Linuxra épített Studióval",
+                "it": "Crea giochi Roblox con uno Studio fatto per Linux",
+                "pt_BR": "Crie jogos Roblox com um Studio feito para Linux",
+                "ru": "Создавайте игры Roblox в Studio, сделанной для Linux",
+                "uk": "Створюйте ігри Roblox у Studio, зробленій для Linux"
             },
             "description": {
                 "en": "<p>RuStudio is a Roblox Studio that runs natively on Linux, written in Rust. Open, edit and save your Roblox places, press Play and run them with real Luau scripts, physics, characters and menus. It has the Explorer, Properties, Output, a script editor and the Studio plugins you know.</p><p>You can sign in with your Roblox account to open and publish your places. RuStudio is made by its own team, not by Roblox. It checks for new versions when it starts, and the Store keeps it up to date too.</p>",
-                "fr": "<p>RuStudio est un Roblox Studio qui tourne nativement sur Linux, écrit en Rust. Ouvrez, modifiez et enregistrez vos lieux Roblox, appuyez sur Jouer et lancez-les avec de vrais scripts Luau, la physique, les personnages et les menus. Il a l'Explorateur, les Propriétés, la Sortie, un éditeur de scripts et les plugins Studio que vous connaissez.</p><p>Vous pouvez vous connecter avec votre compte Roblox pour ouvrir et publier vos lieux. RuStudio est fait par sa propre équipe, pas par Roblox. Il cherche les nouvelles versions au démarrage, et le Store le garde aussi à jour.</p>"
+                "fr": "<p>RuStudio est un Roblox Studio qui tourne nativement sur Linux, écrit en Rust. Ouvrez, modifiez et enregistrez vos lieux Roblox, appuyez sur Jouer et lancez-les avec de vrais scripts Luau, la physique, les personnages et les menus. Il a l'Explorateur, les Propriétés, la Sortie, un éditeur de scripts et les plugins Studio que vous connaissez.</p><p>Vous pouvez vous connecter avec votre compte Roblox pour ouvrir et publier vos lieux. RuStudio est fait par sa propre équipe, pas par Roblox. Il cherche les nouvelles versions au démarrage, et le Store le garde aussi à jour.</p>",
+                "de": "<p>RuStudio ist ein in Rust geschriebenes Roblox Studio, das nativ unter Linux läuft. Öffnen, bearbeiten und speichern Sie Ihre Roblox-Orte, drücken Sie Spielen und führen Sie sie mit echten Luau-Skripten, Physik, Figuren und Menüs aus. Es bietet Explorer, Eigenschaften, Ausgabe, einen Skripteditor und die Studio-Plugins, die Sie kennen.</p><p>Sie können sich mit Ihrem Roblox-Konto anmelden, um Ihre Orte zu öffnen und zu veröffentlichen. RuStudio stammt von einem eigenen Team, nicht von Roblox. Es sucht beim Start nach neuen Versionen, und der Store hält es ebenfalls aktuell.</p>",
+                "es": "<p>RuStudio es un Roblox Studio que funciona de forma nativa en Linux, escrito en Rust. Abre, edita y guarda tus lugares de Roblox, pulsa Jugar y ejecútalos con scripts Luau, física, personajes y menús reales. Tiene el Explorador, Propiedades, Salida, un editor de scripts y los plugins de Studio que conoces.</p><p>Puedes iniciar sesión con tu cuenta de Roblox para abrir y publicar tus lugares. RuStudio lo hace su propio equipo, no Roblox. Busca versiones nuevas al abrirse, y la Store también lo mantiene al día.</p>",
+                "hu": "<p>A RuStudio egy Rust nyelven írt, Linuxon natívan futó Roblox Studio. Nyissa meg, szerkessze és mentse Roblox-helyeit, nyomja meg a Lejátszást, és futtassa őket valódi Luau-szkriptekkel, fizikával, karakterekkel és menükkel. Megvan benne az Explorer, a Properties, az Output, a szkriptszerkesztő és az ismert Studio-bővítmények.</p><p>Roblox-fiókjával bejelentkezve megnyithatja és közzéteheti helyeit. A RuStudiót saját csapat készíti, nem a Roblox. Induláskor keres új verziót, és az Áruház is naprakészen tartja.</p>",
+                "it": "<p>RuStudio è un Roblox Studio che funziona in modo nativo su Linux, scritto in Rust. Apri, modifica e salva i tuoi luoghi Roblox, premi Gioca ed eseguili con veri script Luau, fisica, personaggi e menu. Ha Explorer, Proprietà, Output, un editor di script e i plugin di Studio che conosci.</p><p>Puoi accedere con il tuo account Roblox per aprire e pubblicare i tuoi luoghi. RuStudio è realizzato da un proprio team, non da Roblox. All'avvio cerca nuove versioni, e anche lo Store lo tiene aggiornato.</p>",
+                "pt_BR": "<p>O RuStudio é um Roblox Studio que roda nativamente no Linux, escrito em Rust. Abra, edite e salve seus lugares do Roblox, aperte Jogar e execute-os com scripts Luau, física, personagens e menus de verdade. Tem o Explorer, Propriedades, Saída, um editor de scripts e os plugins do Studio que você conhece.</p><p>Você pode entrar com sua conta Roblox para abrir e publicar seus lugares. O RuStudio é feito por equipe própria, não pela Roblox. Ele procura novas versões ao abrir, e a Store também o mantém atualizado.</p>",
+                "ru": "<p>RuStudio — это Roblox Studio, написанная на Rust и работающая в Linux напрямую. Открывайте, редактируйте и сохраняйте свои места Roblox, нажимайте «Играть» и запускайте их с настоящими скриптами Luau, физикой, персонажами и меню. Есть Explorer, Properties, Output, редактор скриптов и знакомые плагины Studio.</p><p>Можно войти в учётную запись Roblox, чтобы открывать и публиковать свои места. RuStudio делает своя команда, а не Roblox. При запуске она проверяет обновления, и Магазин тоже их устанавливает.</p>",
+                "uk": "<p>RuStudio — це Roblox Studio, написана на Rust, яка працює в Linux напряму. Відкривайте, редагуйте та зберігайте свої місця Roblox, натискайте «Грати» й запускайте їх зі справжніми скриптами Luau, фізикою, персонажами та меню. Є Explorer, Properties, Output, редактор скриптів і знайомі плагіни Studio.</p><p>Можна ввійти в обліковий запис Roblox, щоб відкривати й публікувати свої місця. RuStudio робить власна команда, а не Roblox. Під час запуску вона перевіряє оновлення, а Store теж підтримує її актуальною.</p>"
             },
             "icon": "/usr/share/raye-store/icons/rustudio.png",
             "developer": "RuStudio",

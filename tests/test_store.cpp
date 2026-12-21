@@ -1407,7 +1407,7 @@ private Q_SLOTS:
         QCOMPARE(en.desktopId, QStringLiteral("com.teamviewer.TeamViewer.desktop"));
         // a launcher name is a file name, never a path
         QVERIFY(parseExtras(QByteArray(json).replace("com.teamviewer.TeamViewer.desktop", "../x.desktop")).value(0).desktopId.isEmpty());
-        const App fr = parseExtras(json, true).value(0);
+        const App fr = parseExtras(json, QStringLiteral("fr")).value(0);
         QCOMPARE(fr.summary, QStringLiteral("Aide \u00e0 distance"));
         // no French: the English one
         QCOMPARE(fr.description, QStringLiteral("<p>Help</p>"));

@@ -2,25 +2,74 @@
 IconName=system-software-install
 Comment=Store
 Comment[fr]=Store
+Comment[de]=Store
+Comment[es]=Store
+Comment[hu]=Áruház
+Comment[it]=Store
+Comment[pt_BR]=Store
+Comment[ru]=Магазин
+Comment[uk]=Store
 DesktopEntry=org.raye.store
 
 [Event/working]
 Name=Still installing
 Name[fr]=Installation en cours
+Name[de]=Installation läuft noch
+Name[es]=Instalación en curso
+Name[hu]=Még telepít
+Name[it]=Installazione in corso
+Name[pt_BR]=Ainda instalando
+Name[ru]=Установка продолжается
+Name[uk]=Встановлення триває
 Comment=The window was closed while apps install
 Comment[fr]=La fenêtre a été fermée pendant une installation
+Comment[de]=Das Fenster wurde geschlossen, während Apps installiert werden
+Comment[es]=La ventana se cerró mientras se instalaban aplicaciones
+Comment[hu]=Az ablakot telepítés közben zárták be
+Comment[it]=La finestra è stata chiusa durante l'installazione di app
+Comment[pt_BR]=A janela foi fechada enquanto aplicativos eram instalados
+Comment[ru]=Окно закрыли во время установки приложений
+Comment[uk]=Вікно закрили під час встановлення програм
 Action=Popup
 
 [Event/ready]
 Name=App ready
 Name[fr]=Application prête
+Name[de]=App bereit
+Name[es]=Aplicación lista
+Name[hu]=Az alkalmazás kész
+Name[it]=App pronta
+Name[pt_BR]=Aplicativo pronto
+Name[ru]=Приложение готово
+Name[uk]=Програма готова
 Comment=An app finished installing
 Comment[fr]=Une application a fini de s'installer
+Comment[de]=Eine App wurde fertig installiert
+Comment[es]=Una aplicación terminó de instalarse
+Comment[hu]=Egy alkalmazás telepítése befejeződött
+Comment[it]=Un'app ha finito di installarsi
+Comment[pt_BR]=Um aplicativo terminou de ser instalado
+Comment[ru]=Приложение установлено
+Comment[uk]=Програму встановлено
 Action=Popup
 
 [Event/failed]
 Name=Install failed
 Name[fr]=Échec de l'installation
+Name[de]=Installation fehlgeschlagen
+Name[es]=Error de instalación
+Name[hu]=A telepítés nem sikerült
+Name[it]=Installazione non riuscita
+Name[pt_BR]=Falha na instalação
+Name[ru]=Ошибка установки
+Name[uk]=Помилка встановлення
 Comment=An install, update or removal did not work
 Comment[fr]=Une installation, une mise à jour ou une suppression n'a pas fonctionné
+Comment[de]=Eine Installation, Aktualisierung oder Entfernung ist fehlgeschlagen
+Comment[es]=No se pudo instalar, actualizar o quitar
+Comment[hu]=Egy telepítés, frissítés vagy eltávolítás nem sikerült
+Comment[it]=Un'installazione, un aggiornamento o una rimozione non è riuscita
+Comment[pt_BR]=Uma instalação, atualização ou remoção não funcionou
+Comment[ru]=Не удалось установить, обновить или удалить
+Comment[uk]=Не вдалося встановити, оновити або видалити
 Action=Popup

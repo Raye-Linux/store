@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "catalog.h"
 #include "installer.h"
+#include "language.h"
 #include "windowsprograms.h"
 
 #include <QFile>
@@ -45,15 +46,15 @@ private Q_SLOTS:
         QCOMPARE(t.value(QStringLiteral("winrar")).state, QStringLiteral("works"));
         // a later folder overrides the shipped answer, whole record and all
         QCOMPARE(t.value(QStringLiteral("apex")).state, QStringLiteral("untested"));
-        QCOMPARE(t.value(QStringLiteral("apex")).whyFr, QString());
+        QCOMPARE(t.value(QStringLiteral("apex")).why.value(QStringLiteral("fr")), QString());
         QCOMPARE(t.value(QStringLiteral("fortnite")).state, QStringLiteral("blocked"));
         // an indented line goes on with the value
-        QCOMPARE(t.value(QStringLiteral("winrar")).whyEn, QStringLiteral("Installs, extracts archives and uninstalls here."));
+        QCOMPARE(t.value(QStringLiteral("winrar")).why.value(QStringLiteral("en")), QStringLiteral("Installs, extracts archives and uninstalls here."));
     }
 
     void labels()
     {
-        const WindowsListing l = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), false, true);
+        const WindowsListing l = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), QStringLiteral("en"), true);
         const App *winrar = byId(l.apps, QStringLiteral("windows.winrar"));
         const App *tool = byId(l.apps, QStringLiteral("windows.tool"));
         const App *studio = byId(l.apps, QStringLiteral("windows.studio"));
@@ -74,23 +75,23 @@ private Q_SLOTS:
     // tried by Raye: it opens, but part of it does not work here
     void partial()
     {
-        const WindowsListing l = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), false, true);
+        const WindowsListing l = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), QStringLiteral("en"), true);
         const App *viewer = byId(l.apps, QStringLiteral("windows.viewer"));
         QVERIFY(viewer);
         QCOMPARE(viewer->windowsState, QStringLiteral("partial"));
         QCOMPARE(viewer->windowsNote, QStringLiteral("Opens pictures; printing does not work here."));
-        const WindowsListing fr = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), true, true);
+        const WindowsListing fr = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), QStringLiteral("fr"), true);
         QCOMPARE(byId(fr.apps, QStringLiteral("windows.viewer"))->windowsNote, QStringLiteral("Ouvre les images ; l'impression ne marche pas ici."));
     }
 
     void refusedEntries()
     {
-        const WindowsListing l = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), false, true);
+        const WindowsListing l = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), QStringLiteral("en"), true);
         QVERIFY(!byId(l.apps, QStringLiteral("windows.plain")));
         QVERIFY(!byId(l.apps, QStringLiteral("windows.short")));
         QVERIFY(!byId(l.apps, QStringLiteral("windows.path")));
         // without a runner on the PC nothing is offered for install
-        const WindowsListing none = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), false, false);
+        const WindowsListing none = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), QStringLiteral("en"), false);
         QVERIFY(!byId(none.apps, QStringLiteral("windows.winrar")));
         QCOMPARE(none.natives.value(QStringLiteral("com.discordapp.Discord")), QStringLiteral("Discord"));
     }
@@ -99,7 +100,7 @@ private Q_SLOTS:
     // people to the maker's page, and the runner takes the file from there
     void downloadPage()
     {
-        const WindowsListing l = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), false, true);
+        const WindowsListing l = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), QStringLiteral("en"), true);
         const App *live = byId(l.apps, QStringLiteral("windows.live"));
         QVERIFY(live);
         QCOMPARE(live->downloadPage, QStringLiteral("https://example.org/live/download"));
@@ -108,7 +109,7 @@ private Q_SLOTS:
         QCOMPARE(live->downloadSize, 0);
         QVERIFY(byId(l.apps, QStringLiteral("windows.winrar"))->downloadPage.isEmpty());
         QVERIFY(!byId(l.apps, QStringLiteral("windows.liveplain")));
-        const WindowsListing none = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), false, false);
+        const WindowsListing none = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), QStringLiteral("en"), false);
         QVERIFY(!byId(none.apps, QStringLiteral("windows.live")));
         // kept by the cache, and handed to the page with the other links
         QList<App> back;
@@ -140,7 +141,7 @@ private Q_SLOTS:
             + entry("odd", "Setup_3.zip", "{\"file\":\"../x.exe\",\"sha256\":\"" + sha + "\"}") + ","
             + entry("short", "Setup_4.zip", "{\"file\":\"Setup_4.exe\",\"sha256\":\"12\"}") + ","
             + entry("tar", "Setup_5.tar", "{\"file\":\"Setup_5.exe\",\"sha256\":\"" + sha + "\"}") + "]}";
-        const WindowsListing l = readWindowsListing(json, dir("icons"), {}, dir("profiles"), false, true);
+        const WindowsListing l = readWindowsListing(json, dir("icons"), {}, dir("profiles"), QStringLiteral("en"), true);
         const App *packed = byId(l.apps, QStringLiteral("windows.packed"));
         QVERIFY(packed);
         QCOMPARE(packed->downloadSize, 300);
@@ -150,7 +151,7 @@ private Q_SLOTS:
 
     void blockedGames()
     {
-        const WindowsListing l = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), true, true);
+        const WindowsListing l = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), QStringLiteral("fr"), true);
         const App *fortnite = byId(l.apps, QStringLiteral("windows-title.fortnite"));
         QVERIFY(fortnite);
         QCOMPARE(fortnite->windowsState, QStringLiteral("blocked"));
@@ -164,9 +165,20 @@ private Q_SLOTS:
         QVERIFY(!byId(l.apps, QStringLiteral("windows-title.apex")));
     }
 
+    void userLanguages()
+    {
+        QCOMPARE(dataLanguage(QStringLiteral("pt_PT.UTF-8")), QStringLiteral("pt_BR"));
+        QCOMPARE(dataLanguage(QStringLiteral("hu_HU")), QStringLiteral("hu"));
+        QCOMPARE(dataLanguage(QStringLiteral("ja_JP")), QStringLiteral("en"));
+        const QByteArray json = "{\"programs\":[{\"profile\":\"winrar\",\"name\":\"WinRAR\","
+            "\"summary\":{\"en\":\"Opens\",\"pt_BR\":\"Abre\"},\"download\":{\"page\":\"https://example.org\"}}]}";
+        const WindowsListing l = readWindowsListing(json, dir("icons"), {}, dir("profiles"), QStringLiteral("pt_BR"), true);
+        QCOMPARE(l.apps.value(0).summary, QStringLiteral("Abre"));
+    }
+
     void french()
     {
-        const WindowsListing l = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), true, true);
+        const WindowsListing l = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), QStringLiteral("fr"), true);
         const App *winrar = byId(l.apps, QStringLiteral("windows.winrar"));
         QCOMPARE(winrar->summary, QStringLiteral("Ouvre les archives"));
         QCOMPARE(winrar->windowsNote, QStringLiteral("S'installe, extrait les archives et se désinstalle ici."));
@@ -176,7 +188,7 @@ private Q_SLOTS:
 
     void order()
     {
-        const WindowsListing l = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), false, true);
+        const WindowsListing l = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), QStringLiteral("en"), true);
         QCOMPARE(l.order, (QStringList{QStringLiteral("windows.winrar"), QStringLiteral("windows.tool"), QStringLiteral("windows.studio"),
                                        QStringLiteral("windows.live"), QStringLiteral("windows.viewer"),
                                        QStringLiteral("com.discordapp.Discord")}));
@@ -200,7 +212,7 @@ private Q_SLOTS:
 
     void blockedOnlyInSearch()
     {
-        const WindowsListing l = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), false, true);
+        const WindowsListing l = readWindowsListing(programs(), dir("icons"), titles(), dir("profiles"), QStringLiteral("en"), true);
         QList<App> apps = l.apps;
         for (App &a : apps)
             a.listed = true;
@@ -230,7 +242,7 @@ private Q_SLOTS:
         QFile data(QStringLiteral(RAYE_TESTS_DIR "/../data/windows-programs.json"));
         QVERIFY(data.open(QIODevice::ReadOnly));
         const auto shipped = readWindowsTitles({titleDir});
-        const WindowsListing l = readWindowsListing(data.readAll(), dir("icons"), shipped, profileDir, false, true);
+        const WindowsListing l = readWindowsListing(data.readAll(), dir("icons"), shipped, profileDir, QStringLiteral("en"), true);
         const App *winrar = byId(l.apps, QStringLiteral("windows.winrar"));
         QVERIFY(winrar);
         QCOMPARE(winrar->windowsState, QStringLiteral("optimized"));

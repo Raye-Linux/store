@@ -5,6 +5,7 @@
 #include <appstream.h>
 
 #include "catalog.h"
+#include "language.h"
 #include "alternatives.h"
 #include "windowsprograms.h"
 
@@ -324,11 +325,9 @@ App fromComponent(const AppStream::Component &c)
     return app;
 }
 
-bool userReadsFrench();
-
 QList<App> loadExtras()
 {
-    return parseExtras(readSmall(kShare + QStringLiteral("/extras.json")), userReadsFrench());
+    return parseExtras(readSmall(kShare + QStringLiteral("/extras.json")), userLanguage());
 }
 
 struct Loaded {
@@ -345,12 +344,6 @@ QString windowsDataFile()
 {
     const QString env = qEnvironmentVariable("RAYE_STORE_WINDOWS_DATA");
     return env.isEmpty() ? kShare + QStringLiteral("/windows-programs.json") : env;
-}
-
-bool userReadsFrench()
-{
-    const QString first = qEnvironmentVariable("LANGUAGE").section(QLatin1Char(':'), 0, 0);
-    return (first.isEmpty() ? QLocale().name() : first).startsWith(QLatin1String("fr"));
 }
 
 // programs are installed by the Windows layer's runner: without it the
@@ -431,7 +424,7 @@ Loaded loadEverything(const QByteArray &sources)
     const QString windowsData = windowsDataFile();
     const WindowsListing windows = readWindowsListing(readSmall(windowsData), QFileInfo(windowsData).absolutePath() + QStringLiteral("/icons"),
                                                       readWindowsTitles(windowsTitleDirs()), windowsProfileDir(),
-                                                      userReadsFrench(), canInstallWindowsPrograms());
+                                                      userLanguage(), canInstallWindowsPrograms());
     for (const App &app : windows.apps) {
         if (!byId.contains(appKey(app.id)))
             byId.insert(appKey(app.id), app);
@@ -717,7 +710,7 @@ QByteArray readSourcesNote(const QString &cacheFile, const QByteArray &digest)
 
 QString catalogCacheStamp()
 {
-    return QStringLiteral("%1/%2/%3").arg(kCacheFormat).arg(userReadsFrench() ? QStringLiteral("fr") : QStringLiteral("en"))
+    return QStringLiteral("%1/%2/%3").arg(kCacheFormat).arg(userLanguage())
         .arg(canInstallWindowsPrograms() ? 1 : 0);
 }
 
@@ -842,16 +835,8 @@ QString appKind(const QStringList &categories)
     return categories.contains(QLatin1String("Game")) ? QStringLiteral("game") : QStringLiteral("app");
 }
 
-QList<App> parseExtras(const QByteArray &json, bool french)
+QList<App> parseExtras(const QByteArray &json, const QString &lang)
 {
-    // {"en": ..., "fr": ...}, or plain text for both
-    const auto pick = [french](const QJsonValue &v) {
-        if (!v.isObject())
-            return v.toString();
-        const QJsonObject o = v.toObject();
-        const QString fr = o.value(QStringLiteral("fr")).toString();
-        return french && !fr.isEmpty() ? fr : o.value(QStringLiteral("en")).toString();
-    };
     static const QRegularExpression sha256(QStringLiteral("^[0-9a-f]{64}$"));
     QList<App> apps;
     const QJsonArray list = QJsonDocument::fromJson(json).object().value(QStringLiteral("apps")).toArray();
@@ -873,8 +858,8 @@ QList<App> parseExtras(const QByteArray &json, bool french)
         App app;
         app.id = o.value(QStringLiteral("id")).toString();
         app.name = o.value(QStringLiteral("name")).toString();
-        app.summary = pick(o.value(QStringLiteral("summary")));
-        app.description = pick(o.value(QStringLiteral("description")));
+        app.summary = localized(o.value(QStringLiteral("summary")), lang);
+        app.description = localized(o.value(QStringLiteral("description")), lang);
         app.icon = o.value(QStringLiteral("icon")).toString();
         // an app only Raye lists (no Flathub twin) is judged on its icon too
         if (app.icon.startsWith(QLatin1Char('/')))
