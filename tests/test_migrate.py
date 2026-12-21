@@ -299,7 +299,7 @@ class TestMigrate(unittest.TestCase):
         self.assertEqual(len(sent), 1)
         self.assertIn("Steam", sent[0][1])
         self.assertIn("settings, files and games", sent[0][1])
-        french = rsm.note_text([{"id": STEAM, "result": "moved"}, {"id": "org.x.Y", "result": "kept"}], french=True)
+        french = rsm.note_text([{"id": STEAM, "result": "moved"}, {"id": "org.x.Y", "result": "kept"}], lang="fr")
         self.assertIn("restent des Flatpak", french)
 
     def test_archive_catalog_is_read(self):

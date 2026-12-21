@@ -612,18 +612,73 @@ def plan(system=None):
 
 # --- the message at sign-in -------------------------------------------------
 
-def note_text(apps, french=False):
+# the note's words; past en and fr:
+# Machine translation (2026-12), please review.
+WORDS = {
+    "en": {
+        "moved": "These apps now come from Raye Linux's packages, with your settings, files and games: ",
+        "kept": "These apps stay Flatpaks, so nothing of yours is lost: ",
+        "title": "Your apps moved to Raye's packages",
+    },
+    "fr": {
+        "moved": "Ces applis viennent maintenant des paquets de Raye Linux, avec vos réglages, vos fichiers et vos jeux : ",
+        "kept": "Ces applis restent des Flatpak, pour ne rien perdre : ",
+        "title": "Vos applis sont passées aux paquets de Raye",
+    },
+    "es": {
+        "moved": "Estas aplicaciones ahora vienen de los paquetes de Raye Linux, con tus ajustes, archivos y juegos: ",
+        "kept": "Estas aplicaciones siguen siendo Flatpak, para que no pierdas nada: ",
+        "title": "Tus aplicaciones pasaron a los paquetes de Raye",
+    },
+    "de": {
+        "moved": "Diese Apps kommen jetzt aus den Paketen von Raye Linux, mit Ihren Einstellungen, Dateien und Spielen: ",
+        "kept": "Diese Apps bleiben Flatpaks, damit nichts von Ihnen verloren geht: ",
+        "title": "Ihre Apps nutzen jetzt die Pakete von Raye",
+    },
+    "pt": {
+        "moved": "Estes aplicativos agora vêm dos pacotes do Raye Linux, com suas configurações, arquivos e jogos: ",
+        "kept": "Estes aplicativos continuam como Flatpak, para que você não perca nada: ",
+        "title": "Seus aplicativos passaram para os pacotes do Raye",
+    },
+    "it": {
+        "moved": "Queste app ora arrivano dai pacchetti di Raye Linux, con le tue impostazioni, i tuoi file e i tuoi giochi: ",
+        "kept": "Queste app restano Flatpak, così non perdi nulla: ",
+        "title": "Le tue app sono passate ai pacchetti di Raye",
+    },
+    "hu": {
+        "moved": "Ezek az alkalmazások mostantól a Raye Linux csomagjaiból érkeznek, a beállításaival, fájljaival és játékaival együtt: ",
+        "kept": "Ezek az alkalmazások Flatpakok maradnak, hogy semmi ne vesszen el: ",
+        "title": "Alkalmazásai átkerültek a Raye csomagjaira",
+    },
+    "ru": {
+        "moved": "Эти приложения теперь берутся из пакетов Raye Linux, с вашими настройками, файлами и играми: ",
+        "kept": "Эти приложения остаются Flatpak, чтобы ничего не потерялось: ",
+        "title": "Ваши приложения перешли на пакеты Raye",
+    },
+    "uk": {
+        "moved": "Ці програми тепер беруться з пакунків Raye Linux, з вашими налаштуваннями, файлами та іграми: ",
+        "kept": "Ці програми залишаються Flatpak, щоб нічого не загубилося: ",
+        "title": "Ваші програми перейшли на пакунки Raye",
+    },
+}
+
+
+def language(env):
+    """The language of the session when the note has its words, else "en"."""
+    value = env.get("LANGUAGE") or env.get("LANG", "")
+    return next((code for code in WORDS if value.startswith(code)), "en")
+
+
+def note_text(apps, lang="en"):
     moved = [a["id"] for a in apps if a.get("result") == "moved"]
     kept = [a["id"] for a in apps if a.get("result") == "kept"]
     names = lambda ids: ", ".join(i.rsplit(".", 1)[-1] for i in ids)  # noqa: E731
+    words = WORDS[lang]
     lines = []
     if moved:
-        lines.append(("Ces applis viennent maintenant des paquets de Raye Linux, avec vos réglages, vos fichiers et vos jeux : "
-                      if french else "These apps now come from Raye Linux's packages, with your settings, files and games: ")
-                     + names(moved) + ".")
+        lines.append(words["moved"] + names(moved) + ".")
     if kept:
-        lines.append(("Ces applis restent des Flatpak, pour ne rien perdre : " if french
-                      else "These apps stay Flatpaks, so nothing of yours is lost: ") + names(kept) + ".")
+        lines.append(words["kept"] + names(kept) + ".")
     return " ".join(lines)
 
 
@@ -637,9 +692,9 @@ def note(env=os.environ, notify=None):
         return 0
     if data.get("shown") or not data.get("apps"):
         return 0
-    french = env.get("LANGUAGE", env.get("LANG", "")).startswith("fr")
-    text = note_text(data["apps"], french)
-    title = "Vos applis sont passées aux paquets de Raye" if french else "Your apps moved to Raye's packages"
+    lang = language(env)
+    text = note_text(data["apps"], lang)
+    title = WORDS[lang]["title"]
     send = notify or (lambda t, b: subprocess.run(["notify-send", "--app-name=Raye Store", "--icon=org.raye.store",
                                                    "--expire-time=0", t, b], stdin=subprocess.DEVNULL).returncode == 0)
     if text and send(title, text):
