@@ -1732,7 +1732,8 @@ msgctxt "@info badge under an app Raye recommends"
 msgid "Recommended"
 msgstr "Рекомендуем"
 
+# Machine translation (2026-12), please review.
 #: src/installer.cpp:1735
 #, kde-format
 msgid "Removing %1 would remove %2, which is needed by Raye Linux."
-msgstr ""
+msgstr "Удаление %1 приведёт к удалению %2, необходимого для Raye Linux."
