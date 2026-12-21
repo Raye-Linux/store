@@ -32,6 +32,35 @@
                 "Chat"
             ]
         },
+    {
+      "id": "com.rayelinux.DotNetDesktop",
+      "name": "Raye .NET Desktop",
+      "apt": "raye-dotnet-desktop",
+      "summary": {
+        "en": "Make Windows programs with .NET and try them on Raye",
+        "fr": "Créer des programmes Windows avec .NET et les essayer sur Raye"
+      },
+      "description": {
+        "en": "<p>For developers: create a small WPF or WinForms program, build it with the .NET SDK and run it in Raye's Windows layer.</p><p>It works in a terminal and also installs the .NET SDK.</p>",
+        "fr": "<p>Pour les développeurs : créez un petit programme WPF ou WinForms, compilez-le avec le SDK .NET et lancez-le dans la couche Windows de Raye.</p><p>Il s'utilise dans un terminal et installe aussi le SDK .NET.</p>"
+      },
+      "icon": "/usr/share/raye-store/icons/raye-dotnet.png",
+      "developer": "Raye Linux",
+      "license": "GPL-3.0-or-later",
+      "homepage": "https://github.com/Raye-Linux/iso",
+      "desktop": "raye-dotnet-desktop.desktop",
+      "keywords": [
+        "dotnet",
+        ".net",
+        "c#",
+        "wpf",
+        "winforms",
+        "developer"
+      ],
+      "categories": [
+        "Development"
+      ]
+    },
         {
             "id": "ai.storyteller.artcraft-launcher",
             "name": "ArtCraft",

@@ -54,6 +54,10 @@ class TestExtras(unittest.TestCase):
                 self.assertNotIn("url", app)
         self.assertEqual([a["id"] for a in extras() if a.get("featured")], ["com.rayelinux.Community"])
 
+    def test_dotnet_desktop_is_listed(self):
+        found = [a for a in extras() if a.get("apt") == "raye-dotnet-desktop"]
+        self.assertEqual([a["desktop"] for a in found], ["raye-dotnet-desktop.desktop"])
+
     def test_appimages_are_pinned(self):
         for app in extras():
             image = app.get("appimage")
