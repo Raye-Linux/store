@@ -16,3 +16,7 @@ override_dh_auto_configure:
 # the timer starts at the next boot; nothing to download while installing
 override_dh_installsystemd:
 	dh_installsystemd --no-start
+
+# Every language in the source must reach a package (3.0 shipped without some).
+execute_after_dh_install:
+	python3 -I -B tests/check_built_languages.py
