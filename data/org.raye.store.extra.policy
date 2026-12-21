@@ -2,6 +2,7 @@
 <!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
+  <!-- Machine translation (2026-12), please review. -->
   <vendor>Raye Linux</vendor>
   <action id="org.raye.store.extra">
     <description>Install or remove an app offered by Raye</description>
@@ -12,6 +13,7 @@
     <description xml:lang="it">Installa o rimuovi un'app offerta da Raye</description>
     <description xml:lang="ru">Установить или удалить приложение, предлагаемое Raye</description>
     <description xml:lang="uk">Установити або видалити програму, яку пропонує Raye</description>
+    <description xml:lang="hu">A Raye által kínált alkalmazás telepítése vagy eltávolítása</description>
     <message>Installing or removing this app needs your permission</message>
     <message xml:lang="fr">Installer ou désinstaller cette application demande votre autorisation</message>
     <message xml:lang="es">Para instalar o quitar esta aplicación se necesita tu permiso</message>
@@ -20,6 +22,7 @@
     <message xml:lang="it">Per installare o rimuovere questa app serve la tua autorizzazione</message>
     <message xml:lang="ru">Для установки или удаления этого приложения требуется ваше разрешение</message>
     <message xml:lang="uk">Для встановлення або видалення цієї програми потрібен ваш дозвіл</message>
+    <message xml:lang="hu">Az alkalmazás telepítéséhez vagy eltávolításához engedély szükséges</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>
@@ -39,6 +42,7 @@
     <description xml:lang="it">Aggiorna le app offerte da Raye</description>
     <description xml:lang="ru">Обновить приложения, предлагаемые Raye</description>
     <description xml:lang="uk">Оновити програми, які пропонує Raye</description>
+    <description xml:lang="hu">A Raye által kínált alkalmazások frissítése</description>
     <message>Updating these apps needs your permission</message>
     <message xml:lang="fr">Mettre à jour ces applications demande votre autorisation</message>
     <message xml:lang="es">Para actualizar estas aplicaciones se necesita tu permiso</message>
@@ -47,6 +51,7 @@
     <message xml:lang="it">Per aggiornare queste app serve la tua autorizzazione</message>
     <message xml:lang="ru">Для обновления этих приложений требуется ваше разрешение</message>
     <message xml:lang="uk">Для оновлення цих програм потрібен ваш дозвіл</message>
+    <message xml:lang="hu">Ezen alkalmazások frissítéséhez engedély szükséges</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>
@@ -65,6 +70,7 @@
     <description xml:lang="it">Installa un'app da un file</description>
     <description xml:lang="ru">Установить приложение из файла</description>
     <description xml:lang="uk">Установити програму з файлу</description>
+    <description xml:lang="hu">Alkalmazás telepítése fájlból</description>
     <message>Installing an app from a file needs your password</message>
     <message xml:lang="fr">Installer une application à partir d'un fichier demande votre mot de passe</message>
     <message xml:lang="es">Para instalar una aplicación desde un archivo se necesita tu contraseña</message>
@@ -73,6 +79,7 @@
     <message xml:lang="it">Per installare un'app da un file serve la tua password</message>
     <message xml:lang="ru">Для установки приложения из файла требуется ваш пароль</message>
     <message xml:lang="uk">Для встановлення програми з файлу потрібен ваш пароль</message>
+    <message xml:lang="hu">Alkalmazás fájlból való telepítéséhez jelszó szükséges</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>
@@ -92,6 +99,7 @@
     <description xml:lang="it">Ripara i pacchetti installati</description>
     <description xml:lang="ru">Восстановить установленные пакеты</description>
     <description xml:lang="uk">Відновити встановлені пакети</description>
+    <description xml:lang="hu">A telepített csomagok javítása</description>
     <message>Repairing the packages needs your permission</message>
     <message xml:lang="fr">Réparer les paquets demande votre autorisation</message>
     <message xml:lang="es">Para reparar los paquetes se necesita tu permiso</message>
@@ -100,6 +108,7 @@
     <message xml:lang="it">Per riparare i pacchetti serve la tua autorizzazione</message>
     <message xml:lang="ru">Для восстановления пакетов требуется ваше разрешение</message>
     <message xml:lang="uk">Для відновлення пакетів потрібен ваш дозвіл</message>
+    <message xml:lang="hu">A csomagok javításához engedély szükséges</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>
@@ -117,6 +126,7 @@
     <description xml:lang="it">Elimina i pacchetti scaricati</description>
     <description xml:lang="ru">Удалить загруженные пакеты</description>
     <description xml:lang="uk">Видалити завантажені пакети</description>
+    <description xml:lang="hu">A letöltött csomagok törlése</description>
     <message>Deleting downloaded packages needs your permission</message>
     <message xml:lang="fr">Supprimer les paquets téléchargés demande votre autorisation</message>
     <message xml:lang="es">Para eliminar los paquetes descargados se necesita tu permiso</message>
@@ -125,6 +135,7 @@
     <message xml:lang="it">Per eliminare i pacchetti scaricati serve la tua autorizzazione</message>
     <message xml:lang="ru">Для удаления загруженных пакетов требуется ваше разрешение</message>
     <message xml:lang="uk">Для видалення завантажених пакетів потрібен ваш дозвіл</message>
+    <message xml:lang="hu">A letöltött csomagok törléséhez engedély szükséges</message>
     <defaults>
       <allow_any>auth_admin</allow_any>
       <allow_inactive>auth_admin</allow_inactive>

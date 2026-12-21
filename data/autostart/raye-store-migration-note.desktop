@@ -2,8 +2,23 @@
 Type=Application
 Name=Raye Store: what moved to packages
 Name[fr]=Raye Store : ce qui est passé aux paquets
+# Machine translation (2026-12), please review.
+Name[de]=Raye Store: Was jetzt aus Paketen kommt
+Name[es]=Raye Store: lo que pasó a paquetes
+Name[hu]=Raye Áruház: mi került át csomagokba
+Name[it]=Raye Store: cosa è passato ai pacchetti
+Name[pt_BR]=Raye Store: o que passou para pacotes
+Name[ru]=Raye Store: что перешло в пакеты
+Name[uk]=Raye Store: що перейшло в пакунки
 Comment=Says once which apps now come from Raye Linux's packages
 Comment[fr]=Dit une fois quelles applis viennent maintenant des paquets de Raye Linux
+Comment[de]=Zeigt einmal, welche Apps jetzt aus den Paketen von Raye Linux kommen
+Comment[es]=Indica una vez qué aplicaciones vienen ahora de los paquetes de Raye Linux
+Comment[hu]=Egyszer közli, mely alkalmazások jönnek most a Raye Linux csomagjaiból
+Comment[it]=Indica una volta quali app ora arrivano dai pacchetti di Raye Linux
+Comment[pt_BR]=Informa uma vez quais aplicativos agora vêm dos pacotes do Raye Linux
+Comment[ru]=Один раз сообщает, какие приложения теперь берутся из пакетов Raye Linux
+Comment[uk]=Один раз повідомляє, які програми тепер беруться з пакунків Raye Linux
 Exec=/usr/libexec/raye-store-migrate note
 Icon=org.raye.store
 NoDisplay=true

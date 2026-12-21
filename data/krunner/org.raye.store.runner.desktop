@@ -1,8 +1,23 @@
 [Desktop Entry]
 Name=Raye Store
 Name[fr]=Raye Store
+# Machine translation (2026-12), please review.
+Name[de]=Raye Store
+Name[es]=Raye Store
+Name[hu]=Raye Áruház
+Name[it]=Raye Store
+Name[pt_BR]=Raye Store
+Name[ru]=Raye Store
+Name[uk]=Raye Store
 Comment=Find apps to get from the Store
 Comment[fr]=Trouver des applications à obtenir dans le Store
+Comment[de]=Apps im Store finden
+Comment[es]=Buscar aplicaciones en el Store
+Comment[hu]=Alkalmazások keresése az Áruházban
+Comment[it]=Trova app da scaricare dallo Store
+Comment[pt_BR]=Encontre aplicativos para baixar na Store
+Comment[ru]=Поиск приложений в Магазине
+Comment[uk]=Пошук програм у Store
 Type=Service
 Icon=system-software-install
 X-KDE-PluginInfo-Author=Raye Linux

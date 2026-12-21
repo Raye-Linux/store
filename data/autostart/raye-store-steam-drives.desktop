@@ -2,7 +2,23 @@
 Type=Application
 Name=Raye Store: drives for Steam
 Name[fr]=Raye Store : disques pour Steam
+# Machine translation (2026-12), please review.
+Name[de]=Raye Store: Laufwerke für Steam
+Name[es]=Raye Store: unidades para Steam
+Name[hu]=Raye Áruház: meghajtók a Steamnek
+Name[it]=Raye Store: unità per Steam
+Name[pt_BR]=Raye Store: unidades para o Steam
+Name[ru]=Raye Store: диски для Steam
+Name[uk]=Raye Store: диски для Steam
 Comment=Lets the Flatpak Steam see the drives mounted under /media, /run/media and /mnt, once
+Comment[de]=Erlaubt Steam (Flatpak) einmalig den Zugriff auf Laufwerke unter /media, /run/media und /mnt
+Comment[es]=Permite una vez que Steam (Flatpak) vea las unidades montadas en /media, /run/media y /mnt
+Comment[fr]=Permet une fois au Steam Flatpak de voir les disques montés sous /media, /run/media et /mnt
+Comment[hu]=Egyszeri beállítás: a Flatpak Steam lássa a /media, /run/media és /mnt alá csatolt meghajtókat
+Comment[it]=Consente una volta a Steam (Flatpak) di vedere le unità montate in /media, /run/media e /mnt
+Comment[pt_BR]=Permite, uma vez, que o Steam Flatpak veja as unidades montadas em /media, /run/media e /mnt
+Comment[ru]=Один раз даёт Steam из Flatpak доступ к дискам в /media, /run/media и /mnt
+Comment[uk]=Один раз надає Steam із Flatpak доступ до дисків у /media, /run/media та /mnt
 Exec=/usr/libexec/raye-store-games drives
 Icon=org.raye.store
 NoDisplay=true
