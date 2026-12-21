@@ -7,7 +7,7 @@ import QtQuick.Layouts
 ColumnLayout {
     id: empty
 
-    property string glyph: "eye"
+    property string glyph: "search"
     property string title
     property string message
     default property alias actions: actionRow.data

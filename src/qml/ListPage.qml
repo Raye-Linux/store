@@ -203,7 +203,7 @@ Item {
         y: 200
         width: Math.min(parent.width - 2 * listPage.pad, 560)
         visible: listPage.total === 0 && listPage.mode === "search" && !catalog.loading
-        glyph: "eye"
+        glyph: "search"
         title: i18nc("@title", "No results for “%1”", listPage.query)
         message: listPage.kind !== "" ? i18n("Try searching in all apps and games, or check the spelling.")
                                       : i18n("Check the spelling, or try a shorter or different word.")
