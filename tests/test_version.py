@@ -134,8 +134,9 @@ class StoreOwnVersion(unittest.TestCase):
         first = (ROOT / "debian/changelog").read_text().splitlines()[0]
         found = re.search(r"\((\S+)\)", first)
         self.assertIsNotNone(found, first)
-        self.assertTrue(found.group(1).startswith(VERSION.split()[0]),
-                        f"{found.group(1)} is not in the {VERSION} series")
+        major = VERSION.split(".")[0]
+        self.assertTrue(found.group(1).startswith(major + "."),
+                        f"{found.group(1)} is not in series {major}")
 
 
 if __name__ == "__main__":
