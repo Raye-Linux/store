@@ -83,6 +83,8 @@ struct App {
     // Windows programs with no version here that this app stands in for
     // (alternatives.h)
     QStringList replaces;
+    // a package of Raye's own repo, written into extras.json by hand
+    bool curated = false;
     // extras.json "featured": the apps Raye recommends
     bool recommended = false;
     // from the feeds

@@ -911,6 +911,7 @@ QList<App> parseExtras(const QByteArray &json, bool french)
         } else if (fromRepo) {
             app.source = QStringLiteral("apt");
             app.ref = repo;
+            app.curated = true;
             apps.append(app);
         } else {
             apps.append(image);
@@ -1391,7 +1392,7 @@ bool isListed(const App &app, const QSet<QString> &allow)
         return !app.name.isEmpty() && !app.summary.isEmpty();
     if (app.name.isEmpty() || app.summary.isEmpty() || app.ref.isEmpty() || app.noDisplay || app.icon.isEmpty())
         return false;
-    if (app.source == QLatin1String("raye") || app.source == QLatin1String("windows") || app.recommended)
+    if (app.source == QLatin1String("raye") || app.source == QLatin1String("windows") || app.recommended || app.curated)
         return true; // curated by hand
     const bool remote = app.icon.startsWith(QLatin1String("https://")) || app.icon.startsWith(QLatin1String("http://"));
     // remote icons come at 128 px when AppStream does not say

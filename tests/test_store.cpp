@@ -526,6 +526,17 @@ private Q_SLOTS:
         QVERIFY(apps.at(0).listed);
     }
 
+    // a package of Raye's repo named in extras.json is curated by hand: it
+    // is listed without a screenshot and without being recommended
+    void rayeRepoExtraIsListed()
+    {
+        const QList<App> apps = parseExtras(R"({"apps":[{"id":"com.rayelinux.Tool","name":"Tool",
+            "apt":"raye-tool","summary":"A tool","icon":"/nowhere/tool.png"}]})");
+        QCOMPARE(apps.size(), 1);
+        QVERIFY(!apps.at(0).recommended);
+        QVERIFY(isListed(apps.at(0), {}));
+    }
+
     // the listing rules of the Store: no picture or no summary, no entry
     void visibilityRules()
     {
