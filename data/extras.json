@@ -52,11 +52,25 @@
       "apt": "raye-dotnet-desktop",
       "summary": {
         "en": "Make Windows programs with .NET and try them on Raye",
-        "fr": "Créer des programmes Windows avec .NET et les essayer sur Raye"
+        "fr": "Créer des programmes Windows avec .NET et les essayer sur Raye",
+        "de": "Windows-Programme mit .NET erstellen und unter Raye ausprobieren",
+        "es": "Crea programas de Windows con .NET y pruébalos en Raye",
+        "hu": "Windows-programok készítése .NET-tel és kipróbálásuk a Raye-en",
+        "it": "Crea programmi Windows con .NET e provali su Raye",
+        "pt_BR": "Crie programas do Windows com .NET e teste-os no Raye",
+        "ru": "Создавайте программы Windows на .NET и проверяйте их в Raye",
+        "uk": "Створюйте програми Windows на .NET і випробовуйте їх у Raye"
       },
       "description": {
         "en": "<p>For developers: create a small WPF or WinForms program, build it with the .NET SDK and run it in Raye's Windows layer.</p><p>It works in a terminal and also installs the .NET SDK.</p>",
-        "fr": "<p>Pour les développeurs : créez un petit programme WPF ou WinForms, compilez-le avec le SDK .NET et lancez-le dans la couche Windows de Raye.</p><p>Il s'utilise dans un terminal et installe aussi le SDK .NET.</p>"
+        "fr": "<p>Pour les développeurs : créez un petit programme WPF ou WinForms, compilez-le avec le SDK .NET et lancez-le dans la couche Windows de Raye.</p><p>Il s'utilise dans un terminal et installe aussi le SDK .NET.</p>",
+        "de": "<p>Für Entwickler: Erstellen Sie ein kleines WPF- oder WinForms-Programm, bauen Sie es mit dem .NET SDK und führen Sie es in der Windows-Schicht von Raye aus.</p><p>Es läuft in einem Terminal und installiert auch das .NET SDK.</p>",
+        "es": "<p>Para desarrolladores: crea un pequeño programa WPF o WinForms, compílalo con el SDK de .NET y ejecútalo en la capa de Windows de Raye.</p><p>Funciona en una terminal y además instala el SDK de .NET.</p>",
+        "hu": "<p>Fejlesztőknek: készítsen egy kis WPF- vagy WinForms-programot, fordítsa le a .NET SDK-val, és futtassa a Raye Windows-rétegében.</p><p>Terminálban működik, és a .NET SDK-t is telepíti.</p>",
+        "it": "<p>Per sviluppatori: crea un piccolo programma WPF o WinForms, compilalo con .NET SDK ed eseguilo nel livello Windows di Raye.</p><p>Funziona in un terminale e installa anche .NET SDK.</p>",
+        "pt_BR": "<p>Para desenvolvedores: crie um pequeno programa WPF ou WinForms, compile-o com o SDK do .NET e execute-o na camada Windows do Raye.</p><p>Ele funciona em um terminal e também instala o SDK do .NET.</p>",
+        "ru": "<p>Для разработчиков: создайте небольшую программу WPF или WinForms, соберите её с помощью .NET SDK и запустите в слое Windows в Raye.</p><p>Работает в терминале и также устанавливает .NET SDK.</p>",
+        "uk": "<p>Для розробників: створіть невелику програму WPF або WinForms, зберіть її за допомогою .NET SDK і запустіть у шарі Windows у Raye.</p><p>Працює в терміналі та також встановлює .NET SDK.</p>"
       },
       "icon": "/usr/share/raye-store/icons/raye-dotnet.png",
       "developer": "Raye Linux",
