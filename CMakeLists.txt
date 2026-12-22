@@ -229,6 +229,8 @@ if(BUILD_TESTING)
         string(REPLACE "_" "-" target ${stem})
         add_executable(${target} ${src})
         target_link_libraries(${target} PRIVATE raye-store-core Qt6::Test Qt6::Qml)
+        # never shipped: no second whole-program optimisation for each test
+        target_link_options(${target} PRIVATE -fno-lto)
         # fixtures by absolute path: package builds compile with relative file names
         target_compile_definitions(${target} PRIVATE RAYE_TESTS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests")
         foreach(lib raye-windows-lib raye-windows-ui-core)
