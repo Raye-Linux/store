@@ -18,6 +18,16 @@ apps up to date. It also installs Windows programs that are known to work.
 
     ctest --test-dir build --output-on-failure
 
+## Packages and help
+
+Packages: `raye-store`, `raye-windows-ui`. The tag `raye-store/<version>` marks the commit a version was built from; older versions may have none.
+Every published file is also in [package-files](https://github.com/Raye-Linux/package-files/releases).
+
+- Where everything is: [the map of Raye's repositories](https://github.com/Raye-Linux)
+- Send a change: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Ask a question: `#development` on [Discord](https://discord.gg/rayelinux)
+- Report a bug: [an issue here](https://github.com/Raye-Linux/store/issues)
+
 ## License
 
 GPL-3.0-or-later (`LICENSE`).
