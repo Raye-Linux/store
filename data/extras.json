@@ -478,6 +478,7 @@
             },
             "icon": "https://coderdayton.github.io/nightcap/nightcap.svg",
             "developer": "CoderDayton",
+            "minimumAge": 15,
             "license": "Apache-2.0",
             "homepage": "https://github.com/CoderDayton/nightcap",
             "desktop": "io.github.CoderDayton.nightcap.desktop",

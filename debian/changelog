@@ -3,6 +3,8 @@ raye-store (2.1.0~dev3) resolute; urgency=medium
   * With Sober installed, Roblox links keep opening in Sober when Nightcap is
     added; Nightcap's page says so.
   * The sign-in entries start only when they have something to do.
+  * An app with no age rating says "Not rated", no longer "Everyone".
+    Nightcap has the rating of Sober: 15 and over.
 
  -- techoraye <techoraye@users.noreply.github.com>  Tue, 22 Dec 2026 14:13:22 +0000
 

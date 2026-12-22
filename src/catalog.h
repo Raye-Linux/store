@@ -61,7 +61,7 @@ struct App {
     QStringList categories;
     QStringList keywords;
     QList<Release> releases; // newest first, at most 10
-    int minimumAge = 0;      // from the content rating, 0 = everyone
+    int minimumAge = -1;     // from the content rating, 0 = everyone, -1 = not rated
     QString brandLight;      // AppStream branding colours, "#rrggbb" or empty
     QString brandDark;
     QString homepage;

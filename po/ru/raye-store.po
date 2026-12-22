@@ -1750,3 +1750,8 @@ msgstr "Из репозитория разработчиков: работает
 #: src/qml/AppPage.qml
 msgid "Free · from its makers' own repository"
 msgstr "Бесплатно · из репозитория разработчиков"
+
+#: src/qml/AppPage.qml
+msgctxt "@info age rating"
+msgid "Not rated"
+msgstr "Без рейтинга"

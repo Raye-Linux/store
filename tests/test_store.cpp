@@ -1335,6 +1335,19 @@ private Q_SLOTS:
         QCOMPARE(flatpakRemote(QStringLiteral("app/org.gimp.GIMP/x86_64/stable"), json), QStringLiteral("flathub"));
     }
 
+    // a missing age rating is never read as "everyone"
+    void noRatingIsNotEveryone()
+    {
+        const QByteArray json = R"({"apps":[
+            {"id":"io.example.NoAge","name":"A","apt":"noage"},
+            {"id":"io.example.Teen","name":"B","apt":"teen","minimumAge":15}]})";
+        const QList<App> apps = parseExtras(json);
+        QCOMPARE(apps.size(), 2);
+        QCOMPARE(apps.at(0).minimumAge, -1);
+        QCOMPARE(apps.at(1).minimumAge, 15);
+        QCOMPARE(App().minimumAge, -1);
+    }
+
     void commands()
     {
         const QString ref = QStringLiteral("app/org.gimp.GIMP/x86_64/stable");

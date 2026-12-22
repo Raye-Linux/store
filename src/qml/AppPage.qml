@@ -582,7 +582,8 @@ Flickable {
                 Tag {
                     visible: page.app && page.app.source !== "windows"
                     text: page.app && page.app.minimumAge > 0 ? i18nc("@info age rating", "Ages %1+", page.app.minimumAge)
-                                                              : i18nc("@info age rating", "Everyone")
+                        : page.app && page.app.minimumAge === 0 ? i18nc("@info age rating", "Everyone")
+                                                                : i18nc("@info age rating", "Not rated")
                 }
                 Tag {
                     visible: page.app && page.app.preview === true
@@ -843,7 +844,8 @@ Flickable {
         // nobody rated a Windows program's age for Raye: say nothing rather than "Everyone"
         if (app.source !== "windows")
             add(i18nc("@label", "Age rating"), app.minimumAge > 0 ? i18nc("@info age rating", "Ages %1+", app.minimumAge)
-                                                             : i18nc("@info age rating", "Everyone"))
+                                        : app.minimumAge === 0 ? i18nc("@info age rating", "Everyone")
+                                                               : i18nc("@info age rating", "Not rated"))
         if (app.popularity > 0 && app.source === "flatpak")
             add(i18nc("@label", "Installs last month"), Format.count(app.popularity))
         if (app.windowsState !== "blocked")

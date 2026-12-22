@@ -2182,3 +2182,8 @@ msgstr "Depuis le dépôt de ses auteurs : elle tourne dans un bac à sable, et 
 #: src/qml/AppPage.qml
 msgid "Free · from its makers' own repository"
 msgstr "Gratuit · depuis le dépôt de ses auteurs"
+
+#: src/qml/AppPage.qml
+msgctxt "@info age rating"
+msgid "Not rated"
+msgstr "Non classé"

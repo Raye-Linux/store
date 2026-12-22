@@ -3131,3 +3131,8 @@ msgstr "A készítők saját tárolójából: elszigetelt környezetben fut, és
 #: src/qml/AppPage.qml
 msgid "Free · from its makers' own repository"
 msgstr "Ingyenes · a készítők saját tárolójából"
+
+#: src/qml/AppPage.qml
+msgctxt "@info age rating"
+msgid "Not rated"
+msgstr "Nincs besorolva"

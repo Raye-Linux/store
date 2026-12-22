@@ -420,6 +420,7 @@ Loaded loadEverything(const QByteArray &sources)
             mergeFormats(*it, extra);
             it->recommended = it->recommended || extra.recommended;
             it->curated = it->curated || extra.curated;
+            it->minimumAge = qMax(it->minimumAge, extra.minimumAge);
         }
     }
     const QString windowsData = windowsDataFile();
@@ -884,6 +885,7 @@ QList<App> parseExtras(const QByteArray &json, const QString &lang)
             app.categories.append(c.toString());
         app.preview = o.value(QStringLiteral("preview")).toBool();
         app.recommended = o.value(QStringLiteral("featured")).toBool();
+        app.minimumAge = o.value(QStringLiteral("minimumAge")).toInt(-1);
         if (app.id.isEmpty() || app.name.isEmpty())
             continue;
         App image = app;

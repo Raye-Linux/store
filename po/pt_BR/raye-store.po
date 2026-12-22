@@ -1737,3 +1737,8 @@ msgstr "Do repositório dos próprios criadores: roda em um ambiente isolado, e 
 #: src/qml/AppPage.qml
 msgid "Free · from its makers' own repository"
 msgstr "Grátis · do repositório dos próprios criadores"
+
+#: src/qml/AppPage.qml
+msgctxt "@info age rating"
+msgid "Not rated"
+msgstr "Sem classificação"

@@ -268,6 +268,17 @@ class TestAlternatives(unittest.TestCase):
 
 
 
+class TestAgeRatings(unittest.TestCase):
+    def test_nightcap_has_the_rating_of_sober(self):
+        # Sober's own store data on Flathub: 15
+        app = next(a for a in extras() if a["name"] == "Nightcap")
+        self.assertEqual(app.get("minimumAge"), 15)
+
+    def test_page_says_not_rated_when_unknown(self):
+        page = (ROOT / "src/qml/AppPage.qml").read_text()
+        self.assertEqual(page.count('"Not rated"'), 2)
+
+
 class TestRobloxLinks(unittest.TestCase):
     def test_sober_keeps_them_when_it_is_installed(self):
         # a default whose app is absent is skipped: Nightcap alone still gets them

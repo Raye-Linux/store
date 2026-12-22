@@ -1737,3 +1737,8 @@ msgstr "Dal repository degli autori: viene eseguita in una sandbox e lo Store la
 #: src/qml/AppPage.qml
 msgid "Free · from its makers' own repository"
 msgstr "Gratis · dal repository degli autori"
+
+#: src/qml/AppPage.qml
+msgctxt "@info age rating"
+msgid "Not rated"
+msgstr "Non classificata"
