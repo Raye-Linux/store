@@ -2,3 +2,7 @@
 # A user's choice in ~/.config/mimeapps.list still wins.
 [Default Applications]
 application/vnd.debian.binary-package=org.raye.store.install.desktop
+# Roblox links stay with Sober when another Roblox app is added beside it.
+# Without Sober this line is skipped and the other app gets them.
+x-scheme-handler/roblox=org.vinegarhq.Sober.desktop
+x-scheme-handler/roblox-player=org.vinegarhq.Sober.desktop

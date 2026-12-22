@@ -267,6 +267,21 @@ class TestAlternatives(unittest.TestCase):
             self.assertIn(typed, words)
 
 
+
+class TestRobloxLinks(unittest.TestCase):
+    def test_sober_keeps_them_when_it_is_installed(self):
+        # a default whose app is absent is skipped: Nightcap alone still gets them
+        lines = (DATA / "mimeapps.list").read_text().splitlines()
+        for scheme in ("roblox", "roblox-player"):
+            with self.subTest(scheme):
+                self.assertIn(f"x-scheme-handler/{scheme}=org.vinegarhq.Sober.desktop", lines)
+
+    def test_nightcaps_page_says_so(self):
+        app = next(a for a in extras() if a["name"] == "Nightcap")
+        for lang, text in app["description"].items():
+            with self.subTest(lang):
+                self.assertIn("Sober", text)
+
 class TestAutoUpdateUnits(unittest.TestCase):
     def test_never_for_system_accounts(self):
         # the sign-in screen's own account has no home to update: exit 127
