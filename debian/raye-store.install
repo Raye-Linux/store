@@ -3,6 +3,10 @@
 # a list: a path shows up once the build makes it, so new parts of the
 # Store (user units, translations, launchers) need no edit here.
 set -e
+cat <<'EOF'
+data/autostart/only-with-steam.conf usr/lib/systemd/user/app-raye\x2dstore\x2dsteam\x2ddrives@autostart.service.d
+data/autostart/only-with-note.conf usr/lib/systemd/user/app-raye\x2dstore\x2dmigration\x2dnote@autostart.service.d
+EOF
 cd debian/tmp
 for path in usr/bin/raye-store usr/bin/plasma-discover usr/libexec/raye-store-* \
         usr/share/applications/*.desktop \
