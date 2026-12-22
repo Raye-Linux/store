@@ -1724,3 +1724,16 @@ msgstr "No se pudieron buscar actualizaciones para algunas aplicaciones."
 msgctxt "@info badge under an app Raye recommends"
 msgid "Recommended"
 msgstr "Recomendado"
+
+#: src/qml/ui/Format.qml
+msgctxt "@info where the app comes from"
+msgid "Its makers' own repository"
+msgstr "Repositorio propio de sus creadores"
+
+#: src/qml/ui/Format.qml
+msgid "From its makers' own repository: it runs in a sandbox, and the Store keeps it up to date."
+msgstr "Del repositorio propio de sus creadores: se ejecuta en un entorno aislado y la tienda lo mantiene actualizado."
+
+#: src/qml/AppPage.qml
+msgid "Free · from its makers' own repository"
+msgstr "Gratis · del repositorio propio de sus creadores"

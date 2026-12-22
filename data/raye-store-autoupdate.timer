@@ -1,6 +1,7 @@
 [Unit]
 Description=Update apps from Raye Store every day
 Documentation=https://github.com/Raye-Linux/store
+ConditionUser=!@system
 
 [Timer]
 OnCalendar=daily

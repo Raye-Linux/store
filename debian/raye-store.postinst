@@ -5,6 +5,11 @@ if [ "$1" = configure ]; then
     flatpak remote-add --system --if-not-exists flathub \
         /usr/share/raye-store/flathub.flatpakrepo || true
 
+    # Nightcap's own repository, with their key from the file we ship.
+    # Never a source for other apps' runtimes: those come from Flathub.
+    flatpak remote-add --system --if-not-exists --no-use-for-deps nightcap \
+        /usr/share/raye-store/nightcap.flatpakrepo || true
+
     # Raye's look inside Flatpak apps: one "flatpak override" option a
     # line (--filesystem= or --env=), applied to every app
     overrides=/usr/share/raye-store/flatpak/overrides

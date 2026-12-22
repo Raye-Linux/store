@@ -202,6 +202,8 @@ public:
     // nothing when no package or Flatpak owns that launcher.
     Q_INVOKABLE QVariantMap installedLauncher(const QString &launcherId) const;
     // the app is open right now, so removing it should ask first
+    // a Flatpak that comes from its makers' repository, not from Flathub
+    Q_INVOKABLE bool fromMakersRepo(const QString &ref) const;
     Q_INVOKABLE bool isRunning(const QVariantMap &app) const;
     Q_INVOKABLE int closeAndUninstall(const QVariantMap &app);
     Q_INVOKABLE bool hasUpdate(const QString &source, const QString &ref) const;

@@ -2169,3 +2169,16 @@ msgstr "Impossible de rechercher les mises à jour de certaines applications."
 msgctxt "@info badge under an app Raye recommends"
 msgid "Recommended"
 msgstr "Recommandé"
+
+#: src/qml/ui/Format.qml
+msgctxt "@info where the app comes from"
+msgid "Its makers' own repository"
+msgstr "Dépôt de ses auteurs"
+
+#: src/qml/ui/Format.qml
+msgid "From its makers' own repository: it runs in a sandbox, and the Store keeps it up to date."
+msgstr "Depuis le dépôt de ses auteurs : elle tourne dans un bac à sable, et la boutique la tient à jour."
+
+#: src/qml/AppPage.qml
+msgid "Free · from its makers' own repository"
+msgstr "Gratuit · depuis le dépôt de ses auteurs"

@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """extras.json and windows-alternatives.json: every download pinned, in
 both languages, with its icon; every Windows name pointing at real ids."""
+import base64
+import hashlib
 import json
 import pathlib
 import re
@@ -10,6 +12,9 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 APP_ID = re.compile(r"^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)+$")
+
+
+KEY_SHA256 = "ade9d05820df4c17788e974eaa2103773492155eeebe586b9d002bbc68a605e7"
 
 
 def extras():
@@ -33,7 +38,7 @@ class TestExtras(unittest.TestCase):
     def test_downloads_are_pinned(self):
         for app in extras():
             # an app that comes only as its makers' AppImage, or from Raye's repo
-            if "url" not in app and ("appimage" in app or "apt" in app):
+            if "url" not in app and ("appimage" in app or "apt" in app or "flatpak" in app):
                 continue
             with self.subTest(app["id"]):
                 self.assertTrue(app["url"].startswith("https://"))
@@ -57,6 +62,20 @@ class TestExtras(unittest.TestCase):
     def test_dotnet_desktop_is_listed(self):
         found = [a for a in extras() if a.get("apt") == "raye-dotnet-desktop"]
         self.assertEqual([a["desktop"] for a in found], ["raye-dotnet-desktop.desktop"])
+
+    def test_nightcap_comes_from_its_makers_repository_with_their_key(self):
+        app = [a for a in extras() if a["id"] == "io.github.CoderDayton.nightcap"][0]
+        self.assertEqual(app["flatpak"], "app/io.github.CoderDayton.nightcap/x86_64/stable")
+        self.assertEqual(app["remote"], "nightcap")
+        for lang in ("en", "fr", "de", "es", "hu", "it", "pt_BR", "ru", "uk"):
+            self.assertIn("Roblox", app["description"][lang], lang)
+        repo = (DATA / "nightcap.flatpakrepo").read_text(encoding="utf-8")
+        self.assertIn("Url=https://coderdayton.github.io/nightcap/repo/\n", repo)
+        key = base64.b64decode(repo.split("GPGKey=", 1)[1].split()[0])
+        # the key their .flatpakref carried on 2026-12-22: a new one is looked at first
+        self.assertEqual(hashlib.sha256(key).hexdigest(), KEY_SHA256)
+        postinst = (ROOT / "debian" / "raye-store.postinst").read_text(encoding="utf-8")
+        self.assertRegex(postinst, r"--no-use-for-deps nightcap \\\n +/usr/share/raye-store/nightcap\.flatpakrepo")
 
     def test_appimages_are_pinned(self):
         for app in extras():
@@ -88,7 +107,7 @@ class TestExtras(unittest.TestCase):
         # the Roblox player's window, a program Quadra starts, has a taskbar entry of its own
         self.assertEqual(image["windows"], [{"id": "com.roblox.RobloxPlayer", "name": "Roblox"}])
         found = {alt["windows"]: alt["apps"] for alt in alternatives()}
-        self.assertEqual(found["Roblox"], ["org.quadrahq.Quadra", "org.vinegarhq.Sober"])
+        self.assertEqual(found["Roblox"], ["org.quadrahq.Quadra", "org.vinegarhq.Sober", "io.github.CoderDayton.nightcap"])
         collections = (ROOT / "src" / "qml" / "ui" / "Collections.qml").read_text(encoding="utf-8")
         self.assertIn('"org.quadrahq.Quadra", "org.vinegarhq.Sober"', collections)
 
@@ -162,6 +181,10 @@ class TestExtras(unittest.TestCase):
     def test_icons(self):
         for app in extras():
             with self.subTest(app["id"]):
+                # an app in its makers' repository: we link to their icon, we don't copy it
+                if "flatpak" in app:
+                    self.assertTrue(app["icon"].startswith("https://"))
+                    continue
                 self.assertTrue(app["icon"].startswith("/usr/share/raye-store/icons/"))
                 path = DATA / "icons" / app["icon"].removeprefix("/usr/share/raye-store/icons/")
                 self.assertTrue(path.is_file(), path)
@@ -242,6 +265,15 @@ class TestAlternatives(unittest.TestCase):
                  if found[name]["apps"][0] == "org.mixxx.Mixxx"}
         for typed in ("rekordbox", "serato", "virtual dj", "virtualdj", "traktor"):
             self.assertIn(typed, words)
+
+
+class TestAutoUpdateUnits(unittest.TestCase):
+    def test_never_for_system_accounts(self):
+        # the sign-in screen's own account has no home to update: exit 127
+        for unit in ("raye-store-autoupdate.service", "raye-store-autoupdate.timer"):
+            with self.subTest(unit):
+                head = (DATA / unit).read_text().split("\n[", 1)[0]
+                self.assertIn("\nConditionUser=!@system\n", head + "\n")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,8 @@
 [Unit]
 Description=Update apps from Raye Store
 Documentation=https://github.com/Raye-Linux/store
+# only people's accounts: not the sign-in screen's or other system ones
+ConditionUser=!@system
 # like Windows: never on battery
 ConditionACPower=true
 

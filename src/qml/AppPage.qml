@@ -673,7 +673,7 @@ Flickable {
                 }
                 Text {
                     Layout.fillWidth: true
-                    text: Format.formatNote(page.target ? page.target.source : "")
+                    text: Format.formatNote(page.target ? page.target.source : "", page.target ? page.target.ref : "")
                     font: Theme.caption
                     color: Theme.textTertiary
                     wrapMode: Text.Wrap
@@ -815,7 +815,9 @@ Flickable {
                       : page.app && page.app.source === "windows"
                         ? (page.app.downloadSize > 0 ? i18n("Its maker's own installer, checked by Raye · %1", Format.size(page.app.downloadSize))
                                                      : i18n("Its maker's own installer, checked by Raye"))
-                      : page.target ? (page.target.source === "flatpak" ? i18n("Free · from Flathub")
+                      : page.target ? (page.target.source === "flatpak" && Format.makersRepo(page.target.ref)
+                                           ? i18n("Free · from its makers' own repository")
+                                  : page.target.source === "flatpak" ? i18n("Free · from Flathub")
                                   : page.target.source === "raye" ? i18n("Free · offered by Raye, from its makers")
                                   : page.target.source === "appimage" ? i18n("Free · an AppImage from its makers, checked by Raye")
                                   : i18n("Free · a Raye Linux package")) : ""

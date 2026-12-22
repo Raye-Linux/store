@@ -1,3 +1,11 @@
+raye-store (2.1.0~dev2) resolute; urgency=medium
+
+  * Nightcap (Roblox on Linux, a community project) is in the Store. It is
+    installed and kept up to date from its makers' own signed repository.
+  * The daily app update no longer runs for the sign-in screen's account.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Tue, 22 Dec 2026 12:46:27 +0000
+
 raye-store (2.1.0~dev1) resolute; urgency=medium
 
   * First 4.0 build, for the Dev channel.

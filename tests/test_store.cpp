@@ -1321,6 +1321,20 @@ private Q_SLOTS:
         QCOMPARE(read.readAllStandardOutput().trimmed(), QByteArrayLiteral("false"));
     }
 
+    // an app from its makers' own Flatpak repository installs from that remote
+    void outsideFlatpakRepository()
+    {
+        const QByteArray json = R"({"apps":[{"id":"io.example.Play","name":"Play","summary":"A game",
+            "flatpak":"app/io.example.Play/x86_64/stable","remote":"example","icon":"/nowhere.png"}]})";
+        const QList<App> apps = parseExtras(json);
+        QCOMPARE(apps.size(), 1);
+        QCOMPARE(apps.at(0).source, QStringLiteral("flatpak"));
+        QCOMPARE(apps.at(0).ref, QStringLiteral("app/io.example.Play/x86_64/stable"));
+        QVERIFY(isListed(apps.at(0), {}));
+        QCOMPARE(flatpakRemote(apps.at(0).ref, json), QStringLiteral("example"));
+        QCOMPARE(flatpakRemote(QStringLiteral("app/org.gimp.GIMP/x86_64/stable"), json), QStringLiteral("flathub"));
+    }
+
     void commands()
     {
         const QString ref = QStringLiteral("app/org.gimp.GIMP/x86_64/stable");

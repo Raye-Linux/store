@@ -1740,3 +1740,16 @@ msgstr "Рекомендуємо"
 #, kde-format
 msgid "Installing means you accept its <a href=\"%1\">license terms</a>."
 msgstr "Установлюючи, ви приймаєте <a href=\"%1\">умови ліцензії</a>."
+
+#: src/qml/ui/Format.qml
+msgctxt "@info where the app comes from"
+msgid "Its makers' own repository"
+msgstr "Власний репозиторій розробників"
+
+#: src/qml/ui/Format.qml
+msgid "From its makers' own repository: it runs in a sandbox, and the Store keeps it up to date."
+msgstr "З репозиторію розробників: працює в пісочниці, а Крамниця підтримує його актуальним."
+
+#: src/qml/AppPage.qml
+msgid "Free · from its makers' own repository"
+msgstr "Безкоштовно · з репозиторію розробників"

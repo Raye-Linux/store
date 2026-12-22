@@ -3118,3 +3118,16 @@ msgstr "Ez az alkalmazás itt nem távolítható el."
 msgctxt "@title"
 msgid "Ratings"
 msgstr "Értékelések"
+
+#: src/qml/ui/Format.qml
+msgctxt "@info where the app comes from"
+msgid "Its makers' own repository"
+msgstr "A készítők saját tárolója"
+
+#: src/qml/ui/Format.qml
+msgid "From its makers' own repository: it runs in a sandbox, and the Store keeps it up to date."
+msgstr "A készítők saját tárolójából: elszigetelt környezetben fut, és az Áruház naprakészen tartja."
+
+#: src/qml/AppPage.qml
+msgid "Free · from its makers' own repository"
+msgstr "Ingyenes · a készítők saját tárolójából"

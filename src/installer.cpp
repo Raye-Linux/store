@@ -233,7 +233,7 @@ QStringList Installer::command(const QString &verb, const QString &source, const
     const bool flatpak = source == QLatin1String("flatpak");
     if (verb == QLatin1String("install"))
         return flatpak ? QStringList{QStringLiteral("flatpak"), QStringLiteral("install"), QStringLiteral("--system"),
-                                     QStringLiteral("-y"), QStringLiteral("--noninteractive"), QStringLiteral("flathub"), ref}
+                                     QStringLiteral("-y"), QStringLiteral("--noninteractive"), installRemote(ref), ref}
                        : QStringList{QStringLiteral("pkgcli"), QStringLiteral("-y"), QStringLiteral("install"), ref};
     if (verb == QLatin1String("remove"))
         return flatpak ? QStringList{QStringLiteral("flatpak"), QStringLiteral("uninstall"), QStringLiteral("--system"),
@@ -719,6 +719,11 @@ QVariantMap Installer::installedLauncher(const QString &launcherId) const
     }
     return {{QStringLiteral("source"), target.source}, {QStringLiteral("ref"), target.ref},
             {QStringLiteral("appId"), target.appId}, {QStringLiteral("name"), name}};
+}
+
+bool Installer::fromMakersRepo(const QString &ref) const
+{
+    return installRemote(ref) != QLatin1String("flathub");
 }
 
 bool Installer::isRunning(const QVariantMap &app) const
@@ -1456,7 +1461,8 @@ private:
             flatpak_transaction_set_no_interaction(transaction, TRUE);
             const QByteArray ref = job.ref.toUtf8();
             if (job.action == QLatin1String("install")) {
-                added = flatpak_transaction_add_install(transaction, "flathub", ref.constData(), nullptr, &error);
+                const QByteArray remote = installRemote(job.ref).toUtf8();
+                added = flatpak_transaction_add_install(transaction, remote.constData(), ref.constData(), nullptr, &error);
                 nothingToDo = !added && g_error_matches(error, FLATPAK_ERROR, FLATPAK_ERROR_ALREADY_INSTALLED);
             } else if (job.action == QLatin1String("remove")) {
                 added = flatpak_transaction_add_uninstall(transaction, ref.constData(), &error);

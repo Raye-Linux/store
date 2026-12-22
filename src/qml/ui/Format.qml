@@ -96,10 +96,16 @@ QtObject {
         return app && app.ratingCount >= 10 && app.ratingAvg > 0
     }
 
+    // Flathub is where Flatpaks come from, except those their makers host
+    function makersRepo(ref) {
+        return typeof installer !== "undefined" && !!ref && installer.fromMakersRepo(ref)
+    }
+
     function source(app) {
         if (!app)
             return ""
-        return app.source === "flatpak" ? i18nc("@info where the app comes from", "Flathub")
+        return app.source === "flatpak" && makersRepo(app.ref) ? i18nc("@info where the app comes from", "Its makers' own repository")
+             : app.source === "flatpak" ? i18nc("@info where the app comes from", "Flathub")
              : app.source === "raye" ? i18nc("@info where the app comes from", "Raye, from its makers")
              : app.source === "appimage" ? i18nc("@info where the app comes from", "An AppImage from its makers, checked by Raye")
              : app.source === "windows" && app.urls && app.urls.download ? i18nc("@info where the app comes from", "Its maker's page")
@@ -117,7 +123,9 @@ QtObject {
         }
         return source
     }
-    function formatNote(source) {
+    function formatNote(source, ref) {
+        if (source === "flatpak" && makersRepo(ref))
+            return i18n("From its makers' own repository: it runs in a sandbox, and the Store keeps it up to date.")
         switch (source) {
         case "apt": return i18n("From Raye Linux's packages: it fits the system and Raye Update keeps it up to date.")
         case "raye": return i18n("Its makers' own package, checked by Raye before it installs.")

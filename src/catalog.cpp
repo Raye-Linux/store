@@ -419,6 +419,7 @@ Loaded loadEverything(const QByteArray &sources)
         else {
             mergeFormats(*it, extra);
             it->recommended = it->recommended || extra.recommended;
+            it->curated = it->curated || extra.curated;
         }
     }
     const QString windowsData = windowsDataFile();
@@ -853,7 +854,10 @@ QList<App> parseExtras(const QByteArray &json, const QString &lang)
         // a package of Raye's own APT repo (Raye Community): apt installs it
         const QString repo = o.value(QStringLiteral("apt")).toString();
         const bool fromRepo = !deb && isPackageName(repo);
-        if (!deb && !appImage && !fromRepo)
+        // an app its makers publish in their own Flatpak repository
+        const QString bundle = o.value(QStringLiteral("flatpak")).toString();
+        const bool fromRemote = !deb && !fromRepo && bundle.startsWith(QLatin1String("app/"));
+        if (!deb && !appImage && !fromRepo && !fromRemote)
             continue;
         App app;
         app.id = o.value(QStringLiteral("id")).toString();
@@ -896,6 +900,11 @@ QList<App> parseExtras(const QByteArray &json, const QString &lang)
         } else if (fromRepo) {
             app.source = QStringLiteral("apt");
             app.ref = repo;
+            app.curated = true;
+            apps.append(app);
+        } else if (fromRemote) {
+            app.source = QStringLiteral("flatpak");
+            app.ref = bundle;
             app.curated = true;
             apps.append(app);
         } else {
@@ -1324,6 +1333,23 @@ QSet<QString> parseCurationAllow(const QByteArray &json)
             allow.insert(appKey(v.toString()));
     }
     return allow;
+}
+
+QString flatpakRemote(const QString &ref, const QByteArray &extrasJson)
+{
+    const QJsonArray list = QJsonDocument::fromJson(extrasJson).object().value(QStringLiteral("apps")).toArray();
+    for (const QJsonValue &v : list) {
+        const QJsonObject o = v.toObject();
+        const QString remote = o.value(QStringLiteral("remote")).toString();
+        if (!remote.isEmpty() && o.value(QStringLiteral("flatpak")).toString() == ref)
+            return remote;
+    }
+    return QStringLiteral("flathub");
+}
+
+QString installRemote(const QString &ref)
+{
+    return flatpakRemote(ref, readSmall(kShare + QStringLiteral("/extras.json")));
 }
 
 QSet<QString> parseRetired(const QByteArray &json)
