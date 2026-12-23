@@ -21,7 +21,7 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parent.parent
-LANGUAGES = ["es", "de", "pt_BR", "it"]
+LANGUAGES = ["es", "de", "pt_BR", "it", "hu", "ru", "uk"]
 CATALOGUES = ["po/fr/raye-store.po"]
 
 PLACEHOLDER = re.compile(r"%\d+|%n|%[sdi]|\{[A-Za-z_][A-Za-z0-9_]*\}|</?[A-Za-z][A-Za-z0-9]*[^>]*>")
@@ -109,8 +109,8 @@ def check(fr, lang):
                     problems.append(f"invented {sorted(extra)}: {k[1]!r}")
             if accelerators(source) and not accelerators(text):
                 problems.append(f"lost accelerator: {k[1]!r} -> {text!r}")
-            # a city is a name, and many read the same in every language
-            proper = k[0] is not None and re.search(r"\bcity\b", k[0])
+            # city names and key names read the same in many languages
+            proper = k[0] is not None and re.search(r"\bcity\b|keys on the keyboard", k[0])
             if text == source and not proper and len(re.findall(r"[A-Za-z]{2,}", source.replace("&", ""))) >= 3:
                 problems.append(f"left in English: {source!r}")
     return [f"{path.relative_to(ROOT)}: {p}" for p in problems]
