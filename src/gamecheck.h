@@ -36,6 +36,7 @@ public:
     bool loadAntiCheatList(const QByteArray &json, const QDate &fetched, int atLeast);
     // the newest day the player reports were checked
     QDate reportsChecked() const { return m_reportsSource.checked; }
+    QDate antiCheatChecked() const { return m_antiCheatSource.checked; }
 
     GameAnswer answer(const QString &name) const;
     QStringList suggest(const QString &typed, int max) const;

@@ -68,6 +68,8 @@ Kirigami.ApplicationWindow {
     onRouteChanged: {
         if (["home", "apps", "games", "library", "settings"].indexOf(route.page) >= 0)
             section = route.page
+        else if (route.page === "gamecheck")
+            section = "games"
         // the box says what the page shows; a search that is being typed
         // keeps its spaces
         const query = route.page === "search" ? route.query : ""
@@ -472,6 +474,7 @@ Kirigami.ApplicationWindow {
                         case "library": return libraryLoader.item
                         case "settings": return settingsLoader.item
                         case "app": return appLoader.item
+                        case "gamecheck": return gameCheckLoader.item
                         case "list": case "search": return listLoader.item
                         }
                         return homePage
@@ -545,7 +548,15 @@ Kirigami.ApplicationWindow {
                             kind: "game"
                             onOpen: app => window.showApp(app)
                             onShowRow: spec => pages.showRow(spec)
+                            onCheckGame: window.go({ page: "gamecheck" })
                         }
+                    }
+                    Loader {
+                        id: gameCheckLoader
+                        anchors.fill: parent
+                        active: pages.inUse("gamecheck")
+                        visible: window.route.page === "gamecheck"
+                        sourceComponent: GameCheckPage {}
                     }
                     Loader {
                         id: libraryLoader
