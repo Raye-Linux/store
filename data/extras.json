@@ -595,9 +595,9 @@
             ],
             "desktop": "io.github.canva_for_linux.Manager.desktop",
             "package": "canva-linux",
-            "version": "0.1.1",
-            "url": "https://github.com/Canva-for-Linux/canva-linux/releases/download/v0.1.1/canva-linux_0.1.1_amd64.deb",
-            "sha256": "4cd62f4c0abb08691ebfe8831aa4046b694d27bb67d55c1be65b0c688c24b97c",
+            "version": "0.1.2",
+            "url": "https://github.com/Canva-for-Linux/canva-linux/releases/download/v0.1.2/canva-linux_0.1.2_amd64.deb",
+            "sha256": "23ecf8be6b7dcaf67f00cf7597680b28e8164c4e9b054024d03f6cb31c456270",
             "categories": [
                 "Graphics"
             ],
