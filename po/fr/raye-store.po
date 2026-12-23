@@ -2187,3 +2187,94 @@ msgstr "Gratuit · depuis le dépôt de ses auteurs"
 msgctxt "@info age rating"
 msgid "Not rated"
 msgstr "Non classé"
+
+msgid "%1 of %2 players who reported in the past year got it running."
+msgstr "%1 joueurs sur %2 ayant donné leur avis depuis un an l’ont fait fonctionner."
+
+msgctxt "@action:button"
+msgid "Does this game work?"
+msgstr "Ce jeu fonctionne-t-il ?"
+
+msgctxt "@info source of an answer, a date"
+msgid "Source: %1. Checked on %2."
+msgstr "Source : %1. Vérifié le %2."
+
+msgctxt "@info source of an answer, its license, a date"
+msgid "Source: %1 (%2). Checked on %3."
+msgstr "Source : %1 (%2). Vérifié le %3."
+
+msgctxt "@info:placeholder"
+msgid "Name of a game"
+msgstr "Nom d’un jeu"
+
+msgctxt "@title page"
+msgid "Does this game work?"
+msgstr "Ce jeu fonctionne-t-il ?"
+
+msgctxt "@title"
+msgid "Installed from Steam on this PC"
+msgstr "Installés avec Steam sur ce PC"
+
+msgid "Blocked by its anti-cheat"
+msgstr "Bloqué par son anti-triche"
+
+msgid "Does not run on Raye today"
+msgstr "Ne fonctionne pas sur Raye aujourd’hui"
+
+msgid "In Steam, open the game's Properties and paste this in Launch options: %1"
+msgstr "Dans Steam, ouvrez les Propriétés du jeu et collez ceci dans les Options de lancement : %1"
+
+msgid "Its anti-cheat (%1) does not let it run on Linux today."
+msgstr "Son anti-triche (%1) ne le laisse pas fonctionner sous Linux aujourd’hui."
+
+msgid "Its anti-cheat does not accept Raye. There is no setting that changes this."
+msgstr "Son anti-triche n’accepte pas Raye. Aucun réglage n’y change quoi que ce soit."
+
+msgid "Its anti-cheat does not let it run on Linux today."
+msgstr "Son anti-triche ne le laisse pas fonctionner sous Linux aujourd’hui."
+
+msgid "Its anti-cheat lets it run on Linux."
+msgstr "Son anti-triche le laisse fonctionner sous Linux."
+
+msgid "Most had to change something, and not the same thing."
+msgstr "La plupart ont dû changer quelque chose, et pas la même chose."
+
+msgid "Most players who reported in the past year say it does not work."
+msgstr "La plupart des joueurs ayant donné leur avis depuis un an disent qu’il ne fonctionne pas."
+
+msgid "Not enough people have reported on this game."
+msgstr "Trop peu de personnes ont donné leur avis sur ce jeu."
+
+msgid "Not known"
+msgstr "Pas connu"
+
+msgid "Players do not agree on whether it works."
+msgstr "Les avis des joueurs divergent."
+
+msgid "Players report that parts without the anti-cheat do run, such as playing alone."
+msgstr "Des joueurs indiquent que les parties sans anti-triche fonctionnent, comme le jeu en solo."
+
+msgid "Raye team, from the game maker's requirements"
+msgstr "Équipe Raye, d’après les exigences de l’éditeur du jeu"
+
+msgid "This is what players reported and what anti-cheat makers allow. An update of a game can change it at any time. Data: ProtonDB (ODbL) and Are We Anti-Cheat Yet (MIT)."
+msgstr "Voici ce que des joueurs ont signalé et ce que les éditeurs d’anti-triche autorisent. Une mise à jour d’un jeu peut tout changer à tout moment. Données : ProtonDB (ODbL) et Are We Anti-Cheat Yet (MIT)."
+
+msgid "Type the name of a game, then press Enter."
+msgstr "Tapez le nom d’un jeu, puis appuyez sur Entrée."
+
+msgid "Use GE-Proton. Add it with ProtonUp-Qt from the Store, then in Steam open the game's Properties, Compatibility, and choose it."
+msgstr "Utilisez GE-Proton. Ajoutez-le avec ProtonUp-Qt depuis le Store, puis dans Steam ouvrez les Propriétés du jeu, Compatibilité, et choisissez-le."
+
+msgid "Use Proton Experimental. In Steam, open the game's Properties, Compatibility, and choose it."
+msgstr "Utilisez Proton Experimental. Dans Steam, ouvrez les Propriétés du jeu, Compatibilité, et choisissez-le."
+
+msgid "Works"
+msgstr "Fonctionne"
+
+msgid "Works with a change"
+msgstr "Fonctionne avec un changement"
+
+msgctxt "@info a date format, as in 23 December 2026"
+msgid "d MMMM yyyy"
+msgstr "d MMMM yyyy"
