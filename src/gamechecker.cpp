@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #include "gamechecker.h"
 
+#include <KLocalizedString>
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
@@ -124,7 +125,7 @@ QVariantMap GameChecker::answer(const QString &name) const
     for (const GameSource &s : a.sources)
         sources << QVariantMap{{QStringLiteral("name"), s.name}, {QStringLiteral("url"), s.url},
                                {QStringLiteral("licence"), s.licence},
-                               {QStringLiteral("checked"), QLocale().toString(s.checked, QStringLiteral("d MMMM yyyy"))}};
+                               {QStringLiteral("checked"), QLocale().toString(s.checked, i18nc("@info a date format, as in 23 December 2026", "d MMMM yyyy"))}};
     return {{QStringLiteral("verdict"), a.verdict}, {QStringLiteral("title"), a.title},
             {QStringLiteral("headline"), a.headline}, {QStringLiteral("detail"), a.detail},
             {QStringLiteral("change"), a.change}, {QStringLiteral("sources"), sources}};
