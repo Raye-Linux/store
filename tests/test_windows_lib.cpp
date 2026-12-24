@@ -810,6 +810,136 @@ private Q_SLOTS:
         QCOMPARE(spaceEntries(QStringLiteral("solo"), m_paths).size(), 1);
     }
 
+    // the person threw the program's folder away: no uninstaller can run
+    // any more, and the program still has to leave the list and Start
+    void uninstallAfterItsFolderWasDeleted()
+    {
+        EntryPaths paths = m_paths;
+        paths.runner = fakeRunner();
+        const QString log = m_tmp.path() + QStringLiteral("/runner.log");
+        qputenv("FAKE_LOG", QFile::encodeName(log));
+        qputenv("FAKE_MODE", "remove");
+        qputenv("FAKE_SPACE", QFile::encodeName(m_root + QStringLiteral("/solo")));
+        const QString reg = m_tmp.path() + QStringLiteral("/kept.reg");
+        qputenv("FAKE_REG", QFile::encodeName(reg));
+        QVERIFY(QDir(m_root + QStringLiteral("/solo/drive_c/Program Files/Raye Test")).removeRecursively());
+        QCOMPARE(uninstallProgram(m_root, QStringLiteral("solo"), QStringLiteral("RayeTestTool"), paths), Uninstall::SpaceRemoved);
+        QFile f(log);
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        QVERIFY(f.readAll().contains("C:\\windows\\regedit.exe /S C:\\windows\\temp\\raye-forget.reg"));
+        QFile kept(reg);
+        QVERIFY(kept.open(QIODevice::ReadOnly));
+        const QString text = QStringDecoder(QStringDecoder::Utf16)(kept.readAll());
+        QCOMPARE(text.count(QStringLiteral("[-HKEY_")), 1);
+        QVERIFY(text.contains(QStringLiteral("\\CurrentVersion\\Uninstall\\RayeTestTool]"), Qt::CaseInsensitive));
+        QVERIFY(spaceEntries(QStringLiteral("solo"), m_paths).isEmpty());
+        qunsetenv("FAKE_REG");
+        makeSoloSpace();
+    }
+
+    // two programs in one space, the folder of one is gone: only its note
+    // leaves; the other program, the space and what links point to stay
+    void forgettingAProgramKeepsItsNeighbours()
+    {
+        EntryPaths paths = m_paths;
+        paths.runner = fakeRunner();
+        const QString solo = m_root + QStringLiteral("/solo");
+        const QString twin = m_root + QStringLiteral("/solo-raye"); // its entries begin like those of solo
+        const QString tool = QStringLiteral("/drive_c/Program Files/Raye Test/tool.exe");
+        QFile was(solo + QStringLiteral("/system.reg"));
+        QVERIFY(was.open(QIODevice::ReadOnly));
+        const QByteArray one = was.readAll();
+        was.close();
+        // the same name, another key and another folder
+        const qsizetype at = one.indexOf("[Software");
+        QByteArray second = one.mid(at);
+        second.replace("RayeTestTool", "RayeTestTool2").replace("Raye Test\\\\", "Other\\\\");
+        QVERIFY(second != one.mid(at));
+        put(solo + QStringLiteral("/system.reg"), one + "\n" + second);
+        put(solo + QStringLiteral("/drive_c/Program Files/Other/unins000.exe"), "MZ");
+        const QString after = m_tmp.path() + QStringLiteral("/after.reg");
+        put(after, one.left(at) + second);
+        put(twin + tool, fixture(QStringLiteral("tool64.exe")));
+        put(twin + QChar::fromLatin1('/') + kCommonMenu + QStringLiteral("/Raye Test Tool.lnk"), fixture(QStringLiteral("missing-icon.lnk")));
+        put(twin + QStringLiteral("/system.reg"), one);
+        const Space other{QStringLiteral("solo-raye"), twin};
+        scanSpace(other, m_paths);
+        QCOMPARE(spaceEntries(QStringLiteral("solo-raye"), m_paths).size(), 1);
+        const QString outside = m_tmp.path() + QStringLiteral("/other-disk");
+        put(outside + QStringLiteral("/precious"), "x");
+        const QString folder = solo + QStringLiteral("/drive_c/Program Files/Raye Test");
+        qputenv("FAKE_MODE", "cancel");
+        qputenv("FAKE_SPACE", QFile::encodeName(solo));
+        const QString log = m_tmp.path() + QStringLiteral("/runner.log");
+        qputenv("FAKE_LOG", QFile::encodeName(log));
+        const auto asked = [&log] {
+            QFile f(log);
+            return f.open(QIODevice::ReadOnly) ? f.readAll() : QByteArray();
+        };
+
+        // moved to a disk that is away now: not deleted, nothing is forgotten
+        QVERIFY(QDir(folder).removeRecursively());
+        QVERIFY(QFile::link(m_tmp.path() + QStringLiteral("/disk-that-is-away"), folder));
+        QCOMPARE(uninstallProgram(m_root, QStringLiteral("solo"), QStringLiteral("RayeTestTool"), paths), Uninstall::StillInstalled);
+        QVERIFY(!asked().contains("regedit"));
+        QVERIFY(QFile::remove(folder));
+
+        // the folder for the note leads out of the space: nothing is written there
+        const QString temp = solo + QStringLiteral("/drive_c/windows/temp");
+        QDir(temp).removeRecursively();
+        QVERIFY(QDir().mkpath(solo + QStringLiteral("/drive_c/windows")));
+        QVERIFY(QFile::link(outside, temp));
+        QCOMPARE(uninstallProgram(m_root, QStringLiteral("solo"), QStringLiteral("RayeTestTool"), paths), Uninstall::CleanupFailed);
+        QCOMPARE(QDir(outside).entryList(QDir::Files), QStringList{QStringLiteral("precious")});
+        QVERIFY(QFile::remove(temp));
+
+        // deleted for good
+        qputenv("FAKE_NEXT_REG", QFile::encodeName(after));
+        QCOMPARE(uninstallProgram(m_root, QStringLiteral("solo"), QStringLiteral("RayeTestTool"), paths), Uninstall::Removed);
+        QVERIFY(asked().contains("regedit"));
+        QCOMPARE(listPrograms(m_root, paths, QStringLiteral("solo")).size(), 1);
+        QCOMPARE(listPrograms(m_root, paths, QStringLiteral("solo")).first().entry.key, QStringLiteral("RayeTestTool2"));
+        QVERIFY(QFileInfo::exists(solo + QStringLiteral("/drive_c/Program Files/Other/unins000.exe")));
+        QVERIFY(QFileInfo::exists(outside + QStringLiteral("/precious")));
+        QCOMPARE(spaceEntries(QStringLiteral("solo-raye"), m_paths).size(), 1);
+        QVERIFY(QFileInfo::exists(twin + tool));
+        // and the whole space of one goes without the one named alike
+        QVERIFY(removeSpaceEntries(QStringLiteral("solo"), m_paths));
+        QVERIFY(removeSpaceFolder(m_root, QStringLiteral("solo")));
+        QCOMPARE(spaceEntries(QStringLiteral("solo-raye"), m_paths).size(), 1);
+        QVERIFY(QFileInfo::exists(twin + tool));
+        qunsetenv("FAKE_NEXT_REG");
+        QVERIFY(removeSpaceEntries(QStringLiteral("solo-raye"), m_paths));
+        QVERIFY(removeSpaceFolder(m_root, QStringLiteral("solo-raye")));
+        makeSoloSpace();
+    }
+
+    // an uninstaller with no known quiet switch opens and asks
+    void uninstallWithNoQuietSwitchOpensTheUninstaller()
+    {
+        EntryPaths paths = m_paths;
+        paths.runner = fakeRunner();
+        const QString log = m_tmp.path() + QStringLiteral("/runner.log");
+        qputenv("FAKE_LOG", QFile::encodeName(log));
+        qputenv("FAKE_MODE", "cancel");
+        const QString folder = m_root + QStringLiteral("/solo/drive_c/Program Files/Raye Test");
+        QFile reg(m_root + QStringLiteral("/solo/system.reg"));
+        QVERIFY(reg.open(QIODevice::ReadOnly));
+        QByteArray content = reg.readAll();
+        reg.close();
+        QVERIFY(content.contains("unins000.exe"));
+        content.replace("unins000.exe", "remove.exe");
+        put(m_root + QStringLiteral("/solo/system.reg"), content);
+        put(folder + QStringLiteral("/remove.exe"), "MZ");
+        QCOMPARE(uninstallProgram(m_root, QStringLiteral("solo"), QStringLiteral("RayeTestTool"), paths), Uninstall::StillInstalled);
+        QFile f(log);
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        const QString command = QString::fromUtf8(f.readAll()).split(QLatin1Char('\n')).value(3);
+        QVERIFY2(command.contains(QStringLiteral("remove.exe")) && !command.contains(QLatin1Char('/')), qPrintable(command));
+        QVERIFY(QDir(m_root + QStringLiteral("/solo")).removeRecursively());
+        makeSoloSpace();
+    }
+
     void uninstallRefusals()
     {
         EntryPaths paths = m_paths;
@@ -1024,6 +1154,8 @@ private:
         if (!QFileInfo::exists(path)) {
             put(path, "#!/bin/sh\n"
                       "[ -n \"$FAKE_LOG\" ] && printf '%s\\n' \"$@\" > \"$FAKE_LOG\"\n"
+                      "[ -n \"$FAKE_REG\" ] && cp \"$FAKE_SPACE/drive_c/windows/temp/raye-forget.reg\" \"$FAKE_REG\"\n"
+                      "[ -n \"$FAKE_NEXT_REG\" ] && cp \"$FAKE_NEXT_REG\" \"$FAKE_SPACE/system.reg\"\n"
                       "[ \"$FAKE_MODE\" = fail ] && exit 1\n"
                       "[ \"$FAKE_MODE\" = remove ] || exit 0\n"
                       "printf 'WINE REGISTRY Version 2\\n#arch=win64\\n' > \"$FAKE_SPACE/system.reg\"\n"

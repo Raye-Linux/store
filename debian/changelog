@@ -1,9 +1,29 @@
-raye-store (2.1.0~dev4) resolute; urgency=medium
+raye-store (2.1.0~dev6) resolute; urgency=medium
 
   * Canva for Linux and XylarBlox (Roblox and Roblox Studio) are in the
     Store, as their maker's packages, and the Store keeps them up to date.
 
- -- Mrmariix <248965667+mrmariixx@users.noreply.github.com>  Wed, 23 Dec 2026 21:24:45 +0000
+ -- Mrmariix <248965667+mrmariixx@users.noreply.github.com>  Thu, 24 Dec 2026 17:00:56 +0000
+
+raye-store (2.1.0~dev5) resolute; urgency=medium
+
+  * The page "Does this game work?" takes your typing as soon as it opens.
+  * The date on that page no longer ends with two dots in some languages, and
+    the name of the player reports is in your language.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 24 Dec 2026 11:09:48 +0000
+
+raye-store (2.1.0~dev4) resolute; urgency=medium
+
+  * A Windows program whose folder you deleted can be uninstalled again.
+  * A Windows program that has no silent uninstaller opens its own
+    uninstaller, instead of being refused.
+  * The Store follows the corners and the density you choose in Settings >
+    Personalization > Shapes.
+  * Games has a new page, "Does this game work?": one plain answer, where it
+    comes from and the day it was checked. No game name is sent.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 24 Dec 2026 03:09:17 +0000
 
 raye-store (2.1.0~dev3) resolute; urgency=medium
 

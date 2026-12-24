@@ -140,12 +140,32 @@ QtObject {
     readonly property int s9: 40
     readonly property int s10: 48
 
-    readonly property real radiusControl: 6        // buttons, fields, chips' inner shapes
-    readonly property real radiusCard: 8           // cards, tiles, screenshots
-    readonly property real radiusHero: 12          // the hero and big artwork
-    readonly property real radiusSmall: 2          // progress, rating bars
+    // The person's own shapes (Settings > Personalization > Shapes), read by
+    // the reader every Raye program shares: corners in % of Raye's own,
+    // density "compact" or "roomy". Without a choice, or without that
+    // module, the sizes are the ones below. Writable for the tests.
+    readonly property QtObject _lookReader: makeLookReader()
+    property var shapes: (_lookReader ? _lookReader.shapes : null) ?? ({})
+    function makeLookReader() {
+        try {
+            return Qt.createQmlObject("import org.raye.ui.effects\nLookReader {}", theme, "LookReader")
+        } catch (e) {
+            return null
+        }
+    }
+    function rounded(own) {
+        return shapes.corners === undefined ? own : Math.round(own * shapes.corners / 100)
+    }
+    function sized(usual, compact, roomy) {
+        return shapes.density === "compact" ? compact : shapes.density === "roomy" ? roomy : usual
+    }
 
-    readonly property int controlHeight: 32
+    readonly property real radiusControl: rounded(6)        // buttons, fields, chips' inner shapes
+    readonly property real radiusCard: rounded(8)           // cards, tiles, screenshots
+    readonly property real radiusHero: rounded(12)          // the hero and big artwork
+    readonly property real radiusSmall: rounded(2)          // progress, rating bars
+
+    readonly property int controlHeight: sized(32, 28, 36)
     readonly property int controlMinWidth: 120     // Get, Open, Install
     readonly property int headerHeight: 52         // the bar with the search box
     readonly property int searchMaxWidth: 560
@@ -165,7 +185,7 @@ QtObject {
     readonly property int rowSpacing: 12           // between cards
     readonly property int sectionGap: 36           // between rows of a page
     readonly property int sectionHeight: 270       // a row of cards with its title
-    readonly property int listRowHeight: 64        // Library and Downloads
+    readonly property int listRowHeight: sized(64, 54, 74)        // Library and Downloads
     readonly property int focusRingOffset: 3       // outer 2 + inner 1, outside the control
 
     // --- motion ------------------------------------------------------

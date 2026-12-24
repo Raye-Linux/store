@@ -1742,3 +1742,127 @@ msgstr "Grátis · do repositório dos próprios criadores"
 msgctxt "@info age rating"
 msgid "Not rated"
 msgstr "Sem classificação"
+
+# Machine translation (2026-12), please review.
+msgid "%1 of %2 players who reported in the past year got it running."
+msgstr "%1 de %2 jogadores que relataram no último ano conseguiram fazê-lo funcionar."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Does this game work?"
+msgstr "Este jogo funciona?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info source of an answer, a date"
+msgid "Source: %1. Checked on %2."
+msgstr "Fonte: %1. Verificado em %2."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info source of an answer, its license, a date"
+msgid "Source: %1 (%2). Checked on %3."
+msgstr "Fonte: %1 (%2). Verificado em %3."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:placeholder"
+msgid "Name of a game"
+msgstr "Nome de um jogo"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title page"
+msgid "Does this game work?"
+msgstr "Este jogo funciona?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Installed from Steam on this PC"
+msgstr "Instalados pela Steam neste PC"
+
+# Machine translation (2026-12), please review.
+msgid "Blocked by its anti-cheat"
+msgstr "Bloqueado pelo anticheat dele"
+
+# Machine translation (2026-12), please review.
+msgid "Does not run on Raye today"
+msgstr "Hoje não funciona no Raye"
+
+# Machine translation (2026-12), please review.
+msgid "In Steam, open the game's Properties and paste this in Launch options: %1"
+msgstr "Na Steam, abra as Propriedades do jogo e cole isto em Opções de inicialização: %1"
+
+# Machine translation (2026-12), please review.
+msgid "Its anti-cheat (%1) does not let it run on Linux today."
+msgstr "O anticheat dele (%1) hoje não permite que funcione no Linux."
+
+# Machine translation (2026-12), please review.
+msgid "Its anti-cheat does not accept Raye. There is no setting that changes this."
+msgstr "O anticheat dele não aceita o Raye. Nenhuma configuração muda isso."
+
+# Machine translation (2026-12), please review.
+msgid "Its anti-cheat does not let it run on Linux today."
+msgstr "O anticheat dele hoje não permite que funcione no Linux."
+
+# Machine translation (2026-12), please review.
+msgid "Its anti-cheat lets it run on Linux."
+msgstr "O anticheat dele permite que funcione no Linux."
+
+# Machine translation (2026-12), please review.
+msgid "Most had to change something, and not the same thing."
+msgstr "A maioria precisou mudar alguma coisa, e não a mesma."
+
+# Machine translation (2026-12), please review.
+msgid "Most players who reported in the past year say it does not work."
+msgstr "A maioria dos jogadores que relataram no último ano diz que não funciona."
+
+# Machine translation (2026-12), please review.
+msgid "Not enough people have reported on this game."
+msgstr "Não há relatos suficientes sobre este jogo."
+
+# Machine translation (2026-12), please review.
+msgid "Not known"
+msgstr "Desconhecido"
+
+# Machine translation (2026-12), please review.
+msgid "Players do not agree on whether it works."
+msgstr "Os jogadores não concordam se ele funciona."
+
+# Machine translation (2026-12), please review.
+msgid "Players report that parts without the anti-cheat do run, such as playing alone."
+msgstr "Jogadores relatam que as partes sem anticheat funcionam, como jogar sozinho."
+
+# Machine translation (2026-12), please review.
+msgid "Raye team, from the game maker's requirements"
+msgstr "Equipe Raye, com base nos requisitos do criador do jogo"
+
+# Machine translation (2026-12), please review.
+msgid "This is what players reported and what anti-cheat makers allow. An update of a game can change it at any time. Data: ProtonDB (ODbL) and Are We Anti-Cheat Yet (MIT)."
+msgstr "Isto é o que os jogadores relataram e o que os criadores de anticheat permitem. Uma atualização do jogo pode mudar isso a qualquer momento. Dados: ProtonDB (ODbL) e Are We Anti-Cheat Yet (MIT)."
+
+# Machine translation (2026-12), please review.
+msgid "Type the name of a game, then press Enter."
+msgstr "Digite o nome de um jogo e aperte Enter."
+
+# Machine translation (2026-12), please review.
+msgid "Use GE-Proton. Add it with ProtonUp-Qt from the Store, then in Steam open the game's Properties, Compatibility, and choose it."
+msgstr "Use o GE-Proton. Adicione-o com o ProtonUp-Qt da Store e depois, na Steam, abra as Propriedades do jogo, Compatibilidade, e escolha-o."
+
+# Machine translation (2026-12), please review.
+msgid "Use Proton Experimental. In Steam, open the game's Properties, Compatibility, and choose it."
+msgstr "Use o Proton Experimental. Na Steam, abra as Propriedades do jogo, Compatibilidade, e escolha-o."
+
+# Machine translation (2026-12), please review.
+msgid "Works"
+msgstr "Funciona"
+
+# Machine translation (2026-12), please review.
+msgid "Works with a change"
+msgstr "Funciona com um ajuste"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info a date format, as in 23 December 2026"
+msgid "d MMMM yyyy"
+msgstr "d 'de' MMMM 'de' yyyy"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info source of an answer"
+msgid "ProtonDB player reports"
+msgstr "Relatos de jogadores no ProtonDB"

@@ -14,6 +14,7 @@ PageScroll {
     property string kind: "app"
     signal open(var app)
     signal showRow(var spec)
+    signal checkGame()
 
     readonly property bool games: kind === "game"
     readonly property var categoryList: games ? Format.gameCategories : Format.appCategories
@@ -91,6 +92,13 @@ PageScroll {
             font: Theme.body
             color: Theme.textSecondary
         }
+    }
+
+    Button {
+        Layout.topMargin: -Theme.s5
+        visible: browsePage.games
+        text: i18nc("@action:button", "Does this game work?")
+        onClicked: browsePage.checkGame()
     }
 
     Hero {

@@ -2,6 +2,7 @@
 // Raye Store: the apps for Raye Linux in one place.
 
 #include "applink.h"
+#include "gamechecker.h"
 #include "background.h"
 #include "catalog.h"
 #include "debfile.h"
@@ -108,6 +109,7 @@ int main(int argc, char *argv[])
     qmlRegisterType<CatalogFilter>("org.raye.store.data", 1, 0, "CatalogFilter");
     qmlRegisterType<SearchSuggestions>("org.raye.store.data", 1, 0, "SearchSuggestions");
     qmlRegisterType<Reviews>("org.raye.store.data", 1, 0, "Reviews");
+    qmlRegisterType<GameChecker>("org.raye.store.data", 1, 0, "GameChecker");
 
     // used by the build tests: load the interface, report, quit
     if (app.arguments().contains(QStringLiteral("--check-qml"))) {

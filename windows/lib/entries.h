@@ -69,7 +69,6 @@ QList<Program> listPrograms(const QString &root, const EntryPaths &paths, const 
 
 QString silentCommand(const Space &space, const UninstallEntry &entry);
 enum class Uninstall {
-    ManualOnly,
     Removed,          // the program is gone, its entries too
     SpaceRemoved,     // and it was the last one: the space is deleted
     NotFound,

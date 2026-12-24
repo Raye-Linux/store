@@ -1,0 +1,23 @@
+{"format": 1,
+ "sources": {
+  "awacy": {"name": "Are We Anti-Cheat Yet", "url": "https://areweanticheatyet.com", "licence": "MIT", "checked": "2026-12-23"},
+  "protondb": {"name": "ProtonDB player reports", "url": "https://www.protondb.com", "licence": "ODbL 1.0", "checked": "2026-12-01"}},
+ "raye": {"checked": "2026-12-23", "blocked": [{"n": "Fortnite", "url": "https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta"}]},
+ "anticheat": [
+  {"n": "Fortnite", "s": "", "st": "Running", "ac": ["Easy Anti-Cheat"]},
+  {"n": "Valorant", "s": "", "st": "Denied", "ac": ["Vanguard"]},
+  {"n": "Grand Theft Auto V", "s": "271590", "st": "Broken", "ac": ["BattlEye"]},
+  {"n": "Elden Ring", "s": "1245620", "st": "Supported", "ac": ["Easy Anti-Cheat"]},
+  {"n": "Listed Only", "s": "", "st": "Supported", "ac": ["VAC"]}
+ ],
+ "reports": {
+  "1245620": ["ELDEN RING", 201, 193, 68, 22, "ge", ""],
+  "1142710": ["Total War: WARHAMMER III", 94, 72, 14, 32, "ge", ""],
+  "555": ["Needs An Option", 20, 19, 2, 9, "option", "PROTON_USE_WINED3D=1 %command%"],
+  "556": ["Nasty Option", 20, 19, 2, 9, "option", "rm -rf ~ ; %command%"],
+  "557": ["Mixed Game", 20, 12, 5, 5, "", ""],
+  "558": ["Broken Game", 20, 2, 0, 3, "", ""],
+  "559": ["Rare Game", 2, 2, 1, 0, "", ""],
+  "271590": ["Grand Theft Auto V Legacy", 50, 42, 5, 6, "experimental", ""]
+ }
+}

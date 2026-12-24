@@ -3136,3 +3136,127 @@ msgstr "Ingyenes · a készítők saját tárolójából"
 msgctxt "@info age rating"
 msgid "Not rated"
 msgstr "Nincs besorolva"
+
+# Machine translation (2026-12), please review.
+msgid "%1 of %2 players who reported in the past year got it running."
+msgstr "Az elmúlt évben jelentést küldő %2 játékosból %1 el tudta indítani."
+
+# Machine translation (2026-12), please review.
+msgctxt "@action:button"
+msgid "Does this game work?"
+msgstr "Fut ez a játék?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info source of an answer, a date"
+msgid "Source: %1. Checked on %2."
+msgstr "Forrás: %1. Ellenőrizve: %2."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info source of an answer, its license, a date"
+msgid "Source: %1 (%2). Checked on %3."
+msgstr "Forrás: %1 (%2). Ellenőrizve: %3."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info:placeholder"
+msgid "Name of a game"
+msgstr "Egy játék neve"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title page"
+msgid "Does this game work?"
+msgstr "Fut ez a játék?"
+
+# Machine translation (2026-12), please review.
+msgctxt "@title"
+msgid "Installed from Steam on this PC"
+msgstr "A Steamből erre a gépre telepítve"
+
+# Machine translation (2026-12), please review.
+msgid "Blocked by its anti-cheat"
+msgstr "A csalás elleni védelme blokkolja"
+
+# Machine translation (2026-12), please review.
+msgid "Does not run on Raye today"
+msgstr "Jelenleg nem fut a Rayen"
+
+# Machine translation (2026-12), please review.
+msgid "In Steam, open the game's Properties and paste this in Launch options: %1"
+msgstr "A Steamben nyissa meg a játék Tulajdonságait, és illessze be ezt az Indítási beállításokhoz: %1"
+
+# Machine translation (2026-12), please review.
+msgid "Its anti-cheat (%1) does not let it run on Linux today."
+msgstr "A csalás elleni védelme (%1) jelenleg nem engedi, hogy Linuxon fusson."
+
+# Machine translation (2026-12), please review.
+msgid "Its anti-cheat does not accept Raye. There is no setting that changes this."
+msgstr "A csalás elleni védelme nem fogadja el a Rayet. Ezen semmilyen beállítás nem változtat."
+
+# Machine translation (2026-12), please review.
+msgid "Its anti-cheat does not let it run on Linux today."
+msgstr "A csalás elleni védelme jelenleg nem engedi, hogy Linuxon fusson."
+
+# Machine translation (2026-12), please review.
+msgid "Its anti-cheat lets it run on Linux."
+msgstr "A csalás elleni védelme engedi, hogy Linuxon fusson."
+
+# Machine translation (2026-12), please review.
+msgid "Most had to change something, and not the same thing."
+msgstr "A legtöbbeknek változtatniuk kellett valamin, és nem ugyanazon."
+
+# Machine translation (2026-12), please review.
+msgid "Most players who reported in the past year say it does not work."
+msgstr "Az elmúlt évben jelentést küldő játékosok többsége szerint nem működik."
+
+# Machine translation (2026-12), please review.
+msgid "Not enough people have reported on this game."
+msgstr "Erről a játékról még nincs elég jelentés."
+
+# Machine translation (2026-12), please review.
+msgid "Not known"
+msgstr "Nem ismert"
+
+# Machine translation (2026-12), please review.
+msgid "Players do not agree on whether it works."
+msgstr "A játékosok nem értenek egyet abban, hogy működik-e."
+
+# Machine translation (2026-12), please review.
+msgid "Players report that parts without the anti-cheat do run, such as playing alone."
+msgstr "A játékosok szerint a csalás elleni védelem nélküli részek futnak, például az egyjátékos mód."
+
+# Machine translation (2026-12), please review.
+msgid "Raye team, from the game maker's requirements"
+msgstr "Raye-csapat, a játék készítőjének követelményei alapján"
+
+# Machine translation (2026-12), please review.
+msgid "This is what players reported and what anti-cheat makers allow. An update of a game can change it at any time. Data: ProtonDB (ODbL) and Are We Anti-Cheat Yet (MIT)."
+msgstr "Ez az, amit a játékosok jelentettek, és amit a csalás elleni védelmek készítői engednek. Egy játékfrissítés ezt bármikor megváltoztathatja. Adatok: ProtonDB (ODbL) és Are We Anti-Cheat Yet (MIT)."
+
+# Machine translation (2026-12), please review.
+msgid "Type the name of a game, then press Enter."
+msgstr "Írja be egy játék nevét, majd nyomjon Entert."
+
+# Machine translation (2026-12), please review.
+msgid "Use GE-Proton. Add it with ProtonUp-Qt from the Store, then in Steam open the game's Properties, Compatibility, and choose it."
+msgstr "Használja a GE-Protont. Adja hozzá az Áruházból letölthető ProtonUp-Qt-vel, majd a Steamben nyissa meg a játék Tulajdonságait, a Kompatibilitásnál válassza ki."
+
+# Machine translation (2026-12), please review.
+msgid "Use Proton Experimental. In Steam, open the game's Properties, Compatibility, and choose it."
+msgstr "Használja a Proton Experimentalt. A Steamben nyissa meg a játék Tulajdonságait, a Kompatibilitásnál válassza ki."
+
+# Machine translation (2026-12), please review.
+msgid "Works"
+msgstr "Működik"
+
+# Machine translation (2026-12), please review.
+msgid "Works with a change"
+msgstr "Egy módosítással működik"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info a date format, as in 23 December 2026"
+msgid "d MMMM yyyy"
+msgstr "yyyy. MMMM d."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info source of an answer"
+msgid "ProtonDB player reports"
+msgstr "ProtonDB-játékosjelentések"
