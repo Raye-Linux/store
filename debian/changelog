@@ -1,3 +1,10 @@
+raye-store (2.1.0~dev6) resolute; urgency=medium
+
+  * Canva for Linux and XylarBlox (Roblox and Roblox Studio) are in the
+    Store, as their maker's packages, and the Store keeps them up to date.
+
+ -- Mrmariix <248965667+mrmariixx@users.noreply.github.com>  Thu, 24 Dec 2026 17:00:56 +0000
+
 raye-store (2.1.0~dev5) resolute; urgency=medium
 
   * The page "Does this game work?" takes your typing as soon as it opens.

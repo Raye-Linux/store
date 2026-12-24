@@ -165,6 +165,29 @@ class TestExtras(unittest.TestCase):
         self.assertEqual(app["icon"], "/usr/share/raye-store/icons/horizon.png")
         self.assertTrue((DATA / "icons" / "horizon.png").is_file())
 
+    def test_canva_and_xylarblox_come_as_their_makers_deb(self):
+        for package, repo in (("canva-linux", "Canva-for-Linux/canva-linux"), ("xylarblox", "XylarBloxHQ/XylarBlox")):
+            with self.subTest(package):
+                found = [a for a in extras() if a.get("package") == package]
+                self.assertEqual(len(found), 1)
+                app = found[0]
+                self.assertEqual(app["developer"], "Mrmariix")
+                self.assertEqual(app["homepage"], f"https://github.com/{repo}")
+                self.assertEqual(app["updates"]["github"], repo)
+                self.assertEqual(app["url"], f"https://github.com/{repo}/releases/download/v{app['version']}/"
+                                 + app["updates"]["asset"].replace("{version}", app["version"]))
+                # neither is made by the company whose app it runs: every language says who makes it
+                for key in ("summary", "description"):
+                    self.assertEqual(set(app[key]), {"en", "fr", "de", "es", "hu", "it", "pt_BR", "ru", "uk"})
+                for lang, text in app["description"].items():
+                    self.assertIn("Mrmariix", text, lang)
+
+    def test_xylarblox_leaves_roblox_links_to_sober(self):
+        app = next(a for a in extras() if a.get("package") == "xylarblox")
+        self.assertEqual(app["minimumAge"], 15)
+        for lang, text in app["description"].items():
+            self.assertIn("Sober", text, lang)
+
     def test_foreign_architecture_list(self):
         listed = json.loads((DATA / "apt-foreign.json").read_text(encoding="utf-8"))["packages"]
         self.assertEqual(listed["steam-installer"]["architectures"], ["i386"])
