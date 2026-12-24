@@ -78,6 +78,8 @@ bool GameData::load(const QByteArray &json)
 
     m_antiCheatSource = antiCheat;
     m_reportsSource = reports;
+    // the copy names it in English; the page is in the person's language
+    m_reportsSource.name = i18nc("@info source of an answer", "ProtonDB player reports");
     m_antiCheat.clear();
     for (const auto &v : root.value(QLatin1String("anticheat")).toArray()) {
         const QJsonObject o = v.toObject();
