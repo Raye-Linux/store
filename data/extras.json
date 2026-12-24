@@ -647,9 +647,9 @@
             ],
             "desktop": "org.xylarblox.XylarBlox.desktop",
             "package": "xylarblox",
-            "version": "0.53.2",
-            "url": "https://github.com/XylarBloxHQ/XylarBlox/releases/download/v0.53.2/XylarBlox-v0.53.2-amd64.deb",
-            "sha256": "a449bc10031bfcbf20282e48034dda7b67d1692dc652b3447a9915cde8dcfe33",
+            "version": "0.53.3",
+            "url": "https://github.com/XylarBloxHQ/XylarBlox/releases/download/v0.53.3/XylarBlox-v0.53.3-amd64.deb",
+            "sha256": "5f0c36d2d7da33404ecf3d9cba9b1879241914060932e5961dd9a296006cc39c",
             "categories": [
                 "Game"
             ],
