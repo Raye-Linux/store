@@ -1,3 +1,11 @@
+raye-store (2.0.10) resolute; urgency=medium
+
+  * A Windows program whose folder you deleted can be uninstalled again.
+  * A Windows program that has no silent uninstaller opens its own
+    uninstaller, instead of being refused.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 24 Dec 2026 08:14:14 +0000
+
 raye-store (2.0.9) resolute; urgency=medium
 
   * Raye .NET Desktop is listed in the Store, so it can be found, installed
