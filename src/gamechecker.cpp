@@ -118,6 +118,14 @@ void GameChecker::fetch(const QUrl &url, const QString &file, std::function<bool
     });
 }
 
+QString GameChecker::shownDate(const QDate &date, const QString &format)
+{
+    QString shown = QLocale().toString(date, format);
+    if (shown.endsWith(QLatin1Char('.')))
+        shown.chop(1);
+    return shown;
+}
+
 QVariantMap GameChecker::answer(const QString &name) const
 {
     const GameAnswer a = m_data.answer(name);
@@ -125,7 +133,7 @@ QVariantMap GameChecker::answer(const QString &name) const
     for (const GameSource &s : a.sources)
         sources << QVariantMap{{QStringLiteral("name"), s.name}, {QStringLiteral("url"), s.url},
                                {QStringLiteral("licence"), s.licence},
-                               {QStringLiteral("checked"), QLocale().toString(s.checked, i18nc("@info a date format, as in 23 December 2026", "d MMMM yyyy"))}};
+                               {QStringLiteral("checked"), shownDate(s.checked, i18nc("@info a date format, as in 23 December 2026", "d MMMM yyyy"))}};
     return {{QStringLiteral("verdict"), a.verdict}, {QStringLiteral("title"), a.title},
             {QStringLiteral("headline"), a.headline}, {QStringLiteral("detail"), a.detail},
             {QStringLiteral("change"), a.change}, {QStringLiteral("sources"), sources}};

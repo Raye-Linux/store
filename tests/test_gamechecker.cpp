@@ -33,6 +33,13 @@ class TestGameChecker : public QObject
     static QString verdict(const GameChecker &c, const char *name) { return c.answer(QString::fromUtf8(name)).value(u"verdict"_s).toString(); }
 
 private Q_SLOTS:
+    void aDateNeverEndsWithADot()
+    {
+        // the sentence around it ends with one: Hungarian writes "2026. november 1."
+        const QString shown = GameChecker::shownDate(QDate(2026, 11, 1), QString::fromUtf8("yyyy. M d."));
+        QCOMPARE(shown, QString::fromUtf8("2026. 11 1"));
+    }
+
     void withoutANetworkTheShippedCopyAnswers()
     {
         QTemporaryDir dir;

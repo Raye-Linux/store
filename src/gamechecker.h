@@ -35,6 +35,9 @@ public:
     QStringList installed() const { return installedSteamGames(m_places.home); }
     int revision() const { return m_revision; }
 
+    // a date as a sentence takes it: the sentence brings its own full stop
+    static QString shownDate(const QDate &date, const QString &format);
+
     Q_INVOKABLE QVariantMap answer(const QString &name) const;
     Q_INVOKABLE QStringList suggest(const QString &typed) const { return m_data.suggest(typed, 8); }
     // fetches what is older than a week

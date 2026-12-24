@@ -21,6 +21,9 @@ PageScroll {
 
     GameChecker { id: checker }
 
+    // a name can be typed as soon as the page opens
+    Component.onCompleted: Qt.callLater(field.forceActiveFocus)
+
     ColumnLayout {
         Layout.fillWidth: true
         spacing: Theme.s2
