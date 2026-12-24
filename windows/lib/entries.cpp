@@ -13,6 +13,7 @@
 #include <QSaveFile>
 #include <QSet>
 #include <QStandardPaths>
+#include <QStringEncoder>
 
 namespace RayeWindows {
 
@@ -671,6 +672,62 @@ QString silentCommand(const Space &space, const UninstallEntry &e)
     return {};
 }
 
+namespace {
+
+const QString kForgetFile = QStringLiteral("/drive_c/windows/temp/raye-forget.reg");
+
+// The folder of the program was thrown away: its uninstaller is not there,
+// nor any program beside it. Only the note in the registry is left.
+bool deletedByHand(const Space &space, const UninstallEntry &e)
+{
+    const QString program = expandWindowsVars(commandProgram(uninstallCommand(e)), windowsUser(space));
+    static const QRegularExpression onDriveC(QStringLiteral("^c:\\\\.+\\\\[^\\\\]+[.]exe$"), QRegularExpression::CaseInsensitiveOption);
+    if (!onDriveC.match(program).hasMatch() || !toUnixPath(space, program).isEmpty())
+        return false;
+    // a folder moved to another disk, and linked back, is not deleted: the
+    // disk may only be away
+    QString folderHere = space.path + QStringLiteral("/drive_c");
+    for (const QString &part : program.mid(3).split(QLatin1Char('\\'), Qt::SkipEmptyParts)) {
+        for (const QFileInfo &f : QDir(folderHere).entryInfoList(QDir::AllEntries | QDir::NoDotAndDotDot | QDir::Hidden | QDir::System)) {
+            if (f.fileName().compare(part, Qt::CaseInsensitive) != 0)
+                continue;
+            if (f.isSymLink())
+                return false;
+            folderHere = f.filePath();
+            break;
+        }
+    }
+    for (const QString &folder : {program.section(QLatin1Char('\\'), 0, -2), e.installLocation}) {
+        const QString path = toUnixPath(space, folder);
+        if (!path.isEmpty() && !QDir(path).entryList({QStringLiteral("*.exe")}, QDir::Files).isEmpty())
+            return false;
+    }
+    return true;
+}
+
+// what takes that note out: regedit with a file, as a key's name can hold
+// anything a command line cannot
+QString forgetCommand(const Space &space, const UninstallEntry &e)
+{
+    static const QRegularExpression control(QStringLiteral("[\\x00-\\x1f]"));
+    const QString file = space.path + kForgetFile;
+    // written in the space, never through a link out of it
+    if (e.key.isEmpty() || e.key.contains(control) || !QDir().mkpath(QFileInfo(file).path())
+        || !unredirectedDirectory(QFileInfo(file).path()))
+        return {};
+    const QString top = e.view == QLatin1String("user") ? QStringLiteral("HKEY_CURRENT_USER\\Software")
+        : e.view == QLatin1String("32")                 ? QStringLiteral("HKEY_LOCAL_MACHINE\\Software\\Wow6432Node")
+                                                        : QStringLiteral("HKEY_LOCAL_MACHINE\\Software");
+    const QString text = QStringLiteral("Windows Registry Editor Version 5.00\r\n\r\n[-") + top
+        + QStringLiteral("\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\") + e.key + QStringLiteral("]\r\n");
+    const QByteArray utf16 = QStringEncoder(QStringEncoder::Utf16LE, QStringEncoder::Flag::WriteBom)(text);
+    if (!writeFile(file, utf16, QFileDevice::ReadOwner | QFileDevice::WriteOwner))
+        return {};
+    return QStringLiteral("C:\\windows\\regedit.exe /S C:\\windows\\temp\\raye-forget.reg");
+}
+
+} // namespace
+
 Uninstall uninstallProgram(const QString &root, const QString &slug, const QString &key,
                            const EntryPaths &paths, QString *name)
 {
@@ -715,9 +772,15 @@ Uninstall uninstallProgram(const QString &root, const QString &slug, const QStri
         return Uninstall::NotRemovable;
     if (uninstallCommand(e).isEmpty())
         return Uninstall::NoCommand;
-    const QString command = silentCommand(space, e);
+    // an uninstaller with no known quiet switch asks its own questions
+    QString command = silentCommand(space, e);
     if (command.isEmpty())
-        return Uninstall::ManualOnly;
+        command = uninstallCommand(e);
+    const bool forgotten = deletedByHand(space, e);
+    if (forgotten)
+        command = forgetCommand(space, e);
+    if (command.isEmpty())
+        return Uninstall::CleanupFailed;
 
     QStringList args = {QStringLiteral("--space"), slug, QStringLiteral("--uninstall"), command,
                         QStringLiteral("--name"), e.name};
@@ -734,6 +797,8 @@ Uninstall uninstallProgram(const QString &root, const QString &slug, const QStri
     if (!runner.waitForStarted(30000))
         return Uninstall::RunnerFailed;
     runner.waitForFinished(-1); // uninstallers take as long as they take
+    if (forgotten)
+        QFile::remove(space.path + kForgetFile);
     if (runner.exitStatus() != QProcess::NormalExit)
         return Uninstall::RunnerFailed;
 
