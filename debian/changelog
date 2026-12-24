@@ -1,3 +1,11 @@
+raye-store (2.1.0~dev4) resolute; urgency=medium
+
+  * A Windows program whose folder you deleted can be uninstalled again.
+  * A Windows program that has no silent uninstaller opens its own
+    uninstaller, instead of being refused.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 24 Dec 2026 03:09:17 +0000
+
 raye-store (2.1.0~dev3) resolute; urgency=medium
 
   * With Sober installed, Roblox links keep opening in Sober when Nightcap is
