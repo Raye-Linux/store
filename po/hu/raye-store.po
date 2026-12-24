@@ -3255,3 +3255,8 @@ msgstr "Egy módosítással működik"
 msgctxt "@info a date format, as in 23 December 2026"
 msgid "d MMMM yyyy"
 msgstr "yyyy. MMMM d."
+
+# Machine translation (2026-12), please review.
+msgctxt "@info source of an answer"
+msgid "ProtonDB player reports"
+msgstr "ProtonDB-játékosjelentések"

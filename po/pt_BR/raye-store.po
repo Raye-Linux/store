@@ -1861,3 +1861,8 @@ msgstr "Funciona com um ajuste"
 msgctxt "@info a date format, as in 23 December 2026"
 msgid "d MMMM yyyy"
 msgstr "d 'de' MMMM 'de' yyyy"
+
+# Machine translation (2026-12), please review.
+msgctxt "@info source of an answer"
+msgid "ProtonDB player reports"
+msgstr "Relatos de jogadores no ProtonDB"
