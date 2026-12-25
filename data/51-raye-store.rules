@@ -18,7 +18,8 @@ polkit.addRule(function (action, subject) {
         action.id.indexOf("org.freedesktop.Flatpak.runtime-") === 0 ||
         action.id == "org.freedesktop.packagekit.package-install" ||
         action.id == "org.freedesktop.packagekit.package-remove" ||
-        action.id == "org.raye.store.extra")        // apps Raye offers itself
+        action.id == "org.raye.store.extra" ||      // apps Raye offers itself
+        action.id == "org.raye.store.extra-remove")
         return polkit.Result.YES;
     return polkit.Result.NOT_HANDLED;
 });
