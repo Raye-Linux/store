@@ -1,3 +1,12 @@
+raye-store (2.1.0~dev8) resolute; urgency=medium
+
+  * The Store follows the look chosen in Settings: colors, corners, borders
+    and buttons.
+  * There is no light around the control that has the keyboard; the frame
+    stays.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 25 Dec 2026 12:38:33 +0000
+
 raye-store (2.1.0~dev7) resolute; urgency=medium
 
   * Canva for Linux and XylarBlox are not in the Store for now. A program made
