@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Each command of raye-store-extra has one polkit action of its own."""
 import pathlib
+import re
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -22,7 +23,14 @@ class HelperRules(unittest.TestCase):
             self.actions[command] = action.get("id")
 
     def test_every_command_has_its_action(self):
-        self.assertEqual(set(self.actions), {"install", "remove", "update-all"} | ASKS)
+        self.assertEqual(set(self.actions), {"install", "remove", "update", "update-all"} | ASKS)
+
+    def test_every_command_the_store_sends_has_its_action(self):
+        code = (REPO / "src/installer.cpp").read_text(encoding="utf-8")
+        line = next(x for x in code.splitlines() if 'QLatin1String("raye") && (verb' in x)
+        sent = set(re.findall(r'verb == QLatin1String\("([a-z-]+)"\)', line))
+        self.assertEqual(sent, {"install", "remove", "update"})
+        self.assertLessEqual(sent, set(self.actions))
 
     def test_the_rules_let_only_the_others_through(self):
         rules = (REPO / "data/51-raye-store.rules").read_text(encoding="utf-8")
