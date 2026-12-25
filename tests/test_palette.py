@@ -19,7 +19,10 @@ OLD = ["130e1f", "f3eaff", "b9a8d6", "f6f3fb", "1a1028", "574a6d"]
 
 def color(name):
     m = re.search(r"readonly property color %s:\s*(.+)" % name, THEME)
-    return m.group(1).strip()
+    value = m.group(1).strip()
+    # a look may bring its own value; what counts here is the one of Raye
+    own = re.fullmatch(r"_over\.\w+ \?\? \((.+)\)", value)
+    return own.group(1) if own else value
 
 
 class Palette(unittest.TestCase):
