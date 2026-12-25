@@ -13,7 +13,12 @@ T.Button {
     // one of the Store's glyphs, before the text
     property string glyph
     property real glyphSize: 16
-    property color textColor: !enabled ? Theme.textDisabled
+    // the glossy key of a look that has one; a button without a fill gets
+    // it only under the pointer
+    readonly property var face: Theme.glossy && !(subtle && !(showHover || showPressed))
+                                ? Theme.face(accent, enabled, showHover, showPressed) : null
+    property color textColor: face ? face.text
+                            : !enabled ? Theme.textDisabled
                             : accent ? Theme.textOnAccent
                             : down ? Theme.textSecondary : Theme.text
 
@@ -85,6 +90,11 @@ T.Button {
             border.color: Theme.strokeControl
             Behavior on color { ColorAnimation { duration: Theme.durationFaster } }
         }
+        Loader {
+            active: control.face !== null
+            anchors.fill: parent
+            sourceComponent: GlossFace { face: control.face }
+        }
         // the elevation edge: a darker bottom line on a plain button,
         // a lit top line on the accent one
         Item {
@@ -92,7 +102,7 @@ T.Button {
             height: 1
             y: control.accent ? 0 : parent.height - 1
             clip: true
-            visible: control.enabled && !control.showPressed && !control.subtle
+            visible: control.enabled && !control.showPressed && !control.subtle && !control.face
             Rectangle {
                 width: parent.width
                 height: Theme.radiusControl * 2

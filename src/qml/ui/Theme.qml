@@ -32,7 +32,9 @@ QtObject {
     readonly property bool day: !night
 
     // --- accent -------------------------------------------------------
-    readonly property color accent: _scheme.accent
+    // a look may bring its own accent; one the person chose stays
+    readonly property color accent: _over.accent && !_lookReader.accentChosen && Qt.colorEqual(_scheme.accent, "#7b3cff")
+                                    ? _over.accent : _scheme.accent
     readonly property bool defaultAccent: Qt.colorEqual(accent, "#7b3cff")
     readonly property var _accent: defaultAccent ? (night ? _nightAccent : _dayAccent)
                                                  : deriveAccent(accent, night)
@@ -53,24 +55,25 @@ QtObject {
     // --- surfaces ------------------------------------------------------
     // The window: bg.base, see-through over the blurred wallpaper when
     // the window gets blur (90 % Night, 88 % Day), opaque otherwise.
-    readonly property color backdrop: night ? "#e6141318" : "#e0f5f4f7"
-    readonly property color backdropSolid: night ? "#141318" : "#f5f4f7"
+    readonly property color backdrop: _over.bgBase ? Qt.alpha(_over.bgBase, night ? 0.90 : 0.88)
+                                                   : night ? "#e6141318" : "#e0f5f4f7"
+    readonly property color backdropSolid: _over.bgBase ?? (night ? "#141318" : "#f5f4f7")
     // nav pane and side areas
-    readonly property color paneSolid: night ? "#100f13" : "#eeedf1"
+    readonly property color paneSolid: _over.bgSecondary ?? (night ? "#100f13" : "#eeedf1")
     // the content area beside the nav pane (bg.layer)
-    readonly property color layer: night ? "#08ffffff" : "#99ffffff"
-    readonly property color layerSolid: night ? "#1b1a1f" : "#fbfbfc"
+    readonly property color layer: _over.bgLayer ?? (night ? "#08ffffff" : "#99ffffff")
+    readonly property color layerSolid: _over.bgLayerSolid ?? (night ? "#1b1a1f" : "#fbfbfc")
     // settings cards (bg.card, bg.card.hover; pressed one step back)
-    readonly property color card: night ? "#0dffffff" : "#d9ffffff"
-    readonly property color cardSolid: night ? "#212026" : "#ffffff"
-    readonly property color cardHover: night ? "#14ffffff" : "#f7f7f9"
+    readonly property color card: _over.bgCard ?? (night ? "#0dffffff" : "#d9ffffff")
+    readonly property color cardSolid: _over.bgCardSolid ?? (night ? "#212026" : "#ffffff")
+    readonly property color cardHover: _over.bgCardHover ?? (night ? "#14ffffff" : "#f7f7f9")
     readonly property color cardSolidHover: night ? "#28272d" : "#f7f7f9"
     readonly property color cardPressed: night ? "#09ffffff" : "#f2f1f4"
-    readonly property color cardBorder: night ? "#33000000" : "#1217151c"
+    readonly property color cardBorder: _over.strokeCard ?? (night ? "#33000000" : "#1217151c")
     // the 1 px lit top edge of a card, Night only (Day has its shadow)
     readonly property color cardTopEdge: night ? "#0fffffff" : "transparent"
     // popups, combo lists, dialogs: the highest solid layer
-    readonly property color flyout: night ? "#211f26" : "#ffffff"
+    readonly property color flyout: _over.menuFill ?? (night ? "#211f26" : "#ffffff")
     readonly property color flyoutFooter: night ? "#1a191f" : "#f5f4f7"
     // behind a dialog
     readonly property color smoke: night ? "#66000000" : "#4c17151c"
@@ -81,15 +84,15 @@ QtObject {
     readonly property color controlPressed: night ? "#0affffff" : "#f2f1f4"
     readonly property color controlDisabled: night ? "#1c1b20" : "#f2f1f4"
     readonly property color inputActive: night ? "#100f13" : "#ffffff"
-    readonly property color subtleHover: night ? "#0fffffff" : "#0a17151c"
-    readonly property color subtlePressed: night ? "#0affffff" : "#0617151c"
-    readonly property color subtleSelected: night ? "#17ffffff" : "#0f17151c"
-    readonly property color strokeControl: night ? "#12ffffff" : "#1417151c"
-    readonly property color strokeControlBottom: night ? "#0affffff" : "#2917151c"
+    readonly property color subtleHover: _over.fillSubtleHover ?? (night ? "#0fffffff" : "#0a17151c")
+    readonly property color subtlePressed: _over.fillSubtlePressed ?? (night ? "#0affffff" : "#0617151c")
+    readonly property color subtleSelected: _over.fillSubtleSelected ?? (night ? "#17ffffff" : "#0f17151c")
+    readonly property color strokeControl: _over.strokeControl ?? (night ? "#12ffffff" : "#1417151c")
+    readonly property color strokeControlBottom: _over.strokeControlBottom ?? (night ? "#0affffff" : "#2917151c")
     // checkbox, radio, toggle and slider rails at rest: 3:1 on any layer
     readonly property color strokeStrong: night ? "#8b8893" : "#85828d"
-    readonly property color strokeSurface: night ? "#17ffffff" : "#1a17151c"
-    readonly property color divider: night ? "#14ffffff" : "#1417151c"
+    readonly property color strokeSurface: _over.menuBorder ?? (night ? "#17ffffff" : "#1a17151c")
+    readonly property color divider: _over.strokeDivider ?? (night ? "#14ffffff" : "#1417151c")
 
     // --- text ----------------------------------------------------------
     readonly property color text: night ? "#f1f0f4" : "#17151c"
@@ -153,17 +156,34 @@ QtObject {
             return null
         }
     }
-    function rounded(own) {
-        return shapes.corners === undefined ? own : Math.round(own * shapes.corners / 100)
+    // The look every Raye program follows (Settings > Personalization), from
+    // the look's own file: only what differs from Raye. The default look has
+    // no file and reads nothing. Both are writable for the tests.
+    property string forceLook: ""
+    readonly property string look: forceLook !== "" ? forceLook : _lookReader ? _lookReader.look : "windows11"
+    property var _over: _lookReader && look !== "windows11" ? _lookReader.values(look, night) : ({})
+    // glossy keys, or null for flat ones: { stops, border, light, text }
+    readonly property bool glossy: _over.faceRest !== undefined
+    function face(primary, enabled, hovered, pressed) {
+        if (!glossy)
+            return null
+        const name = !enabled ? "faceDisabled" : pressed ? "facePressed" : hovered ? "faceHover" : primary ? "faceDefault" : "faceRest"
+        return _over[name] ?? _over.faceRest
+    }
+    // corners: the person's choice, then the look's, then the Store's own
+    function rounded(own, name) {
+        if (shapes.corners !== undefined)
+            return Math.round(own * shapes.corners / 100)
+        return _over[name] ?? (look === "windows10" ? 0 : own)
     }
     function sized(usual, compact, roomy) {
         return shapes.density === "compact" ? compact : shapes.density === "roomy" ? roomy : usual
     }
 
-    readonly property real radiusControl: rounded(6)        // buttons, fields, chips' inner shapes
-    readonly property real radiusCard: rounded(8)           // cards, tiles, screenshots
-    readonly property real radiusHero: rounded(12)          // the hero and big artwork
-    readonly property real radiusSmall: rounded(2)          // progress, rating bars
+    readonly property real radiusControl: rounded(6, "radiusControl")        // buttons, fields, chips' inner shapes
+    readonly property real radiusCard: rounded(8, "radiusCard")           // cards, tiles, screenshots
+    readonly property real radiusHero: rounded(12, "radiusCard")          // the hero and big artwork
+    readonly property real radiusSmall: rounded(2, "radiusSmall")          // progress, rating bars
 
     readonly property int controlHeight: sized(32, 28, 36)
     readonly property int controlMinWidth: 120     // Get, Open, Install
@@ -173,7 +193,7 @@ QtObject {
     readonly property int railItemWidth: 78
     readonly property int railItemHeight: 58
     readonly property int railIcon: 22
-    readonly property int pillWidth: 3
+    readonly property int pillWidth: _over.sizePillWidth ?? 3
     readonly property int pillHeight: 16
     readonly property int progressHeight: 4
     readonly property int contentPadding: 32       // page edges next to the rail
