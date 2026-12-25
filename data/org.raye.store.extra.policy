@@ -60,6 +60,34 @@
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/raye-store-extra</annotate>
     <annotate key="org.freedesktop.policykit.exec.argv1">remove</annotate>
   </action>
+  <!-- the Update button of one app -->
+  <action id="org.raye.store.extra-update-one">
+    <description>Update the apps offered by Raye</description>
+    <description xml:lang="fr">Mettre à jour les applications proposées par Raye</description>
+    <description xml:lang="es">Actualizar las aplicaciones que ofrece Raye</description>
+    <description xml:lang="de">Die von Raye angebotenen Apps aktualisieren</description>
+    <description xml:lang="pt_BR">Atualizar os aplicativos oferecidos pelo Raye</description>
+    <description xml:lang="it">Aggiorna le app offerte da Raye</description>
+    <description xml:lang="ru">Обновить приложения, предлагаемые Raye</description>
+    <description xml:lang="uk">Оновити програми, які пропонує Raye</description>
+    <description xml:lang="hu">A Raye által kínált alkalmazások frissítése</description>
+    <message>Updating these apps needs your permission</message>
+    <message xml:lang="fr">Mettre à jour ces applications demande votre autorisation</message>
+    <message xml:lang="es">Para actualizar estas aplicaciones se necesita tu permiso</message>
+    <message xml:lang="de">Zum Aktualisieren dieser Apps ist Ihre Erlaubnis erforderlich</message>
+    <message xml:lang="pt_BR">Atualizar estes aplicativos exige sua permissão</message>
+    <message xml:lang="it">Per aggiornare queste app serve la tua autorizzazione</message>
+    <message xml:lang="ru">Для обновления этих приложений требуется ваше разрешение</message>
+    <message xml:lang="uk">Для оновлення цих програм потрібен ваш дозвіл</message>
+    <message xml:lang="hu">Ezen alkalmazások frissítéséhez engedély szükséges</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/raye-store-extra</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">update</annotate>
+  </action>
   <!-- the daily update of the apps Raye offers that are installed, to the
        version Raye signed: allowed for the sudo group by 51-raye-store.rules,
        also outside the session -->

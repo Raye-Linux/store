@@ -19,7 +19,8 @@ polkit.addRule(function (action, subject) {
         action.id == "org.freedesktop.packagekit.package-install" ||
         action.id == "org.freedesktop.packagekit.package-remove" ||
         action.id == "org.raye.store.extra" ||      // apps Raye offers itself
-        action.id == "org.raye.store.extra-remove")
+        action.id == "org.raye.store.extra-remove" ||
+        action.id == "org.raye.store.extra-update-one")
         return polkit.Result.YES;
     return polkit.Result.NOT_HANDLED;
 });
