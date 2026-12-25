@@ -40,8 +40,8 @@ class Palette(unittest.TestCase):
         self.assertEqual(color("text"), 'night ? "#f1f0f4" : "#17151c"')
         self.assertEqual(color("textSecondary"), 'night ? "#b5b3bc" : "#54525b"')
 
-    def test_glow_is_the_accent(self):
-        self.assertEqual(color("glow"), "Qt.alpha(accent, night ? 0.22 : 0.14)")
+    def test_nothing_glows(self):
+        self.assertEqual(color("glow"), '"transparent"')
         self.assertEqual(color("accentGlowEnd"), "accent")
         self.assertNotIn("brandMagenta", color("subtleSelected"))
 

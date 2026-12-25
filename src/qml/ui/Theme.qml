@@ -49,8 +49,8 @@ QtObject {
     // The far end of the accent gradient (nav pill, toggles, focus glow):
     // the accent itself, so those read as one flat colour
     readonly property color accentGlowEnd: accent
-    // the soft light around focused and primary things
-    readonly property color glow: Qt.alpha(accent, night ? 0.22 : 0.14)
+    // no light around focused and primary things: their own lines show them
+    readonly property color glow: "transparent"
 
     // --- surfaces ------------------------------------------------------
     // The window: bg.base, see-through over the blurred wallpaper when
