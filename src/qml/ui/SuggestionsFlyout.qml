@@ -22,7 +22,7 @@ Item {
         radius: Theme.radiusCard
         color: Theme.flyout
         border.width: 1
-        border.color: Theme.strokeSurface
+        border.color: Theme.strokeFlyout
 
         Column {
             id: list

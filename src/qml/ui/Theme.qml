@@ -91,7 +91,9 @@ QtObject {
     readonly property color strokeControlBottom: _over.strokeControlBottom ?? (night ? "#0affffff" : "#2917151c")
     // checkbox, radio, toggle and slider rails at rest: 3:1 on any layer
     readonly property color strokeStrong: night ? "#8b8893" : "#85828d"
-    readonly property color strokeSurface: _over.menuBorder ?? (night ? "#17ffffff" : "#1a17151c")
+    readonly property color strokeSurface: _over.strokeCard ?? (night ? "#17ffffff" : "#1a17151c")
+    // around menus and lists over the page
+    readonly property color strokeFlyout: _over.menuBorder ?? strokeSurface
     readonly property color divider: _over.strokeDivider ?? (night ? "#14ffffff" : "#1417151c")
 
     // --- text ----------------------------------------------------------
