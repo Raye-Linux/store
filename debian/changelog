@@ -1,3 +1,9 @@
+raye-store (2.1.0~dev10) resolute; urgency=medium
+
+  * Updating one app that Raye offers has its own permission.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 25 Dec 2026 17:33:00 +0000
+
 raye-store (2.1.0~dev9) resolute; urgency=medium
 
   * Installing and removing an app that Raye offers each have their own
