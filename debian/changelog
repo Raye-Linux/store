@@ -1,3 +1,11 @@
+raye-store (2.1.0~dev7) resolute; urgency=medium
+
+  * Canva for Linux and XylarBlox are not in the Store for now. A program made
+    by one person no longer updates by itself: each new version is looked at
+    first.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 25 Dec 2026 05:41:31 +0000
+
 raye-store (2.1.0~dev6) resolute; urgency=medium
 
   * Canva for Linux and XylarBlox (Roblox and Roblox Studio) are in the
