@@ -203,12 +203,13 @@ QtObject {
              : when.toLocaleDateString(Qt.locale(), i18nc("@info date format, Qt syntax", "MMMM d, yyyy"))
     }
 
-    // a branding colour for a card's tile, or the Raye violet
+    // a branding colour for a card's tile, or the Raye violet; in another
+    // look, the colour of that look
     function brand(app) {
         if (app && app.brandDark && app.brandDark !== "")
             return app.brandDark
         if (app && app.brandLight && app.brandLight !== "")
             return app.brandLight
-        return "#7b3cff"
+        return Theme.look === "windows11" ? "#7b3cff" : Theme.accent
     }
 }
