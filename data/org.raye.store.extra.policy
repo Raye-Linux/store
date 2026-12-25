@@ -4,6 +4,8 @@
 <policyconfig>
   <!-- Machine translation (2026-12), please review. -->
   <vendor>Raye Linux</vendor>
+  <!-- every action here names its command (argv1): pkexec takes the first
+       action that fits, and one without a command would fit them all -->
   <action id="org.raye.store.extra">
     <description>Install or remove an app offered by Raye</description>
     <description xml:lang="fr">Installer ou désinstaller une application proposée par Raye</description>
@@ -29,6 +31,34 @@
       <allow_active>auth_admin_keep</allow_active>
     </defaults>
     <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/raye-store-extra</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">install</annotate>
+  </action>
+  <action id="org.raye.store.extra-remove">
+    <description>Install or remove an app offered by Raye</description>
+    <description xml:lang="fr">Installer ou désinstaller une application proposée par Raye</description>
+    <description xml:lang="es">Instalar o quitar una aplicación que ofrece Raye</description>
+    <description xml:lang="de">Eine von Raye angebotene App installieren oder entfernen</description>
+    <description xml:lang="pt_BR">Instalar ou remover um aplicativo oferecido pelo Raye</description>
+    <description xml:lang="it">Installa o rimuovi un'app offerta da Raye</description>
+    <description xml:lang="ru">Установить или удалить приложение, предлагаемое Raye</description>
+    <description xml:lang="uk">Установити або видалити програму, яку пропонує Raye</description>
+    <description xml:lang="hu">A Raye által kínált alkalmazás telepítése vagy eltávolítása</description>
+    <message>Installing or removing this app needs your permission</message>
+    <message xml:lang="fr">Installer ou désinstaller cette application demande votre autorisation</message>
+    <message xml:lang="es">Para instalar o quitar esta aplicación se necesita tu permiso</message>
+    <message xml:lang="de">Zum Installieren oder Entfernen dieser App ist Ihre Erlaubnis erforderlich</message>
+    <message xml:lang="pt_BR">Instalar ou remover este aplicativo exige sua permissão</message>
+    <message xml:lang="it">Per installare o rimuovere questa app serve la tua autorizzazione</message>
+    <message xml:lang="ru">Для установки или удаления этого приложения требуется ваше разрешение</message>
+    <message xml:lang="uk">Для встановлення або видалення цієї програми потрібен ваш дозвіл</message>
+    <message xml:lang="hu">Az alkalmazás telepítéséhez vagy eltávolításához engedély szükséges</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/raye-store-extra</annotate>
+    <annotate key="org.freedesktop.policykit.exec.argv1">remove</annotate>
   </action>
   <!-- the daily update of the apps Raye offers that are installed, to the
        version Raye signed: allowed for the sudo group by 51-raye-store.rules,
