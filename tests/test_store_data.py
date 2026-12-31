@@ -165,6 +165,20 @@ class TestExtras(unittest.TestCase):
         self.assertEqual(app["icon"], "/usr/share/raye-store/icons/horizon.png")
         self.assertTrue((DATA / "icons" / "horizon.png").is_file())
 
+    def test_xylarblox_says_first_what_roblox_can_do(self):
+        # the first line of the description stands beside the Install button
+        found = [a for a in extras() if a["id"] == "org.xylarblox.XylarBlox"]
+        self.assertEqual(len(found), 1)
+        words = found[0]["description"]
+        first = {code: text.split("</p>")[0] for code, text in words.items()}
+        self.assertEqual(first["en"], "<p>Roblox can close an account that uses a modified client.")
+        self.assertEqual(first["fr"], "<p>Roblox peut fermer un compte qui utilise un client modifié.")
+        for code, text in first.items():
+            with self.subTest(code):
+                self.assertIn("Roblox", text)
+                self.assertNotIn("XylarBlox", text)
+                self.assertEqual(words[code].count("<p>"), 3)
+
     def test_only_known_projects_update_themselves(self):
         # what follows "updates" installs as administrator without anybody at
         # Raye looking at it: only the projects of this list (CONTRIBUTING.md)
