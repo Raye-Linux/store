@@ -1,3 +1,10 @@
+raye-store (2.1.8) UNRELEASED; urgency=medium
+
+  * Claude and ChatGPT for Linux, from their makers' own packages. Their setup
+    adds the maker's source of updates, and the Store installs updates from it.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 31 Dec 2026 22:00:00 +0000
+
 raye-store (2.1.7) resolute; urgency=medium
 
   * Apps such as TeamViewer, which add their maker's source of updates, get
