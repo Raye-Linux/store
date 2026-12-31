@@ -150,24 +150,6 @@ class TestExtras(unittest.TestCase):
         self.assertEqual(app["updates"], {"github": "anomalyco/opencode",
                                           "asset": "opencode-desktop-linux-amd64.deb"})
 
-    def test_claude_and_chatgpt_are_pinned_official_packages(self):
-        apps = {app["id"]: app for app in extras()}
-        claude = apps["com.anthropic.Claude"]
-        self.assertEqual(claude["package"], "claude-desktop")
-        self.assertEqual(claude["version"], "20.10192.1")
-        self.assertEqual(claude["desktop"], "com.anthropic.Claude.desktop")
-        self.assertTrue(claude["url"].startswith(
-            "https://downloads.claude.ai/claude-desktop/apt/stable/pool/"))
-        self.assertRegex(claude["sha256"], r"^[0-9a-f]{64}$")
-
-        chatgpt = apps["com.openai.ChatGPT"]
-        self.assertEqual(chatgpt["package"], "chatgpt")
-        self.assertEqual(chatgpt["version"], "26.1218.102019")
-        self.assertEqual(chatgpt["desktop"], "chatgpt.desktop")
-        self.assertTrue(chatgpt["url"].startswith(
-            "https://persistent.oaistatic.com/codex-app-prod/linux/deb/pool/"))
-        self.assertRegex(chatgpt["sha256"], r"^[0-9a-f]{64}$")
-
     def test_horizon_comes_as_its_appimage(self):
         horizon = [a for a in extras() if a["id"] == "dev.playhorizon.Horizon"]
         self.assertEqual(len(horizon), 1)

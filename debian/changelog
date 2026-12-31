@@ -1,7 +1,5 @@
-raye-store (2.1.6) resolute; urgency=medium
+raye-store (2.1.7) resolute; urgency=medium
 
-  * Claude and ChatGPT for Linux, from their makers' own packages. Their setup
-    adds the maker's source of updates, and the Store installs updates from it.
   * Apps such as TeamViewer, which add their maker's source of updates, get
     those updates again.
   * Downloads up to 2 GB, under a name of our own: some servers refuse the
