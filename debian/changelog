@@ -1,4 +1,4 @@
-raye-store (2.1.6~dev1) UNRELEASED; urgency=medium
+raye-store (2.1.6) resolute; urgency=medium
 
   * Claude and ChatGPT for Linux, from their makers' own packages. Their setup
     adds the maker's source of updates, and the Store installs updates from it.
@@ -6,8 +6,9 @@ raye-store (2.1.6~dev1) UNRELEASED; urgency=medium
     those updates again.
   * Downloads up to 2 GB, under a name of our own: some servers refuse the
     usual one.
+  * Russian and Ukrainian texts.
 
- -- techoraye <techoraye@users.noreply.github.com>  Thu, 31 Dec 2026 10:50:00 +0000
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 31 Dec 2026 18:10:00 +0000
 
 raye-store (2.1.5) resolute; urgency=medium
 
