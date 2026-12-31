@@ -155,7 +155,7 @@ class TestExtras(unittest.TestCase):
         claude = apps["com.anthropic.Claude"]
         self.assertEqual(claude["package"], "claude-desktop")
         self.assertEqual(claude["version"], "20.10192.1")
-        self.assertEqual(claude["desktop"], "claude-desktop.desktop")
+        self.assertEqual(claude["desktop"], "com.anthropic.Claude.desktop")
         self.assertTrue(claude["url"].startswith(
             "https://downloads.claude.ai/claude-desktop/apt/stable/pool/"))
         self.assertRegex(claude["sha256"], r"^[0-9a-f]{64}$")

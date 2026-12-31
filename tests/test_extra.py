@@ -95,6 +95,21 @@ class TestExtra(unittest.TestCase):
             rse.download("https://x/a.deb", GOOD, tmp, FakeOpener(PAYLOAD, length=False), report=lines.append)
         self.assertEqual(lines, [f"bytes {len(PAYLOAD)} 0"])
 
+    def test_download_names_the_store(self):
+        asked = []
+
+        class Watching(FakeOpener):
+            def open(self, request, timeout=0):
+                asked.append(request)
+                return super().open(request, timeout)
+        with tempfile.TemporaryDirectory() as tmp:
+            rse.download("https://x/a.deb", GOOD, tmp, Watching(PAYLOAD))
+        self.assertEqual(asked[0].full_url, "https://x/a.deb")
+        self.assertEqual(asked[0].get_header("User-agent"), "raye-store/1.0")
+
+    def test_every_app_of_the_catalog_fits(self):
+        self.assertGreater(rse.MAX_SIZE, 540_888_730)       # ChatGPT 26.1218.102019
+
     def test_announced_size_too_large(self):
         class Huge(FakeOpener):
             def open(self, url, timeout=0):

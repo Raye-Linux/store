@@ -291,6 +291,28 @@ class WindowsUpdates(unittest.TestCase):
                 helper(cat, preview=preview)
                 self.assertEqual(preview, [])
 
+    def test_an_app_of_the_catalog_still_updates_from_its_makers_repository(self):
+        from unittest.mock import patch
+        helper = runpy.run_path(str(SRC / "raye-store-extra"))["update_all"]
+        app = dict(package="chatgpt", version="1.0", sha256="a" * 64, url="https://example.org/a")
+        with tempfile.TemporaryDirectory() as tmp:
+            cat = pathlib.Path(tmp, "catalog")
+            st = pathlib.Path(tmp, "state.json")
+            st.write_text(json.dumps({"storeApps": [{"name": "chatgpt", "from": "1.0", "to": "1.1"}]}))
+            for installed, entry, expected in (
+                    ("1.0", app, [("chatgpt", "1.0", "1.1")]),                      # the maker has a newer one
+                    ("0.9", app, [("chatgpt", "0.9", "1.0")]),                      # the catalog has one: once, not twice
+                    ("1.0", dict(app, updates={"github": "a/b", "asset": "c"}), []),    # follows its releases instead
+                    ("1.1", app, [])):
+                cat.write_text(json.dumps({"apps": [entry]}))
+                with self.subTest(installed=installed, entry=entry), \
+                        patch.dict(helper.__globals__, signed_updates=lambda: {}, installed_version=lambda p: installed,
+                                   compare_versions=lambda a, b: (a > b) - (a < b), github_newest=lambda a, t, r: t,
+                                   protected_package=lambda p: False, STORE_STATE=str(st)):
+                    preview = []
+                    helper(cat, preview=preview)
+                    self.assertEqual(preview, expected)
+
     def test_store_app_install_refused_when_it_would_remove_something(self):
         from unittest.mock import patch
         helper = runpy.run_path(str(SRC / "raye-store-extra"))["update_all"]

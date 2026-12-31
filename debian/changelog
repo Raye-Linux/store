@@ -1,3 +1,14 @@
+raye-store (2.1.6~dev1) UNRELEASED; urgency=medium
+
+  * Claude and ChatGPT for Linux, from their makers' own packages. Their setup
+    adds the maker's source of updates, and the Store installs updates from it.
+  * Apps such as TeamViewer, which add their maker's source of updates, get
+    those updates again.
+  * Downloads up to 2 GB, under a name of our own: some servers refuse the
+    usual one.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 31 Dec 2026 10:50:00 +0000
+
 raye-store (2.1.5) resolute; urgency=medium
 
   * XylarBlox's page says first that Roblox can close an account that uses a
