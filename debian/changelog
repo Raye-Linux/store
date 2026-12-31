@@ -1,3 +1,10 @@
+raye-store (2.1.5) resolute; urgency=medium
+
+  * XylarBlox's page says first that Roblox can close an account that uses a
+    modified client.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Thu, 31 Dec 2026 09:10:00 +0000
+
 raye-store (2.1.4) resolute; urgency=medium
 
   * Update works on an app that is open; the new version is used from its next
