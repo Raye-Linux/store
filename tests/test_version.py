@@ -98,12 +98,13 @@ class StoreOwnVersion(unittest.TestCase):
         self.assertTrue(define in CMAKE,
                         f"CMakeLists.txt never defines {define} for raye-store")
 
-    def test_project_version_matches_the_release_number(self):
-        """The fallback when there is no changelog must not contradict the
-        release: project 0.2 against a 0.1 Beta release is what happened."""
-        found = re.search(r"project\(raye-store VERSION (\S+)", CMAKE)
+    def test_project_version_is_of_the_package_series(self):
+        """The Store has its own numbers (2.x while the system is 4.0). The
+        fallback when there is no changelog must be of the same series."""
+        found = re.search(r"project\(raye-store VERSION (\d+)", CMAKE)
         self.assertIsNotNone(found)
-        self.assertEqual(found.group(1), VERSION.split()[0])
+        first = (ROOT / "debian/changelog").read_text().splitlines()[0]
+        self.assertEqual(found.group(1), re.search(r"\((\d+)\.", first).group(1))
 
     def test_nothing_outside_the_changelog_spells_the_package_version(self):
         """debian/changelog is the one place the package version is decided,
@@ -130,13 +131,6 @@ class StoreOwnVersion(unittest.TestCase):
                     self.assertEqual(found, current,
                                      f"{rel} names {found}, the package is {current}")
 
-    def test_changelog_stays_in_the_release_series(self):
-        first = (ROOT / "debian/changelog").read_text().splitlines()[0]
-        found = re.search(r"\((\S+)\)", first)
-        self.assertIsNotNone(found, first)
-        major = VERSION.split(".")[0]
-        self.assertTrue(found.group(1).startswith(major + "."),
-                        f"{found.group(1)} is not in series {major}")
 
 
 if __name__ == "__main__":
