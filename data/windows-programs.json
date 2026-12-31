@@ -261,9 +261,9 @@
             "installer": {
                 "url": "https://downloads.affinity.studio/Affinity%20x64.exe",
                 "file": "Affinity-x64.exe",
-                "version": "3.3.3",
-                "size": 973064776,
-                "sha256": "618f7b18f99176e5492a2253af7524b7fd702dfe6044403ca227cd44fc76336d",
+                "version": "3.3.4",
+                "size": 972724808,
+                "sha256": "3b6ddb0a36d5a168d1c3c31aadc1351805d294d83e2a78a98597103245584213",
                 "folder": "Program Files/Affinity",
                 "installed_size": 1920348371
             }
@@ -431,11 +431,11 @@
                 "uk": "<p>Mp3tag виправляє назви, виконавців, альбоми та обкладинки в усій теці з музикою, перейменовує файли за тегами й заповнює теги з онлайн-баз. Читає MP3, FLAC, M4A, OGG та інші.</p>"
             },
             "installer": {
-                "url": "https://download.mp3tag.de/mp3tag-v3.37-x64-setup.exe",
-                "file": "mp3tag-v3.37-x64-setup.exe",
-                "version": "3.37",
-                "size": 6043864,
-                "sha256": "2f4c62a2fcf6a08f9c5aeb2bb3daed80db2a4eaa5999e4331d9f30c832119aee",
+                "url": "https://download.mp3tag.de/mp3tag-v3.37.2-x64-setup.exe",
+                "file": "mp3tag-v3.37.2-x64-setup.exe",
+                "version": "3.37.2",
+                "size": 6082032,
+                "sha256": "66071d4230620d924e83935491b9880f0e34241549e16061030184bba8704db1",
                 "silent": ["/S"],
                 "folder": "Program Files/Mp3tag",
                 "installed_size": 28605257
@@ -607,11 +607,11 @@
                 "uk": "<p>AIMP відтворює майже всі аудіоформати, тримає великі списки та колекції, записує інтернет-радіо й має 20-смуговий еквалайзер. Безкоштовний, вигляд змінюється обкладинками.</p>"
             },
             "installer": {
-                "url": "https://aimp.ru/files/desktop/builds/aimp_5.40.2731_w64.exe",
-                "file": "aimp_5.40.2731_w64.exe",
+                "url": "https://aimp.ru/files/desktop/builds/aimp_5.40.2732_w64.exe",
+                "file": "aimp_5.40.2732_w64.exe",
                 "version": "5.40",
-                "size": 21989336,
-                "sha256": "715b781bd09e08c059ce0495a3a3f2ba540f35168c95cc1ec928f93340140e4b",
+                "size": 21989176,
+                "sha256": "d4203429c334b794f2726208141a3934222cad57cdb8436e7cd93cb6f6295484",
                 "silent": ["/AUTO", "/SILENT"],
                 "folder": "Program Files/AIMP",
                 "installed_size": 79527286
