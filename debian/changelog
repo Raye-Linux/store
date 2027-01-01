@@ -1,4 +1,4 @@
-raye-store (2.1.8) UNRELEASED; urgency=medium
+raye-store (2.1.7.1) resolute; urgency=medium
 
   * Removing a Windows program no longer deletes its space with the saved
     games, settings and files in it. The space goes to the Trash, and can be
