@@ -1115,6 +1115,12 @@ QStringList currentDesktops()
     return desktops.isEmpty() ? QStringList{QStringLiteral("KDE")} : desktops;
 }
 
+bool coversTheDesktop(const QString &appId, const QStringList &desktops)
+{
+    // a live wallpaper that is an ordinary window on KDE
+    return appId == QLatin1String("io.github.jeffshee.Hidamari") && desktops.contains(QLatin1String("KDE"));
+}
+
 bool desktopEntryHidden(const QByteArray &contents, const QStringList &desktops)
 {
     const auto names = [](const QByteArray &value) {

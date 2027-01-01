@@ -42,6 +42,18 @@ class AppPageState(unittest.TestCase):
         self.assertIsNotNone(handler)
         self.assertIn("refresh()", handler.group(1))
 
+    def test_an_app_that_covers_the_desktop_says_so_beside_install(self):
+        """Hidamari hid a person's whole desktop on KDE, and its page said nothing."""
+        code = code_only(PAGE)
+        bar = re.search(r"InfoBar \{[^{}]*visible: page\.coversDesktop\b[^{}]*\}", code, re.S)
+        self.assertIsNotNone(bar, "the page of such an app shows no warning")
+        self.assertIn('severity: "warning"', bar.group(0))
+        self.assertIn("closable: false", bar.group(0))
+        self.assertIn("catalog.coversDesktop(", code)
+        # read before the click, so above the progress of the install
+        self.assertLess(code.index("id: installButton"), bar.start())
+        self.assertLess(bar.start(), code.index("JobStatus {"))
+
 
 if __name__ == "__main__":
     unittest.main()

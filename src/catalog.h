@@ -154,6 +154,9 @@ QStringList currentDesktops();
 // Hidden, a console tool (Terminal=true), or one for another desktop
 // (OnlyShowIn without this one, NotShowIn with it).
 bool desktopEntryHidden(const QByteArray &contents, const QStringList &desktops = currentDesktops());
+// true for an app whose window lies over the whole desktop on these
+// desktops: its page says so before the install.
+bool coversTheDesktop(const QString &appId, const QStringList &desktops = currentDesktops());
 
 // What Raye itself put on this PC, which the Library leaves out: it is
 // not the person's to manage, and removing it would take Raye apart.
@@ -313,6 +316,7 @@ public:
     // shown in the Library: installed by the person (or a system app a
     // person added), never one of Raye's own parts
     Q_INVOKABLE bool inLibrary(const QString &ref) const;
+    Q_INVOKABLE bool coversDesktop(const QString &appId) const { return coversTheDesktop(appId); }
     // the app with this id, as the pages want it, or an empty map
     Q_INVOKABLE QVariantMap find(const QString &appId) const;
     // the apps Raye recommends first (extras.json "featured")

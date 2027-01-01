@@ -1873,3 +1873,7 @@ msgstr "La aplicación está abierta. Ciérrala e inténtalo de nuevo."
 
 msgid "What it leaves, such as saved games, stays on this PC: where it was, or in the Trash until that is emptied."
 msgstr "Lo que deja, como las partidas guardadas, se queda en este PC: donde estaba, o en la Papelera hasta que se vacíe."
+
+#: src/qml/AppPage.qml
+msgid "On this desktop, %1 opens as a window that covers the whole desktop."
+msgstr "En este escritorio, %1 se abre como una ventana que tapa todo el escritorio."
