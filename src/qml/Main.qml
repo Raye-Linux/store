@@ -537,15 +537,22 @@ Kirigami.ApplicationWindow {
                         onShowRow: spec => pages.showRow(spec)
                     }
                     // these pages are made in slices, so the window answers
-                    // meanwhile and this shows from the first frame
+                    // meanwhile and PageLoading shows from the first frame.
+                    // Qt puts a page on the screen with its first slice: it
+                    // stays hidden, and out of reach of the wheel, until it
+                    // is whole
+                    component SlicedPage: Loader {
+                        anchors.fill: parent
+                        asynchronous: true
+                        opacity: status === Loader.Ready ? 1 : 0
+                        enabled: status === Loader.Ready
+                    }
                     PageLoading {
                         anchors.fill: parent
                         visible: [appsLoader, gamesLoader, libraryLoader, settingsLoader].some(l => l.visible && l.status === Loader.Loading)
                     }
-                    Loader {
+                    SlicedPage {
                         id: appsLoader
-                        asynchronous: true
-                        anchors.fill: parent
                         active: pages.inUse("apps")
                         visible: window.route.page === "apps"
                         sourceComponent: BrowsePage {
@@ -554,10 +561,8 @@ Kirigami.ApplicationWindow {
                             onShowRow: spec => pages.showRow(spec)
                         }
                     }
-                    Loader {
+                    SlicedPage {
                         id: gamesLoader
-                        asynchronous: true
-                        anchors.fill: parent
                         active: pages.inUse("games")
                         visible: window.route.page === "games"
                         sourceComponent: BrowsePage {
@@ -574,10 +579,8 @@ Kirigami.ApplicationWindow {
                         visible: window.route.page === "gamecheck"
                         sourceComponent: GameCheckPage {}
                     }
-                    Loader {
+                    SlicedPage {
                         id: libraryLoader
-                        asynchronous: true
-                        anchors.fill: parent
                         active: pages.inUse("library")
                         visible: window.route.page === "library"
                         sourceComponent: LibraryPage {
@@ -586,10 +589,8 @@ Kirigami.ApplicationWindow {
                             onBrowseApps: window.goSection("apps")
                         }
                     }
-                    Loader {
+                    SlicedPage {
                         id: settingsLoader
-                        asynchronous: true
-                        anchors.fill: parent
                         active: pages.inUse("settings")
                         visible: window.route.page === "settings"
                         sourceComponent: SettingsPage {}
