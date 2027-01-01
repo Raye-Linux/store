@@ -73,7 +73,7 @@ msgstr "Informations supplémentaires"
 #: src/qml/AppPage.qml:377
 msgctxt "@title row of apps"
 msgid "People also like"
-msgstr "Les utilisateurs aiment aussi"
+msgstr "Vous aimerez aussi"
 
 #: src/qml/AppPage.qml:442
 msgctxt "@info:tooltip"
@@ -126,7 +126,7 @@ msgstr "Gratuit · depuis Flathub"
 
 #: src/qml/AppPage.qml:536
 msgid "Free · offered by Raye, from its makers"
-msgstr "Gratuit · proposé par Raye, de la part de ses créateurs"
+msgstr "Gratuit · proposé par l'équipe de Raye"
 
 #: src/qml/AppPage.qml:537
 msgid "Free · a Raye Linux package"
@@ -213,7 +213,7 @@ msgstr "Désinstaller %1 ?"
 
 #: src/qml/AppPage.qml:577 src/qml/LibraryPage.qml:246
 msgid "It will be removed from this PC, with what only it needed. Your own files are kept."
-msgstr "L'application sera supprimée de ce PC, avec ce dont elle seule avait besoin. Vos propres fichiers sont conservés."
+msgstr "L'application et les éléments installés uniquement pour elle seront supprimés de ce PC. Vos fichiers personnels seront conservés."
 
 #: src/qml/BrowsePage.qml:39 src/qml/HomePage.qml:52
 msgctxt "@title row of apps"
@@ -430,7 +430,7 @@ msgstr "Les applications ne peuvent pas être affichées pour le moment"
 
 #: src/qml/HomePage.qml:142
 msgid "Raye couldn't load the list of apps. Check that you're connected to the internet, then try again."
-msgstr "Raye n'a pas pu charger la liste des applications. Vérifiez que vous êtes connecté à Internet, puis réessayez."
+msgstr "Raye n'a pas pu charger la liste des applications. Vérifiez votre connexion Internet, puis réessayez."
 
 #: src/qml/HomePage.qml:145
 msgctxt "@action:button"
@@ -491,7 +491,7 @@ msgstr "Annuler"
 
 #: src/qml/JobStatus.qml:74
 msgid "Stop and leave nothing installed"
-msgstr "Arrêter sans rien laisser d'installé"
+msgstr "Annuler et ne rien installer"
 
 #: src/qml/LibraryPage.qml:29
 msgctxt "@info time"
@@ -604,7 +604,7 @@ msgstr "Plus"
 #: src/qml/LibraryPage.qml:182
 msgctxt "@action:inmenu"
 msgid "Show in Store"
-msgstr "Afficher dans le Store"
+msgstr "Afficher dans la store"
 
 #: src/qml/LibraryPage.qml:186
 msgctxt "@action:inmenu"
@@ -623,7 +623,7 @@ msgstr "Aucune application pour l'instant"
 
 #: src/qml/LibraryPage.qml:203
 msgid "Apps you install from the Store show up here."
-msgstr "Les applications que vous installez depuis le Store apparaissent ici."
+msgstr "Les applications installées depuis la store apparaîtront ici."
 
 #: src/qml/LibraryPage.qml:206
 msgctxt "@action:button"
@@ -805,12 +805,12 @@ msgstr "Travailler de chez soi"
 #: src/qml/ui/Collections.qml:12
 msgctxt "@info collection"
 msgid "Calls, chat, documents, mail"
-msgstr "Appels, messages, documents, courriel"
+msgstr "Appels, messages, documents, messagerie"
 
 #: src/qml/ui/Collections.qml:16
 msgctxt "@title collection"
 msgid "Start streaming"
-msgstr "Lancer un stream"
+msgstr "Commencer la diffusion en direct"
 
 #: src/qml/ui/Collections.qml:17
 msgctxt "@info collection"
@@ -1195,7 +1195,7 @@ msgstr "D'autres applications ou Raye en ont besoin : impossible de la supprimer
 #: src/installer.cpp
 #, kde-format
 msgid "That didn't work. The system says: %1"
-msgstr "Ça n'a pas fonctionné. Le système indique : %1"
+msgstr "L'opération a échoué. Message du système : %1"
 
 #: src/installer.cpp
 #, kde-format
@@ -1319,40 +1319,40 @@ msgid ""
 "Raye installed and tried this program itself, and runs it with settings made "
 "for it."
 msgstr ""
-"Raye a installé et essayé ce programme lui-même, et le lance avec des "
-"réglages faits pour lui."
+"Raye a installé et testé ce programme, puis l'exécute "
+"avec une configuration adaptée."
 
 #: src/qml/ui/Format.qml
 msgid ""
 "Runs with Raye's standard settings for Windows programs. It hasn't been "
 "checked one by one yet."
 msgstr ""
-"Se lance avec les réglages standard de Raye pour les programmes Windows. Il "
-"n'a pas encore été vérifié individuellement."
+"Fonctionne avec la configuration standard de Raye pour les programmes Windows. "
+Ce programme n'a pas encore été testé individuellement."
 
 #: src/qml/ui/Format.qml
 msgid ""
 "Raye tried it: it opens and does most of its job, but not everything works "
 "here."
 msgstr ""
-"Raye l'a essayé : il s'ouvre et fait l'essentiel de son travail, mais tout ne "
-"marche pas ici."
+"Raye a testé ce programme : il se lance et fonctionne en grande partie, mais certaines fonctionnalités ne "
+"sont pas opérationnelles."
 
 #: src/qml/ui/Format.qml
 msgid ""
 "Its anti-cheat refuses this system. Raye won't try to get around it: that "
 "gets accounts banned."
 msgstr ""
-"Son anti-triche refuse ce système. Raye ne cherchera pas à le contourner : "
-"c'est ce qui fait bannir les comptes."
+"Son système anti-triche est incompatible avec Raye. Raye ne tentera pas de contourner cette restriction, "
+"car cela pourrait entraîner le bannissement de comptes."
 
 #: src/qml/ui/Format.qml
 msgid ""
 "This is the native version, not the Windows one. It starts faster and fits "
 "in better on Raye."
 msgstr ""
-"C'est la version native, pas celle de Windows. Elle démarre plus vite et "
-"s'intègre mieux à Raye."
+"Il s'agit de la version native, et non de la version Windows. Elle démarre plus rapidement "
+"et s'intègre mieux à Raye."
 
 #: src/qml/JobStatus.qml
 msgid "Finish in the setup window that opened."
@@ -1468,7 +1468,7 @@ msgstr "Cette application ne peut pas être installée à côté d'une applicati
 
 #: src/qml/DebInstall.qml
 msgid "This app doesn't come from the Store, so Raye can't check it. Install it only if you trust where you got it."
-msgstr "Cette application ne vient pas du Store : Raye ne peut pas la vérifier. Installez-la seulement si vous faites confiance à sa provenance."
+msgstr "Cette application ne provient pas de la store : Raye ne peut donc pas la vérifier. Installez-la uniquement si vous faites confiance à sa source."
 
 #: src/debfile.cpp
 msgid "This app is made for a different kind of processor (%1) and can't run on this PC."
@@ -1555,11 +1555,11 @@ msgstr ", "
 
 #: src/qml/ui/Format.qml
 msgid "%1 has no version for Raye. This app does the same kind of work."
-msgstr "%1 n'existe pas pour Raye. Cette appli fait le même genre de travail."
+msgstr "%1 n'est pas disponible sur Raye. Cette application propose des fonctionnalités similaires."
 
 #: src/qml/ui/Format.qml
 msgid "These Windows programs have no version for Raye. This app does the same kind of work."
-msgstr "Ces programmes Windows n'existent pas pour Raye. Cette appli fait le même genre de travail."
+msgstr "Ces programmes Windows ne sont pas disponibles sur Raye. Cette application propose des fonctionnalités similaires."
 
 #: src/qml/ui/Format.qml
 msgid "Raye turns on Steam Play for every game when it installs Steam, so Windows games install and start with one click. Games whose anti-cheat refuses Linux still won't start."
@@ -1572,7 +1572,7 @@ msgstr "Connectez-vous à Epic Games, GOG et Amazon dans Heroic pour retrouver t
 #: src/qml/ui/LauncherSpotlight.qml
 msgctxt "@info what Steam brings"
 msgid "Your Steam library. Windows games run too: Steam Play is already on."
-msgstr "Votre bibliothèque Steam. Les jeux Windows marchent aussi : Steam Play est déjà activé."
+msgstr "Retrouvez votre bibliothèque Steam. Les jeux Windows sont également compatibles : Steam Play est déjà activé."
 
 #: src/qml/ui/LauncherSpotlight.qml
 msgctxt "@info what Heroic brings"
@@ -1618,15 +1618,15 @@ msgstr "Publication…"
 msgctxt "@action:button"
 msgid "Helpful, one person said so"
 msgid_plural "Helpful, %1 people said so"
-msgstr[0] "Utile, une personne l'a dit"
-msgstr[1] "Utile, %1 personnes l'ont dit"
+msgstr[0] "	Utile, 1 personne"
+msgstr[1] "	Utile, %1 personnes"
 
 #: src/qml/ui/ReviewCard.qml
 msgctxt "@action:button"
 msgid "Not helpful, one person said so"
 msgid_plural "Not helpful, %1 people said so"
-msgstr[0] "Pas utile, une personne l'a dit"
-msgstr[1] "Pas utile, %1 personnes l'ont dit"
+msgstr[0] "Inutile, 1 personne"
+msgstr[1] "Inutile, %1 personnes"
 
 #: src/qml/ui/ReviewCard.qml
 msgctxt "@action:button"
@@ -1651,17 +1651,17 @@ msgstr "Votre avis"
 #: src/qml/ui/ReviewDialog.qml
 msgctxt "@info a rating of 1 star out of 5"
 msgid "Hated it"
-msgstr "Je déteste"
+msgstr "Je n'ai pas du tout aimé"
 
 #: src/qml/ui/ReviewDialog.qml
 msgctxt "@info a rating of 2 stars out of 5"
 msgid "Didn't like it"
-msgstr "Je n'aime pas"
+msgstr "Je n'ai pas aimé"
 
 #: src/qml/ui/ReviewDialog.qml
 msgctxt "@info a rating of 3 stars out of 5"
 msgid "It's OK"
-msgstr "Pas mal"
+msgstr "Correct"
 
 #: src/qml/ui/ReviewDialog.qml
 msgctxt "@info a rating of 4 stars out of 5"
@@ -1671,7 +1671,7 @@ msgstr "J'aime bien"
 #: src/qml/ui/ReviewDialog.qml
 msgctxt "@info a rating of 5 stars out of 5"
 msgid "Loved it"
-msgstr "J'adore"
+msgstr "J'ai adoré"
 
 #: src/qml/ui/ReviewDialog.qml
 msgctxt "@info a rating of none yet"
@@ -1767,7 +1767,7 @@ msgstr "Notes et avis"
 
 #: src/reviews.cpp
 msgid "Choose how many stars you give it."
-msgstr "Choisissez combien d'étoiles vous lui donnez."
+msgstr "Choisissez le nombre d'étoiles que vous lui attribuez."
 
 #: src/qml/AppPage.qml
 msgid "Delete your review?"
@@ -1787,7 +1787,7 @@ msgstr "Il sera retiré de l'Open Desktop Ratings Service. Vous pourrez en écri
 
 #: src/qml/ui/ReviewDialog.qml
 msgid "Leave it empty to post without a name."
-msgstr "Laissez vide pour publier sans nom."
+msgstr "Laissez ce champ vide pour publier anonymement."
 
 #: src/reviews.cpp
 msgid "Leave out the < sign. Reviews are plain text."
@@ -1803,7 +1803,7 @@ msgstr "Aucun avis pour l'instant. Écrivez le premier."
 
 #: src/qml/AppPage.qml
 msgid "Report it if it's rude, spam, or not about the app. The review is hidden for you now, and for everyone once several people report it."
-msgstr "Signalez-le s'il est grossier, s'il s'agit de spam ou s'il ne parle pas de l'application. L'avis est masqué pour vous dès maintenant, et pour tout le monde quand plusieurs personnes le signalent."
+msgstr "Signalez cet avis s'il est injurieux, indésirable ou hors sujet. Il est immédiatement masqué pour vous et le sera pour tous les utilisateurs si plusieurs personnes le signalent."
 
 #: src/qml/AppPage.qml
 msgid "Report this review?"
@@ -1811,7 +1811,7 @@ msgstr "Signaler cet avis ?"
 
 #: src/reviews.cpp
 msgid "Reviews can't be written on this PC."
-msgstr "Impossible d'écrire un avis sur ce PC."
+msgstr "Il n'est pas possible de publier des avis depuis ce PC."
 
 #: src/reviews.cpp
 msgid "Reviews from this PC have been turned off by the Open Desktop Ratings Service."
@@ -1824,8 +1824,8 @@ msgstr "Le service d'avis n'a pas accepté votre avis. Réessayez plus tard."
 #: src/reviews.cpp
 msgid "The title can be one character at most."
 msgid_plural "The title can be %1 characters at most."
-msgstr[0] "Le titre peut compter un caractère au plus."
-msgstr[1] "Le titre peut compter %1 caractères au plus."
+msgstr[0] "Le titre ne peut pas dépasser un caractère."
+msgstr[1] "Le titre ne peut pas dépasser %1 caractères."
 
 #: src/reviews.cpp
 msgid "We couldn't send your review. Check your internet connection and try again."
@@ -1842,8 +1842,8 @@ msgstr "Vous avez déjà donné votre avis sur cette application."
 #: src/reviews.cpp
 msgid "Your review can be one character at most."
 msgid_plural "Your review can be %1 characters at most."
-msgstr[0] "Votre avis peut compter un caractère au plus."
-msgstr[1] "Votre avis peut compter %1 caractères au plus."
+msgstr[0] "Votre avis ne peut pas dépasser un caractère."
+msgstr[1] "Votre avis ne peut pas dépasser %1 caractères."
 
 #: src/reviews.cpp
 msgid "Your review has a word that isn't allowed. Change it and try again."
@@ -1851,7 +1851,7 @@ msgstr "Votre avis contient un mot interdit. Modifiez-le, puis réessayez."
 
 #: src/qml/ui/ReviewDialog.qml
 msgid "Your review is public. It's sent to the Open Desktop Ratings Service, which other app stores show too, with the app's version and your language. Apart from the name above, Raye sends nothing that says who you are."
-msgstr "Votre avis est public. Il est envoyé à l'Open Desktop Ratings Service, que d'autres boutiques d'applications affichent aussi, avec la version de l'application et votre langue. À part le nom ci-dessus, Raye n'envoie rien qui dise qui vous êtes."
+msgstr "Votre avis est public. Il est envoyé à l'Open Desktop Ratings Service, où d'autres stores d'applications peuvent également l'afficher. La version de l'application et votre langue sont transmises avec votre avis. En dehors du nom indiqué ci-dessus, Raye ne transmet aucune information permettant de vous identifier."
 
 #: src/qml/AppPage.qml src/qml/ui/GetButton.qml
 msgctxt "@action:button %1 is the maker, like TikTok"
@@ -1893,7 +1893,7 @@ msgid "Repair packages"
 msgstr "Réparer les paquets"
 
 msgid "Done. The packages are in order."
-msgstr "Terminé. Les paquets sont en ordre."
+msgstr "Terminé. Les paquets sont correctement configurés."
 
 msgid "Some packages could not be repaired. Try again after a restart."
 msgstr "Certains paquets n’ont pas pu être réparés. Réessayez après un redémarrage."
@@ -1919,7 +1919,7 @@ msgid "They could not be deleted. Try again in a moment."
 msgstr "Ils n’ont pas pu être supprimés. Réessayez dans un instant."
 
 msgid "Frees the space taken by packages that are already installed."
-msgstr "Libère l’espace occupé par des paquets déjà installés."
+msgstr "Libère l'espace occupé par les fichiers des paquets déjà installés."
 
 msgctxt "@info:status"
 msgid "Deleting…"
@@ -2114,11 +2114,11 @@ msgstr "Le paquet de ses créateurs, vérifié par Raye avant l'installation."
 
 #: src/qml/ui/Format.qml
 msgid "From Flathub: it runs in a sandbox, and the Store keeps it up to date."
-msgstr "De Flathub : il tourne dans un bac à sable, et le Store le tient à jour."
+msgstr "Depuis Flathub : l'application s'exécute dans un environnement isolé et le store la maintient à jour."
 
 #: src/qml/ui/Format.qml
 msgid "One file in your own folder, for you only: no password needed."
-msgstr "Un seul fichier dans votre dossier, pour vous seul : aucun mot de passe."
+msgstr "Un fichier stocké dans votre dossier personnel, accessible uniquement par vous : aucun mot de passe n'est nécessaire."
 
 #: src/qml/JobStatus.qml
 msgid "Checking the download…"
@@ -2147,12 +2147,12 @@ msgstr "L'installation du programme s'est arrêtée avant la fin. Réessayez."
 #: src/installer.cpp
 msgid "The program's setup closed before the program was installed. Try again."
 msgstr ""
-"L'installation du programme s'est fermée avant d'avoir installé le "
-"programme. Réessayez."
+"Le programme d'installation s'est fermé avant la fin de l'installation. "
+"Réessayez."
 
 #: src/debfile.cpp
 msgid "This file isn't there anymore. It may have been moved, renamed or deleted."
-msgstr "Ce fichier n'est plus là. Il a peut-être été déplacé, renommé ou supprimé."
+msgstr "Ce fichier n'existe plus à cet emplacement. Il a peut-être été déplacé, renommé ou supprimé."
 
 #: src/debfile.cpp
 msgid "This file can't be opened from where it is. Move it to your Downloads folder and try again."
@@ -2177,7 +2177,7 @@ msgstr "Dépôt de ses auteurs"
 
 #: src/qml/ui/Format.qml
 msgid "From its makers' own repository: it runs in a sandbox, and the Store keeps it up to date."
-msgstr "Depuis le dépôt de ses auteurs : elle tourne dans un bac à sable, et la boutique la tient à jour."
+msgstr "Depuis le dépôt de ses auteurs : elle tourne dans un bac à sable, et le store la tient à jour."
 
 #: src/qml/AppPage.qml
 msgid "Free · from its makers' own repository"
@@ -2213,7 +2213,7 @@ msgstr "Ce jeu fonctionne-t-il ?"
 
 msgctxt "@title"
 msgid "Installed from Steam on this PC"
-msgstr "Installés avec Steam sur ce PC"
+msgstr "Installés depuis Steam sur ce PC"
 
 msgid "Blocked by its anti-cheat"
 msgstr "Bloqué par son anti-triche"
@@ -2222,7 +2222,7 @@ msgid "Does not run on Raye today"
 msgstr "Ne fonctionne pas sur Raye aujourd’hui"
 
 msgid "In Steam, open the game's Properties and paste this in Launch options: %1"
-msgstr "Dans Steam, ouvrez les Propriétés du jeu et collez ceci dans les Options de lancement : %1"
+msgstr "Dans Steam, ouvrez les propriétés du jeu, puis collez ceci dans les options de lancement : %1"
 
 msgid "Its anti-cheat (%1) does not let it run on Linux today."
 msgstr "Son anti-triche (%1) ne le laisse pas fonctionner sous Linux aujourd’hui."
@@ -2237,22 +2237,22 @@ msgid "Its anti-cheat lets it run on Linux."
 msgstr "Son anti-triche le laisse fonctionner sous Linux."
 
 msgid "Most had to change something, and not the same thing."
-msgstr "La plupart ont dû changer quelque chose, et pas la même chose."
+msgstr "La plupart des joueurs ont dû modifier un paramètre, mais pas toujours le même."
 
 msgid "Most players who reported in the past year say it does not work."
-msgstr "La plupart des joueurs ayant donné leur avis depuis un an disent qu’il ne fonctionne pas."
+msgstr "Selon la majorité des joueurs ayant signalé leur expérience au cours de l'année écoulée, ce jeu ne fonctionne pas."
 
 msgid "Not enough people have reported on this game."
 msgstr "Trop peu de personnes ont donné leur avis sur ce jeu."
 
 msgid "Not known"
-msgstr "Pas connu"
+msgstr "Inconnu"
 
 msgid "Players do not agree on whether it works."
 msgstr "Les avis des joueurs divergent."
 
 msgid "Players report that parts without the anti-cheat do run, such as playing alone."
-msgstr "Des joueurs indiquent que les parties sans anti-triche fonctionnent, comme le jeu en solo."
+msgstr "Des joueurs signalent que les modes sans système anti-triche fonctionnent, notamment le mode solo."
 
 msgid "Raye team, from the game maker's requirements"
 msgstr "Équipe Raye, d’après les exigences de l’éditeur du jeu"
@@ -2264,7 +2264,7 @@ msgid "Type the name of a game, then press Enter."
 msgstr "Tapez le nom d’un jeu, puis appuyez sur Entrée."
 
 msgid "Use GE-Proton. Add it with ProtonUp-Qt from the Store, then in Steam open the game's Properties, Compatibility, and choose it."
-msgstr "Utilisez GE-Proton. Ajoutez-le avec ProtonUp-Qt depuis le Store, puis dans Steam ouvrez les Propriétés du jeu, Compatibilité, et choisissez-le."
+msgstr "Installez-le à l'aide de ProtonUp-Qt depuis le Store, puis dans Steam ouvrez les Propriétés du jeu, Compatibilité, et choisissez-le."
 
 msgid "Use Proton Experimental. In Steam, open the game's Properties, Compatibility, and choose it."
 msgstr "Utilisez Proton Experimental. Dans Steam, ouvrez les Propriétés du jeu, Compatibilité, et choisissez-le."
@@ -2273,13 +2273,12 @@ msgid "Works"
 msgstr "Fonctionne"
 
 msgid "Works with a change"
-msgstr "Fonctionne avec un changement"
+msgstr "Fonctionne après modification d'un paramètre"
 
 msgctxt "@info a date format, as in 23 December 2026"
 msgid "d MMMM yyyy"
 msgstr "d MMMM yyyy"
 
-# Machine translation (2026-12), please review.
 msgctxt "@info source of an answer"
 msgid "ProtonDB player reports"
 msgstr "Signalements de joueurs sur ProtonDB"
@@ -2293,4 +2292,4 @@ msgstr "Ce qu'elle laisse, comme les sauvegardes de jeu, reste sur ce PC : à sa
 
 #: src/qml/AppPage.qml
 msgid "On this desktop, %1 opens as a window that covers the whole desktop."
-msgstr "Sur ce bureau, %1 s'ouvre dans une fenêtre qui recouvre tout le bureau."
+msgstr "Sur ce bureau, %1 s'ouvre dans une fenêtre en plein écran."
