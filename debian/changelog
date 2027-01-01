@@ -1,3 +1,10 @@
+raye-store (2.1.7.2) resolute; urgency=medium
+
+  * Apps, Games, Library and Settings no longer appear over the loading
+    picture.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 01 Jan 2027 10:50:52 +0000
+
 raye-store (2.1.7.1) resolute; urgency=medium
 
   * Removing a Windows program no longer deletes its space with the saved
