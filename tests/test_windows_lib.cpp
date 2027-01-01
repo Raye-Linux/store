@@ -20,7 +20,9 @@
 #include <QRandomGenerator>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QUrl>
 
+#include <sys/stat.h>
 #include <unistd.h>
 
 using namespace RayeWindows;
@@ -163,6 +165,10 @@ private Q_SLOTS:
     void initTestCase()
     {
         QVERIFY(m_tmp.isValid());
+        // the Trash of the tests, never the real one
+        qputenv("HOME", QFile::encodeName(m_tmp.path() + QStringLiteral("/home")));
+        qputenv("XDG_DATA_HOME", QFile::encodeName(m_tmp.path() + QStringLiteral("/xdg-data")));
+        QVERIFY(QDir().mkpath(m_tmp.path() + QStringLiteral("/home")));
         m_root = m_tmp.path() + QStringLiteral("/xdg-data/raye/windows");
         m_paths.applications = m_tmp.path() + QStringLiteral("/applications");
         m_paths.icons = m_tmp.path() + QStringLiteral("/icons/hicolor");
@@ -980,12 +986,12 @@ private Q_SLOTS:
         QVERIFY(QFileInfo::exists(twin + tool));
         // and the whole space of one goes without the one named alike
         QVERIFY(removeSpaceEntries(QStringLiteral("solo"), m_paths));
-        QVERIFY(removeSpaceFolder(m_root, QStringLiteral("solo")));
+        QVERIFY(trashSpaceFolder(m_root, QStringLiteral("solo")));
         QCOMPARE(spaceEntries(QStringLiteral("solo-raye"), m_paths).size(), 1);
         QVERIFY(QFileInfo::exists(twin + tool));
         qunsetenv("FAKE_NEXT_REG");
         QVERIFY(removeSpaceEntries(QStringLiteral("solo-raye"), m_paths));
-        QVERIFY(removeSpaceFolder(m_root, QStringLiteral("solo-raye")));
+        QVERIFY(trashSpaceFolder(m_root, QStringLiteral("solo-raye")));
         makeSoloSpace();
     }
 
@@ -1064,9 +1070,110 @@ private Q_SLOTS:
         QVERIFY(!QFileInfo::exists(m_paths.icons + QStringLiteral("/256x256/apps/raye-win-solo-raye-test-tool.png")));
         // the other space is untouched
         QCOMPARE(spaceEntries(QStringLiteral("raye-test"), m_paths).size(), 4);
-        QVERIFY(!removeSpaceFolder(m_root, QStringLiteral("..")));
-        QVERIFY(!removeSpaceFolder(m_root, QStringLiteral("linked")));
+        QVERIFY(!trashSpaceFolder(m_root, QStringLiteral("..")));
+        QVERIFY(!trashSpaceFolder(m_root, QStringLiteral("linked")));
         QVERIFY(QFileInfo::exists(m_root + QStringLiteral("/raye-test/system.reg")));
+    }
+
+    // nothing a person saved in the space is deleted: the space goes to the
+    // Trash whole, and comes back whole
+    void theSpaceGoesToTheTrash()
+    {
+        const QString solo = m_root + QStringLiteral("/solo");
+        QDir(solo).removeRecursively();
+        makeSoloSpace();
+        const QStringList saved{QStringLiteral("users/raye/AppData/Roaming/Game/1.sav"), QStringLiteral("users/raye/Saved Games/2.sav"),
+                                QStringLiteral("Projects/song.flp")};
+        for (const QString &file : saved)
+            put(solo + QStringLiteral("/drive_c/") + file, file.toUtf8());
+        const QString outside = m_tmp.path() + QStringLiteral("/keep-me-too");
+        put(outside + QStringLiteral("/precious"), "x");
+        QVERIFY(QFile::link(outside, solo + QStringLiteral("/drive_c/users/raye/Documents")));
+        EntryPaths paths = m_paths;
+        paths.runner = fakeRunner();
+        qputenv("FAKE_MODE", "remove");
+        qputenv("FAKE_SPACE", QFile::encodeName(solo));
+        QDir(trash()).removeRecursively();
+        QCOMPARE(uninstallProgram(m_root, QStringLiteral("solo"), QStringLiteral("RayeTestTool"), paths), Uninstall::SpaceRemoved);
+        QVERIFY(!QFileInfo::exists(solo));
+        const QString there = trash() + QStringLiteral("/files/solo");
+        for (const QString &file : saved) {
+            QFile f(there + QStringLiteral("/drive_c/") + file);
+            QVERIFY2(f.open(QIODevice::ReadOnly), qPrintable(file));
+            QCOMPARE(f.readAll(), file.toUtf8());
+        }
+        QVERIFY(QFileInfo(there + QStringLiteral("/drive_c/users/raye/Documents")).isSymLink());
+        QVERIFY(QFileInfo::exists(outside + QStringLiteral("/precious")));
+        // where a file manager puts it back
+        QFile info(trash() + QStringLiteral("/info/solo.trashinfo"));
+        QVERIFY(info.open(QIODevice::ReadOnly));
+        QVERIFY(info.readAll().contains(QByteArray("Path=" + QUrl::toPercentEncoding(solo, "/"))));
+        // the mark makes raye-windows-prepare give its Start entries back
+        QVERIFY(QFileInfo(there + QStringLiteral("/.raye-setup-pending")).isFile());
+        makeSoloSpace();
+    }
+
+    // a second one under the same name does not take the place of the first
+    void theTrashKeepsBothSpacesOfOneName()
+    {
+        QDir(trash()).removeRecursively();
+        QVERIFY(trashSpaceFolder(m_root, QStringLiteral("solo")));
+        makeSoloSpace();
+        QVERIFY(trashSpaceFolder(m_root, QStringLiteral("solo")));
+        QCOMPARE(QDir(trash() + QStringLiteral("/files")).entryList(QDir::Dirs | QDir::NoDotAndDotDot).size(), 2);
+        makeSoloSpace();
+    }
+
+    // without a Trash, or while the space cannot be stopped, it stays whole
+    void theSpaceStaysWhenTheTrashCannotTakeIt()
+    {
+        const QString solo = m_root + QStringLiteral("/solo");
+        EntryPaths paths = m_paths;
+        paths.runner = fakeRunner();
+        qputenv("FAKE_MODE", "remove");
+        qputenv("FAKE_SPACE", QFile::encodeName(solo));
+        const QString save = solo + QStringLiteral("/drive_c/users/raye/1.sav");
+        const auto check = [&] {
+            QDir(solo).removeRecursively();
+            makeSoloSpace();
+            put(save, "x");
+            return uninstallProgram(m_root, QStringLiteral("solo"), QStringLiteral("RayeTestTool"), paths);
+        };
+        qputenv("FAKE_STOP", "1");
+        QCOMPARE(check(), Uninstall::Removed);
+        QVERIFY(QFileInfo::exists(save));
+        qunsetenv("FAKE_STOP");
+        QDir(trash()).removeRecursively();
+        put(trash(), "a file in the way");
+        QCOMPARE(check(), Uninstall::Removed);
+        QVERIFY(QFileInfo::exists(save));
+        QVERIFY(!QFileInfo::exists(solo + QStringLiteral("/.raye-setup-pending")));
+        QVERIFY(QFile::remove(trash()));
+        QDir(solo).removeRecursively();
+        makeSoloSpace();
+    }
+
+    // the spaces on another disk than the home: that disk's own Trash
+    void theTrashOfAnotherDisk()
+    {
+        QTemporaryDir other(QStringLiteral("/dev/shm/raye-XXXXXX"));
+        struct stat here{}, there{};
+        if (!other.isValid() || stat(QFile::encodeName(m_tmp.path()).constData(), &here) != 0
+            || stat(QFile::encodeName(other.path()).constData(), &there) != 0 || here.st_dev == there.st_dev)
+            QSKIP("no second disk to try");
+        const QString slug = QFileInfo(other.path()).fileName().toLower();
+        put(other.path() + QLatin1Char('/') + slug + QStringLiteral("/drive_c/1.sav"), "x");
+        const bool went = trashSpaceFolder(other.path(), slug);
+        const QString its = QStringLiteral("/dev/shm/.Trash-%1").arg(getuid());
+        const QString file = QStringLiteral("/files/%1/drive_c/1.sav").arg(slug);
+        const bool whole = QFileInfo::exists(other.path() + QLatin1Char('/') + slug + QStringLiteral("/drive_c/1.sav"));
+        const bool kept = QFileInfo::exists(its + file) || QFileInfo::exists(trash() + file);
+        QDir(its + QStringLiteral("/files/") + slug).removeRecursively();
+        QFile::remove(its + QStringLiteral("/info/%1.trashinfo").arg(slug));
+        for (const char *folder : {"/files", "/info", ""})
+            QDir().rmdir(its + QLatin1String(folder)); // only when empty
+        QCOMPARE(whole, !went);
+        QCOMPARE(kept, went);
     }
 
     void runnerAppIds()
@@ -1188,6 +1295,14 @@ private Q_SLOTS:
         QVERIFY(QFileInfo::exists(m_root + QStringLiteral("/solo")));
         QVERIFY(QFileInfo::exists(shortcut));
         env.insert(QStringLiteral("FAKE_MODE"), QStringLiteral("cancel"));
+        // no Trash: the program stays, with its Start entry
+        QDir(trash()).removeRecursively();
+        put(trash(), "a file in the way");
+        run({QStringLiteral("remove-space"), QStringLiteral("solo")}, &code);
+        QCOMPARE(code, 1);
+        QVERIFY(QFileInfo::exists(m_root + QStringLiteral("/solo/drive_c/Program Files/Raye Test/tool.exe")));
+        QVERIFY(QFileInfo::exists(shortcut));
+        QVERIFY(QFile::remove(trash()));
         run({QStringLiteral("remove-space"), QStringLiteral("solo")}, &code);
         QCOMPARE(code, 0);
         QFile log(stopLog);
@@ -1196,6 +1311,7 @@ private Q_SLOTS:
         QVERIFY(!QFileInfo::exists(m_root + QStringLiteral("/solo")));
         QVERIFY(!QFileInfo::exists(shortcut));
         QVERIFY(!QFileInfo::exists(runnerEntry));
+        QVERIFY(QFileInfo::exists(trash() + QStringLiteral("/files/solo/drive_c/Program Files/Raye Test/tool.exe")));
         QVERIFY(!QFileInfo::exists(icon));
         QVERIFY(QFileInfo::exists(m_root + QStringLiteral("/.changed")));
         const auto after = QJsonDocument::fromJson(run({QStringLiteral("list"), QStringLiteral("solo"), QStringLiteral("--json")}, &code)).array();
@@ -1221,6 +1337,8 @@ private:
         return QDir(m_paths.desktop).entryList({QStringLiteral("raye-win-") + slug + QStringLiteral("-*")}, QDir::Files);
     }
 
+    QString trash() const { return m_tmp.path() + QStringLiteral("/xdg-data/Trash"); }
+
     // stands in for raye-run-windows: writes its arguments down; "remove"
     // does what an uninstaller does to the solo space
     QString fakeRunner()
@@ -1228,6 +1346,7 @@ private:
         const QString path = m_tmp.path() + QStringLiteral("/fake-runner");
         if (!QFileInfo::exists(path)) {
             put(path, "#!/bin/sh\n"
+                      "case \"$FAKE_MODE $*\" in remove*--stop) exit \"${FAKE_STOP:-0}\" ;; esac\n"
                       "[ -n \"$FAKE_LOG\" ] && printf '%s\\n' \"$@\" > \"$FAKE_LOG\"\n"
                       "[ -n \"$FAKE_REG\" ] && cp \"$FAKE_SPACE/drive_c/windows/temp/raye-forget.reg\" \"$FAKE_REG\"\n"
                       "[ -n \"$FAKE_NEXT_REG\" ] && cp \"$FAKE_NEXT_REG\" \"$FAKE_SPACE/system.reg\"\n"

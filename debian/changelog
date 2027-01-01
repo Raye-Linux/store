@@ -1,3 +1,12 @@
+raye-store (2.1.8) UNRELEASED; urgency=medium
+
+  * Removing a Windows program no longer deletes its space with the saved
+    games, settings and files in it. The space goes to the Trash, and can be
+    put back from there. If the Trash cannot take it, it stays where it is.
+  * The question before removing a Windows program says so.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 01 Jan 2027 00:15:00 +0000
+
 raye-store (2.1.7) resolute; urgency=medium
 
   * Apps such as TeamViewer, which add their maker's source of updates, get

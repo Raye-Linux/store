@@ -1870,3 +1870,6 @@ msgstr "Relatos de jogadores no ProtonDB"
 #: src/installer.cpp
 msgid "This app is open. Close it, then try again."
 msgstr "O aplicativo está aberto. Feche-o e tente novamente."
+
+msgid "What it leaves, such as saved games, stays on this PC: in the Trash until that is emptied, or in its Windows space when other programs use it."
+msgstr "O que ele deixa, como jogos salvos, fica neste PC: na Lixeira até que ela seja esvaziada, ou no espaço do Windows dele, se outros programas o usarem."

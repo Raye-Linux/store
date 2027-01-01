@@ -15,9 +15,10 @@ ConfirmDialog {
     }
 
     title: app ? i18n("Uninstall %1?", app.name) : ""
-    message: running && app
+    message: (running && app
              ? i18n("%1 is open. It will be closed, then removed from this PC with what only it needed. Your own files are kept.", app.name)
-             : i18n("It will be removed from this PC, with what only it needed. Your own files are kept.")
+             : i18n("It will be removed from this PC, with what only it needed. Your own files are kept."))
+             + (app && app.source === "windows" ? "\n\n" + i18n("What it leaves, such as saved games, stays on this PC: in the Trash until that is emptied, or in its Windows space when other programs use it.") : "")
     actionText: running ? i18n("Close and uninstall") : i18n("Uninstall")
     onAccepted: {
         if (running)
