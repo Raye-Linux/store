@@ -610,6 +610,19 @@ private Q_SLOTS:
         QVERIFY(!desktopEntryHidden("[Desktop Entry]\nName=Indicator\nNotShowIn=KDE;\n", {QStringLiteral("Hyprland")}));
     }
 
+    void appsThatCoverTheDesktop()
+    {
+        const QString hidamari = QStringLiteral("io.github.jeffshee.Hidamari");
+        const QStringList kde{QStringLiteral("KDE")};
+        QVERIFY(coversTheDesktop(hidamari, kde));
+        QVERIFY(coversTheDesktop(hidamari, {QStringLiteral("Raye"), QStringLiteral("KDE")}));
+        // only where it was seen
+        QVERIFY(!coversTheDesktop(hidamari, {QStringLiteral("GNOME")}));
+        QVERIFY(!coversTheDesktop(hidamari, {QStringLiteral("Hyprland")}));
+        QVERIFY(!coversTheDesktop(QStringLiteral("org.kde.krita"), kde));
+        QVERIFY(!coversTheDesktop(QString(), kde));
+    }
+
     // --- the Library: what a person installed, never Raye's own parts
 
     void ownPackagesFromDpkg()

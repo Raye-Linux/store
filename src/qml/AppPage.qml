@@ -31,6 +31,8 @@ Flickable {
     readonly property bool blocked: app !== null && app !== undefined && app.windowsState === "blocked"
     // a Windows program its maker hands out on its own page, after sign-in
     readonly property string makerPage: app && app.source === "windows" && app.urls ? app.urls.download || "" : ""
+    // its window would lie over the whole desktop here
+    readonly property bool coversDesktop: app ? catalog.coversDesktop(app.appId || "") : false
     // the system's own copy: it opens from here, Raye Update looks after it
     property bool systemCopy: false
     function refresh() {
@@ -645,6 +647,13 @@ Flickable {
                     text: i18n("Uninstall")
                     onClicked: confirmUninstall.ask(page.target)
                 }
+            }
+            InfoBar {
+                Layout.fillWidth: true
+                visible: page.coversDesktop
+                severity: "warning"
+                closable: false
+                text: i18n("On this desktop, %1 opens as a window that covers the whole desktop.", page.app ? page.app.name : "")
             }
             // the same app as a package, a Flatpak or an AppImage: the
             // person picks, the package comes first
