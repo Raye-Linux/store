@@ -43,7 +43,9 @@ qint64 diskUsage(const QString &path);
 // space (runtimes every space gets)
 QList<UninstallEntry> spacePrograms(const Space &space, const QString &root);
 
-// deletes a space folder; only a valid name right under root
-bool removeSpaceFolder(const QString &root, const QString &slug);
+// Moves a space folder to the person's Trash, whole: saved games, settings
+// and files saved in it are never deleted here. False, and the space stays
+// as it was, when the Trash cannot take it. Only a valid name right under root
+bool trashSpaceFolder(const QString &root, const QString &slug);
 
 } // namespace RayeWindows

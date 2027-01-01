@@ -817,8 +817,13 @@ Uninstall uninstallProgram(const QString &root, const QString &slug, const QStri
         return runner.exitCode() == 0 ? Uninstall::StillInstalled : Uninstall::RunnerFailed;
     scanSpace(space, paths);
     if (!shared && spacePrograms(space, root).isEmpty() && spaceEntries(slug, paths).isEmpty()) {
-        return removeSpaceEntries(slug, paths) && removeSpaceFolder(root, slug)
-            ? Uninstall::SpaceRemoved : Uninstall::CleanupFailed;
+        // what still runs in it ends first and writes its settings down; the
+        // program is gone already, so a space that cannot go just stays
+        QProcess stop;
+        stop.start(paths.runner, {QStringLiteral("--space"), slug, QStringLiteral("--stop")});
+        if (stop.waitForFinished(30000) && stop.exitStatus() == QProcess::NormalExit && stop.exitCode() == 0
+            && trashSpaceFolder(root, slug))
+            return removeSpaceEntries(slug, paths) ? Uninstall::SpaceRemoved : Uninstall::CleanupFailed;
     }
     if (!paths.cache.isEmpty()) {
         const QString hash = QString::fromLatin1(QCryptographicHash::hash(

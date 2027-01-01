@@ -3,7 +3,7 @@
 //
 //   raye-windows scan <space> [--json]       Start menu entries after an installer
 //   raye-windows list [<space>] [--json]     every installed program
-//   raye-windows remove-space <space>       remove a dedicated space
+//   raye-windows remove-space <space>       move a dedicated space to the Trash
 //   raye-windows uninstall <space> <key>     remove one, with the Removing window
 //   raye-windows info <file.exe> [--icon-size N]
 //                                            name, publisher, icon (JSON)
@@ -174,7 +174,11 @@ int removeSpace(const QString &root, const EntryPaths &paths, const QString &slu
     const QString place = QStringLiteral("/usr/libexec/raye-windows-place");
     if (QFileInfo::exists(space.path + QStringLiteral("/.raye-place")) && QFileInfo(place).isExecutable())
         QProcess::execute(place, {QStringLiteral("gone"), space.path});
-    if (!removeSpaceEntries(slug, paths) || !removeSpaceFolder(root, slug))
+    if (!trashSpaceFolder(root, slug)) {
+        err(QStringLiteral("could not move the space to the Trash"));
+        return Failed;
+    }
+    if (!removeSpaceEntries(slug, paths))
         return Failed;
     removed(root);
     return Ok;

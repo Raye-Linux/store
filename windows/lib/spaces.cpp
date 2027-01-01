@@ -1,5 +1,6 @@
 #include "spaces.h"
 
+#include <QDateTime>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -292,7 +293,7 @@ bool isSharedSpace(const Space &space, const QString &root)
     return false;
 }
 
-bool removeSpaceFolder(const QString &root, const QString &slug)
+bool trashSpaceFolder(const QString &root, const QString &slug)
 {
     if (!isValidSlug(slug) || root.isEmpty())
         return false;
@@ -300,10 +301,21 @@ bool removeSpaceFolder(const QString &root, const QString &slug)
     const QFileInfo fi(path);
     if (!fi.isDir() || fi.canonicalFilePath() != fi.absoluteFilePath())
         return false;
-    std::error_code ec;
-    // remove_all removes links, never what they point to (dosdevices/z: is /)
-    std::filesystem::remove_all(std::filesystem::path(QFile::encodeName(path).toStdString()), ec);
-    return !ec && !QFileInfo::exists(path);
+    // for a space that is put back: raye-windows-prepare looks for this mark
+    // at sign-in and gives the programs their Start entries again
+    QFile mark(path + QStringLiteral("/.raye-setup-pending"));
+    const bool marked = !mark.exists() && mark.open(QIODevice::WriteOnly);
+    if (marked) {
+        mark.write(QByteArray::number(QDateTime::currentSecsSinceEpoch()) + " 0\n");
+        mark.close();
+    }
+    // a rename within the disk: links in it (dosdevices/z: is /) go along as
+    // links, and nothing is copied or deleted
+    if (QFile::moveToTrash(path) && !QFileInfo::exists(path))
+        return true;
+    if (marked)
+        mark.remove();
+    return false;
 }
 
 } // namespace RayeWindows
