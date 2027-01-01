@@ -126,7 +126,7 @@ msgstr "Gratuit · depuis Flathub"
 
 #: src/qml/AppPage.qml:536
 msgid "Free · offered by Raye, from its makers"
-msgstr "Gratuit · proposé par l'équipe de Raye"
+msgstr "Gratuit · proposé par Raye, de la part de ses créateurs"
 
 #: src/qml/AppPage.qml:537
 msgid "Free · a Raye Linux package"
@@ -604,7 +604,7 @@ msgstr "Plus"
 #: src/qml/LibraryPage.qml:182
 msgctxt "@action:inmenu"
 msgid "Show in Store"
-msgstr "Afficher dans la store"
+msgstr "Afficher dans le Store"
 
 #: src/qml/LibraryPage.qml:186
 msgctxt "@action:inmenu"
@@ -623,7 +623,7 @@ msgstr "Aucune application pour l'instant"
 
 #: src/qml/LibraryPage.qml:203
 msgid "Apps you install from the Store show up here."
-msgstr "Les applications installées depuis la store apparaîtront ici."
+msgstr "Les applications installées depuis le Store apparaîtront ici."
 
 #: src/qml/LibraryPage.qml:206
 msgctxt "@action:button"
@@ -805,7 +805,7 @@ msgstr "Travailler de chez soi"
 #: src/qml/ui/Collections.qml:12
 msgctxt "@info collection"
 msgid "Calls, chat, documents, mail"
-msgstr "Appels, messages, documents, messagerie"
+msgstr "Appels, messages, documents, courriel"
 
 #: src/qml/ui/Collections.qml:16
 msgctxt "@title collection"
@@ -1328,7 +1328,7 @@ msgid ""
 "checked one by one yet."
 msgstr ""
 "Fonctionne avec la configuration standard de Raye pour les programmes Windows. "
-Ce programme n'a pas encore été testé individuellement."
+"Ce programme n'a pas encore été testé individuellement."
 
 #: src/qml/ui/Format.qml
 msgid ""
@@ -1343,8 +1343,7 @@ msgid ""
 "Its anti-cheat refuses this system. Raye won't try to get around it: that "
 "gets accounts banned."
 msgstr ""
-"Son système anti-triche est incompatible avec Raye. Raye ne tentera pas de contourner cette restriction, "
-"car cela pourrait entraîner le bannissement de comptes."
+"Son anti-triche refuse ce système. Raye ne tentera pas de le contourner, car cela fait bannir les comptes."
 
 #: src/qml/ui/Format.qml
 msgid ""
@@ -1618,15 +1617,15 @@ msgstr "Publication…"
 msgctxt "@action:button"
 msgid "Helpful, one person said so"
 msgid_plural "Helpful, %1 people said so"
-msgstr[0] "	Utile, 1 personne"
-msgstr[1] "	Utile, %1 personnes"
+msgstr[0] "Utile, une personne l'a dit"
+msgstr[1] "Utile, %1 personnes l'ont dit"
 
 #: src/qml/ui/ReviewCard.qml
 msgctxt "@action:button"
 msgid "Not helpful, one person said so"
 msgid_plural "Not helpful, %1 people said so"
-msgstr[0] "Inutile, 1 personne"
-msgstr[1] "Inutile, %1 personnes"
+msgstr[0] "Pas utile, une personne l'a dit"
+msgstr[1] "Pas utile, %1 personnes l'ont dit"
 
 #: src/qml/ui/ReviewCard.qml
 msgctxt "@action:button"
@@ -2114,7 +2113,7 @@ msgstr "Le paquet de ses créateurs, vérifié par Raye avant l'installation."
 
 #: src/qml/ui/Format.qml
 msgid "From Flathub: it runs in a sandbox, and the Store keeps it up to date."
-msgstr "Depuis Flathub : l'application s'exécute dans un environnement isolé et le store la maintient à jour."
+msgstr "Depuis Flathub : l'application s'exécute dans un bac à sable et le Store la maintient à jour."
 
 #: src/qml/ui/Format.qml
 msgid "One file in your own folder, for you only: no password needed."
@@ -2177,7 +2176,7 @@ msgstr "Dépôt de ses auteurs"
 
 #: src/qml/ui/Format.qml
 msgid "From its makers' own repository: it runs in a sandbox, and the Store keeps it up to date."
-msgstr "Depuis le dépôt de ses auteurs : elle tourne dans un bac à sable, et le store la tient à jour."
+msgstr "Depuis le dépôt de ses auteurs : elle tourne dans un bac à sable, et le Store la tient à jour."
 
 #: src/qml/AppPage.qml
 msgid "Free · from its makers' own repository"
@@ -2264,7 +2263,7 @@ msgid "Type the name of a game, then press Enter."
 msgstr "Tapez le nom d’un jeu, puis appuyez sur Entrée."
 
 msgid "Use GE-Proton. Add it with ProtonUp-Qt from the Store, then in Steam open the game's Properties, Compatibility, and choose it."
-msgstr "Installez-le à l'aide de ProtonUp-Qt depuis le Store, puis dans Steam ouvrez les Propriétés du jeu, Compatibilité, et choisissez-le."
+msgstr "Utilisez GE-Proton. Ajoutez-le avec ProtonUp-Qt depuis le Store, puis dans Steam ouvrez les Propriétés du jeu, Compatibilité, et choisissez-le."
 
 msgid "Use Proton Experimental. In Steam, open the game's Properties, Compatibility, and choose it."
 msgstr "Utilisez Proton Experimental. Dans Steam, ouvrez les Propriétés du jeu, Compatibilité, et choisissez-le."
