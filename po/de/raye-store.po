@@ -1871,5 +1871,5 @@ msgstr "Spielerberichte auf ProtonDB"
 msgid "This app is open. Close it, then try again."
 msgstr "Die App ist geöffnet. Schließen Sie sie und versuchen Sie es erneut."
 
-msgid "What it leaves, such as saved games, stays on this PC: in the Trash until that is emptied, or in its Windows space when other programs use it."
-msgstr "Was sie zurücklässt, zum Beispiel Spielstände, bleibt auf diesem PC: im Papierkorb, bis er geleert wird, oder in ihrem Windows-Bereich, wenn andere Programme ihn verwenden."
+msgid "What it leaves, such as saved games, stays on this PC: where it was, or in the Trash until that is emptied."
+msgstr "Was sie zurücklässt, zum Beispiel Spielstände, bleibt auf diesem PC: an seinem Ort oder im Papierkorb, bis er geleert wird."

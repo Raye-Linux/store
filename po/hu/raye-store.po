@@ -3265,5 +3265,5 @@ msgstr "ProtonDB-játékosjelentések"
 msgid "This app is open. Close it, then try again."
 msgstr "Az alkalmazás meg van nyitva. Zárja be, majd próbálja újra."
 
-msgid "What it leaves, such as saved games, stays on this PC: in the Trash until that is emptied, or in its Windows space when other programs use it."
-msgstr "Amit hátrahagy, például a játékmentések, ezen a számítógépen marad: a Lomtárban, amíg azt ki nem ürítik, vagy a Windows-terében, ha más programok is használják."
+msgid "What it leaves, such as saved games, stays on this PC: where it was, or in the Trash until that is emptied."
+msgstr "Amit hátrahagy, például a játékmentések, ezen a számítógépen marad: a helyén, vagy a Lomtárban, amíg azt ki nem ürítik."
