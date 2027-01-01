@@ -1,3 +1,9 @@
+raye-store (2.1.7.3) resolute; urgency=medium
+
+  * Hidamari's page says that on KDE its window covers the whole desktop.
+
+ -- techoraye <techoraye@users.noreply.github.com>  Fri, 01 Jan 2027 14:30:00 +0000
+
 raye-store (2.1.7.2) resolute; urgency=medium
 
   * Apps, Games, Library and Settings no longer appear over the loading
